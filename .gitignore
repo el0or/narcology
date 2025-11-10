@@ -1,0 +1,26 @@
+# Игнорировать конкретный файл
+wp-content/debug.log
+
+# Игнорировать все файлы и папки
+/*
+
+# Исключить из игнорирования нужные файлы и папки
+!.gitignore
+!README
+!database/
+!wp-content/
+
+# Игнорировать зависимости
+/node_modules/
+
+# Игнорировать файлы и папки IDE
+.vscode/
+.idea/
+
+# Игнорируем артефакты темы narcology
+wp-content/themes/narcology/node_modules/
+wp-content/themes/narcology/assets/css/*.map
+wp-content/themes/narcology/.yarn/
+wp-content/themes/narcology/.DS_Store
+wp-content/themes/narcology/dist/*.map
+

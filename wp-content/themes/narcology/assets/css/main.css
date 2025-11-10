@@ -1,0 +1,61 @@
+:root {
+  --container: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #0f172a;
+  background: #fff;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site-header, .site-footer {
+  padding: 1rem 0;
+  background: #040a2b;
+  color: #fff;
+}
+
+.logo {
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.entry__title {
+  margin: 1rem 0 0.5rem;
+}
+
+.narcology-info {
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///D:/WorkDir/OSPanel/home/narkologiya.local/wp-content/themes/narcology/assets/scss/main.scss%22,%22file:///D:/WorkDir/OSPanel/home/narkologiya.local/wp-content/themes/narcology/assets/scss/_variables.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAMA;EACE;;;AAGF;EAAI;;;AACJ;EAAO;;;AACP;EACE;EACA;EACA,OCdK;EDeL;;;AAGF;EACE;EACA;EACA;;;AAGF;EACE;EACA,YCzBY;ED0BZ;;;AAEF;EAAQ;EAAkB;EAAuB;;;AACjD;EAAO;EAAkB;EAAW;EAAY;EAAe;;;AAC/D;EAAS;EAAa;;;AAEtB;EAAgB;;;AAChB;EAAkB;EAA0C;EAAe%22,%22file%22:%22main.css%22%7D */
