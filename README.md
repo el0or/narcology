@@ -1,6 +1,3 @@
-````markdown
-# narcology — WordPress тема
-
 ## Требования
 - **PHP:** 8.2
 - **База данных:** MySQL
@@ -14,7 +11,7 @@
    yarn dev    # режим разработки (watch + source maps)
    # или
    yarn build  # продакшен-сборка (минифицированный CSS)
-````
+
 
 3. Активируйте тему в админке WordPress: **Внешний вид → Темы**.
 
@@ -25,6 +22,3 @@
   * **Компоненты:** `assets/scss/components/` (например, `header`, `footer`)
   * **Переменные/миксины:** `assets/scss/_variables.scss`, `assets/scss/_mixins.scss`
 * **Собранный CSS:** `assets/css/main.css` (подключается в `functions.php` автоматически)
-
-```
-```
