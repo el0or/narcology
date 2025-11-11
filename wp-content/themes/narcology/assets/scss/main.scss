@@ -4,6 +4,7 @@
 @use '_components/header';
 @use '_components/footer';
 
-:root {
-  --container: 1100px;
+.site-main {
+  max-width: 1168px;
+  margin: 0 auto;
 }
