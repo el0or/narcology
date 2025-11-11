@@ -15,7 +15,7 @@
     position: absolute;
     font-size: 48px;
     text-align: center;
-    top: 30%;
+    top: 20%;
     left: 50%;
     font-weight: 400;
     color: var.$white;
@@ -33,11 +33,11 @@
     border: none;
     color: var.$white;
     transform: translateX(-50%);
-    top: 65%;
+    top: 60%;
   }
 }
 
-.main-cards {
+.banner-cards {
   position: relative;
   display: flex;
   flex-direction: row;
@@ -47,8 +47,8 @@
   margin-top: -30px;
   padding-bottom: 50px;
 
-  .main-card {
-    padding: 30px 170px;
+  .banner-card {
+    padding: 10px 170px;
     background-color: var.$blueLightest;
     border-radius: 10px;
 

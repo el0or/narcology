@@ -4,9 +4,10 @@
 @use '_components/header';
 @use '_components/footer';
 @use '_components/main_banner';
+@use '_components/popular_services';
+@use '_components/service_clinic';
 
 .site-main {
-  max-width: 1440px;
   margin: 0 auto;
 }
 
