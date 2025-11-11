@@ -40,9 +40,10 @@ class Only_Links_Walker extends Walker_Nav_Menu {
 
 function theme_register_menus() {
     register_nav_menus([
-        'header_menu' => 'Меню в шапке (top-menu)',
-        'middle_menu' => 'Среднее меню (middle-menu)',
-        'footer_menu' => 'Меню футера  (footer-menu)',
+        'header_menu' => 'top-menu',
+        'middle_menu' => 'middle-menu',
+        'footer_menu' => 'footer-menu',
+        'footer_low_menu' => 'footer-low-menu',
     ]);
 }
 add_action('init', 'theme_register_menus');

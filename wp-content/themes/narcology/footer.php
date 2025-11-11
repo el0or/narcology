@@ -136,10 +136,19 @@
         <div class="footer-services">
           <h3 class="footer-title">ОСНОВНЫЕ УСЛУГИ</h3>
           <ul class="footer-services-list">
-            <li><a href="#">Алкоголизм</a></li>
+            <!-- <li><a href="#">Алкоголизм</a></li>
             <li><a href="#">Вызов нарколога на дом</a></li>
             <li><a href="#">Психиатрия</a></li>
-            <li><a href="#">Реабилитация</a></li>
+            <li><a href="#">Реабилитация</a></li> -->
+            <?php
+                wp_nav_menu([
+                  'theme_location' => 'footer_low_menu',
+                  'container'      => false,
+                  'items_wrap'     => '%3$s',
+                  'fallback_cb'    => false,
+                  'walker'         => new Only_Links_Walker(),
+                ]);
+              ?>
           </ul>
         </div>
       </div>

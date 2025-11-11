@@ -1,0 +1,110 @@
+@use 'variables' as var;
+
+.service-clinic {
+    padding-bottom: 50px;
+    padding-top: 50px;
+    
+
+    .main-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 600;
+        color: var.$text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+    }
+
+    .services-section {
+        background-color: var.$blueDarker;
+        padding: 40px 0;
+        gap: 25px;
+        width: 100%;
+
+        .service-card-grid {
+            max-width: 1380px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 0 auto;
+
+            .service-card {
+                background-color: var.$white;
+                border-radius: 10px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                border: 1px solid var.$white;
+                
+                .card-header {
+                    background-color: var.$blueDark;
+                    padding: 20px;
+                    text-align: center;
+                    color: var.$white;
+                }
+
+                .card-content {
+                    padding: 25px 20px;
+                    display: flex;
+                    flex-direction: column;
+                    flex-grow: 1;
+
+                    .placeholder-text {
+                        color: var.$grayLight;
+                        font-size: 14px;
+                        margin-bottom: 20px;
+                    }
+
+                    .pricing {
+                        color: var.$text;
+                        font-size: 23px;
+                        text-align: center;
+                        margin-bottom: 20px;
+                        padding-top: 30px;
+                    }
+
+                    .video-section {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 25px;
+                        justify-content: center;
+
+                        .video-placeholder {
+                            width: 50px;
+                            height: 50px;
+                            background-color: var.$grayLight;
+                            border-radius: 4px;
+                            flex-shrink: 0;
+                        }
+
+                        .video-link {
+                            color: var.$grayLight;
+                            text-decoration: underline;
+                            font-size: 14px;
+                        }
+                    }
+
+                    .learn-more-btn {
+                        margin-top: auto;
+                        padding: 17px 22px;
+                        background-color: var.$white;
+                        border: 2px solid var.$blueDark;
+                        border-radius: 4px;
+                        color: var.$blueDark;
+                        font-size: 14px;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        font-family: Arial, sans-serif;
+                        width: 100%;
+                    }
+                }
+        }
+        }
+
+        
+    }
+}
