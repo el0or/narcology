@@ -26,3 +26,23 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 require_once get_template_directory() . '/inc/shortcodes.php';
+
+//Header nav
+
+class Only_Links_Walker extends Walker_Nav_Menu {
+    function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
+        $url   = ! empty( $item->url ) ? esc_attr( $item->url ) : '#';
+        $title = esc_html( $item->title );
+        $output .= "<a href=\"{$url}\">{$title}</a>";
+    }
+}
+
+
+function theme_register_menus() {
+    register_nav_menus([
+        'header_menu' => 'Меню в шапке (top-menu)',
+        'middle_menu' => 'Среднее меню (middle-menu)',
+        'footer_menu' => 'Меню футера  (footer-menu)',
+    ]);
+}
+add_action('init', 'theme_register_menus');

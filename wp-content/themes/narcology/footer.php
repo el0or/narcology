@@ -72,14 +72,15 @@
           <div class="footer-col footer-links">
             <h3 class="footer-title">ПОЛЕЗНЫЕ ССЫЛКИ</h3>
             <ul class="footer-link-list">
-              <li><a href="#">Пользовательское соглашение</a></li>
-              <li><a href="#">Политика конфиденциальности</a></li>
-              <li><a href="#">Карта сайта</a></li>
-              <li><a href="#">Вы можете вызвать мобильные бригады в любой регион</a></li>
-              <li><a href="#">Телеграм-бот первой помощи</a></li>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Тест на созависимость</a></li>
-              <li><a href="#">Консультация нарколога</a></li>
+              <?php
+                wp_nav_menu([
+                  'theme_location' => 'footer_menu',
+                  'container'      => false,
+                  'items_wrap'     => '%3$s',
+                  'fallback_cb'    => false,
+                  'walker'         => new Only_Links_Walker(),
+                ]);
+              ?>
             </ul>
           </div>
 

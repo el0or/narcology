@@ -9,18 +9,20 @@
 <body <?php body_class(); ?>>
 <header class="site-header">
   <div class="container">
-    <!-- <a class="logo" href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
-    <?php wp_nav_menu([ 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'nav' ]); ?> -->
-
     <div class="topbar">
       <p>Адрес клиники</p>
 
       <div class="nav-social">
           <nav class="navbar">
-            <a href="">Цены</a>
-            <a href="">О клинике</a>
-            <a href="">Статьи</a>
-            <a href="">Контакты</a>
+              <?php
+              wp_nav_menu([
+                  'theme_location' => 'header_menu',
+                  'container'      => false,
+                  'items_wrap'     => '%3$s',
+                  'fallback_cb'    => false,
+                  'walker'         => new Only_Links_Walker(),
+              ]);
+              ?>
           </nav>
 
           <div class="socials">
@@ -52,11 +54,15 @@
     </div>
 
     <nav class="mainnav" aria-label="Основная навигация">
-        <a href="#">Алкоголизм</a>
-        <a href="#">Наркомания</a>
-        <a href="#">Психиатрия</a>
-        <a href="#">Реабилитация</a>
-        <a href="#">Специалисты</a>
-      </nav>
+        <?php
+        wp_nav_menu([
+            'theme_location' => 'middle_menu',
+            'container'      => false,
+            'items_wrap'     => '%3$s',
+            'fallback_cb'    => false,
+            'walker'         => new Only_Links_Walker(),
+        ]);
+        ?>
+    </nav>
   </div>
 </header>
