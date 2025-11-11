@@ -1,13 +1,12 @@
 
 <?php get_header(); ?>
-<main class="site-main container">
-  <?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
-    <article <?php post_class('entry'); ?>>
-      <h1 class="entry__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h1>
-      <div class="entry__content"><?php the_content(); ?></div>
-    </article>
-  <?php endwhile; else: ?>
-    <p><?php _e('Ничего не найдено.', 'narcology'); ?></p>
-  <?php endif; ?>
-</main>
+
+  <div class="site-main">
+      <div class="container">
+         <?php get_template_part( 'template_parts/section_banner'); ?>
+         <?php get_template_part( 'template_parts/section_popular_services'); ?>
+         <?php get_template_part( 'template_parts/section_services_clinic'); ?>
+      </div>
+  </div>
+
 <?php get_footer(); ?>
