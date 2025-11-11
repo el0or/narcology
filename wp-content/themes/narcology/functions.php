@@ -42,7 +42,8 @@ function theme_register_menus() {
     register_nav_menus([
         'header_menu' => 'Меню в шапке (top-menu)',
         'middle_menu' => 'Среднее меню (middle-menu)',
-        'footer_menu' => 'Меню футера  (footer-menu)',
+        'footer_menu' => 'Меню футера (footer-menu)',
+        'footer_low_menu' => 'Нижнее меню футера (footer-low-menu)',
     ]);
 }
 add_action('init', 'theme_register_menus');

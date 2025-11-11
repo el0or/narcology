@@ -126,8 +126,8 @@
         }
 
         .mainnav{
-            background: var.$blueDarker;
-            color: var.$white;
+            background: var.$blueLightest;
+            color: var.$black;
             display: flex;
             gap: 36px;
             padding: 14px 16px;
@@ -135,7 +135,7 @@
             font-weight: 600;
 
             a {
-                color: var.$white;
+                color: var.$text;
                 text-decoration: none;
                 font-size: 18px;
             }
