@@ -5,7 +5,7 @@
 
     .footer-main {
         background: var.$blueDarker;
-        color: #e5e7eb;
+        color: var.$white;
         padding: 48px 0 32px;
 
         .footer-container {
@@ -29,14 +29,14 @@
                         font-size: 16px;
                         font-weight: 700;
                         text-transform: uppercase;
-                        color: #ffffff;
+                        color: var.$white;
                         margin: 0 0 12px 0;
                     }
 
                     .footer-title-large {
                         font-size: 20px;
                         font-weight: 700;
-                        color: #ffffff;
+                        color: var.$white;
                         margin: 0 0 12px 0;
                         line-height: 1.3;
                     }
@@ -64,7 +64,7 @@
 
                     .footer-availability {
                         font-size: 14px;
-                        color: #d1d5db;
+                        color: var.$white;
                         margin: 0 0 16px 0;
                     }
 
@@ -80,7 +80,7 @@
                             gap: 10px;
                             font-size: 18px;
                             font-weight: 700;
-                            color: #ffffff;
+                            color: var.$white;
                             text-decoration: none;
                             transition: opacity 0.2s;
 
@@ -93,7 +93,7 @@
                         flex-direction: column-reverse;
                         gap: 10px;
                         font-size: 14px;
-                        color: #d1d5db;
+                        color: var.$white;
                         margin-bottom: 12px;
                     }
 
@@ -105,7 +105,7 @@
                             font-size: 14px;
                             font-weight: 700;
                             text-transform: uppercase;
-                            color: #ffffff;
+                            color: var.$white;
                             margin: 0 0 12px 0;
                         }
 
@@ -144,7 +144,7 @@
 
                         a {
                             font-size: 14px;
-                            color: #d1d5db;
+                            color: var.$white;
                             text-decoration: underline;
                             text-underline-offset: 3px;
                             transition: color 0.2s;
@@ -165,7 +165,7 @@
                             justify-content: flex-start;
                             align-items: center;
                             gap: 8px;
-                            background: #f3f4f6;
+                            background: var.$white;
                             border-radius: 8px;
                             padding: 20px 12px;
                             width: 91%;
@@ -175,7 +175,6 @@
                                 outline: 0;
                                 background: transparent;
                                 font-size: 14px;
-                                color: #1f2937;
                             }
 
                             .footer-search-icon {
@@ -187,7 +186,7 @@
                     }
 
                     .footer-payment {
-                        background: #f3f4f6;
+                        background: var.$grayLightest;
                         border-radius: 8px;
                         padding: 16px;
                         display: flex;
@@ -198,7 +197,7 @@
                             font-size: 12px;
                             font-weight: 700;
                             text-transform: uppercase;
-                            color: #1f2937;
+                            color: var.$text;
                             margin: 0;
                         }
 
@@ -210,9 +209,9 @@
                             .footer-payment-logo {
                                 font-size: 11px;
                                 font-weight: 600;
-                                color: #4b5563;
+                                color: var.$text;
                                 padding: 4px 8px;
-                                background: #e5e7eb;
+                                background: var.$grayLight;
                                 border-radius: 4px;
                             }
                         }
@@ -220,12 +219,12 @@
                         .footer-payment-cash {
                             font-size: 12px;
                             font-weight: 600;
-                            color: #1f2937;
+                            color: var.$text;
                             margin-top: 4px;
                         }
                     }
                     .footer-rating {
-                        background: #f3f4f6;
+                        background: var.$grayLightest;
                         border-radius: 8px;
                         padding: 16px;
                         display: flex;
@@ -251,7 +250,7 @@
                         .footer-rating-value {
                             font-size: 24px;
                             font-weight: 700;
-                            color: #1f2937;
+                            color: var.$text;
                         }
 
                         .footer-rating-stars {
@@ -303,7 +302,7 @@
                         .footer-accessibility-icon {
                             width: 32px;
                             height: 32px;
-                            color: #ffffff;
+                            color: var.$white;
                             stroke: currentColor;
                             stroke-width: 2;
                             fill: none;
@@ -366,7 +365,7 @@
 
                     a {
                         font-size: 14px;
-                        color: #d1d5db;
+                        color: var.$white;
                         text-decoration: underline;
                         text-underline-offset: 3px;
                         transition: color 0.2s;
@@ -377,8 +376,8 @@
     }
 
     .footer-bottom {
-        background: #f3f4f6;
-        color: #374151;
+        background: var.$grayLightest;
+        color: var.$grayBase;
         padding: 0px 0px 32px;
 
         .footer-container {
@@ -396,8 +395,8 @@
 
                 .age-badge {
                     display: inline-block;
-                    background: #9ca3af;
-                    color: #ffffff;
+                    background: var.$grayLight;
+                    color: var.$text;
                     padding: 2px 6px;
                     border-radius: 3px;
                     font-size: 12px;
@@ -411,7 +410,7 @@
                 font-size: 13px;
                 line-height: 1.6;
                 margin: 0;
-                color: #6b7280;
+                color: var.$grayBase;
             }
 
             .footer-legal {
@@ -419,7 +418,7 @@
                 font-size: 12px;
                 line-height: 1.6;
                 margin: 0;
-                color: #6b7280;
+                color: var.$grayBase;
 
                 .footer-copyright {
                     display: block;
