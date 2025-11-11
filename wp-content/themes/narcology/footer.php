@@ -1,9 +1,163 @@
 
 <footer class="site-footer">
-  <div class="container">
-    <p>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?></p>
-  </div>
-</footer>
+    <div class="footer-main">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-col footer-company">
+          <div class="footer-placeholder-block"></div>
+
+            <h3 class="footer-title-large">Действуют мобильные медицинские бригады</h3>
+            <div class="footer-details">
+              <p class="footer-description">Официальный сайт наркологической клиники первой помощи при алкоголизме и наркомании «Детокс»</p>
+              <p>ООО «Детокс»</p>
+              <p>ИНН 2312268085</p>
+              <p>ОГРН 1182375001511</p>
+              <p>Лицензия № Л041-01177-91/00561129 от 02.02.2022 г.</p>
+            </div>
+          </div>
+
+          <div class="footer-col footer-contacts">
+            <h3 class="footer-title">КОНТАКТЫ</h3>
+            <p class="footer-availability">Ежедневно, круглосуточно</p>
+            <div class="footer-phone-list">
+              <a href="tel:+78001005849" class="footer-phone">
+                <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                8 (800) 100-58-49
+              </a>
+              <a href="tel:+79280373003" class="footer-phone">
+                <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                8 (928) 037-30-03
+              </a>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Адрес клиники</span>
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <span>Электронная почта</span>
+            </div>
+            <div class="footer-social">
+              <h4 class="footer-title">СОЦИАЛЬНЫЕ СЕТИ</h4>
+              <div class="footer-social-icons">
+                <a href="#" class="footer-social-icon" aria-label="VK">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link.svg" alt="">
+                </a>
+                <a href="#" class="footer-social-icon" aria-label="YouTube">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-1.svg" alt="">
+                </a>
+                <a href="#" class="footer-social-icon" aria-label="OK">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-2.svg" alt="">
+                </a>
+                <a href="#" class="footer-social-icon" aria-label="Telegram">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-3.svg" alt="">
+                </a>
+                <a href="#" class="footer-social-icon" aria-label="Messenger">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-4.svg" alt="">
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-col footer-links">
+            <h3 class="footer-title">ПОЛЕЗНЫЕ ССЫЛКИ</h3>
+            <ul class="footer-link-list">
+              <li><a href="#">Пользовательское соглашение</a></li>
+              <li><a href="#">Политика конфиденциальности</a></li>
+              <li><a href="#">Карта сайта</a></li>
+              <li><a href="#">Вы можете вызвать мобильные бригады в любой регион</a></li>
+              <li><a href="#">Телеграм-бот первой помощи</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Тест на созависимость</a></li>
+              <li><a href="#">Консультация нарколога</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-right">
+            <div class="footer-search">
+              <label class="footer-search-input">
+                <svg class="footer-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"/>
+                </svg>
+                <input type="search" placeholder="Поиск" aria-label="Поиск по сайту">
+              </label>
+            </div>
+
+            <div class="footer-payment">
+              <h4 class="footer-payment-title">ОНЛАЙН ОПЛАТА УСЛУГ</h4>
+              <div class="footer-payment-logos">
+                <div class="footer-payment-logo">MasterCard</div>
+                <div class="footer-payment-logo">Visa</div>
+                <div class="footer-payment-logo">Мир</div>
+              </div>
+              <div class="footer-payment-cash">НАЛИЧНЫМИ</div>
+            </div>
+
+            <div class="footer-rating">
+              <div class="footer-rating-value-stars">
+                <div class="footer-rating-img">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\mapDot.svg" alt="">
+                </div>
+                <div class="footer-rating-value">4,3</div>
+                  <div class="footer-rating-stars">
+                    <svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <div class="footer-star-partial-wrapper">
+                      <svg class="footer-star-bg" viewBox="0 0 24 24" fill="#e5e7eb"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <svg class="footer-star-fill" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                  </div>
+              </div>
+              <div class="footer-rating-text">Рейтинг организации в Яндексе</div>
+            </div>
+
+            <div class="footer-accessibility">
+              <svg class="footer-accessibility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-services">
+          <h3 class="footer-title">ОСНОВНЫЕ УСЛУГИ</h3>
+          <ul class="footer-services-list">
+            <li><a href="#">Алкоголизм</a></li>
+            <li><a href="#">Вызов нарколога на дом</a></li>
+            <li><a href="#">Психиатрия</a></li>
+            <li><a href="#">Реабилитация</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <p class="footer-disclaimer">
+          Имеются противопоказания, необходимо проконсультироваться со специалистом. <span class="age-badge">18+</span>
+        </p>
+        <p class="footer-partner">
+          Стационарные услуги оказываются клиникой-партнером ООО "Югэкосервис+", ИНН 6164148481, Лицензия № ЛО-61-01-006834 от 20.08.2019 г., адрес: Ростов-на-Дону, ул. Красноармейская, д. 170.
+        </p>
+        <p class="footer-legal">
+          Сайт носит исключительно информационный характер и не является публичной офертой, определяемой положениями ч. 2 ст. 437 ГК РФ. Информация, размещенная на сайте, не должна использоваться в качестве медицинских рекомендаций. Постановка диагноза является прерогативой лечащего врача. Все права принадлежат частному коммерческому предприятию. Реклама не размещается. Сайт использует файлы cookie. <span class="footer-copyright">©2019-2025</span>
+        </p>
+      </div>
+    </div>
+  </footer>
 <?php wp_footer(); ?>
 </body>
 </html>
