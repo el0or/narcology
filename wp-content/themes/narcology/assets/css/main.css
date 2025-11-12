@@ -537,7 +537,7 @@
 
 .popular-services {
   margin: 0 auto;
-  max-width: 1440px;
+  max-width: 1375px;
 }
 .popular-services .popular-services-title {
   font-size: 32px;
@@ -547,7 +547,6 @@
 .popular-services .services-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: 36px 48px;
   align-items: start;
 }
 .popular-services .services-grid .grid-media {
@@ -610,10 +609,10 @@
   padding-bottom: 50px;
   padding-top: 50px;
 }
-.service-clinic .main-title {
+.service-clinic .clinic-title {
   text-align: center;
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 700;
   color: #000000;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -699,8 +698,106 @@
   width: 100%;
 }
 
+.treatment-features {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+}
+.treatment-features .treatment-title-subtitle {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.treatment-features .treatment-title-subtitle .treatment-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-color: #03045E;
+  color: white;
+  max-width: 634px;
+  width: 100%;
+  padding: 5px 10px;
+  margin: 0px;
+}
+.treatment-features .treatment-title-subtitle .treatment-subtitle {
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #000000;
+  margin: 0px;
+  padding: 10px 0px;
+}
+.treatment-features .treatment-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 1110px;
+  width: 100%;
+}
+.treatment-features .treatment-card-grid .treatment-card {
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
+  font-size: 23px;
+  color: #00337C;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
+  position: absolute;
+  top: 12%;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 40px;
+  flex-grow: 1;
+  width: 100%;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
+  color: #00337C;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  padding-left: 30px;
+  position: relative;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #45EBA5;
+  border-radius: 50%;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
+  padding: 16px 24px;
+  background-color: #CAF0F8;
+  border: none;
+  border-radius: 8px;
+  color: #1e3a5f;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: Arial, sans-serif;
+  margin-top: auto;
+}
+
 .site-main {
   margin: 0 auto;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCzFP;ED0FO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC5HG;ED6HH,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDEK;ECDL,ODLA;ECMA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7BhB;EC8BgB;;AAGJ;EACI;EACA;EACA,ODpChB;ECqCgB;EACA;;AAGJ;EACI;EACA;EACA,OD5ChB;EC6CgB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODrDhB;ECsDgB;;AAGA;EACI;;AAIR;EACI;EACA,ODhEhB;ECiEgB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFpB;ECiFoB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD7FhB;EC8FgB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODzGpB;EC0GoB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODhJpB;ECiJoB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,OD/SpB;ECgToB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD9TJ;EC+TI;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD9WhB;EC+WgB;EACA;EACA;;AAOpB;EACI,YDlXO;ECmXP,ODjXG;ECkXH;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODtYR;ECuYQ,kBD9XL;EC+XK;;AAEA;EACI;EACA,YDpYR;ECqYQ,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODlZL;ECmZK;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,OD7ZL;EC8ZK;EACA;;AAGA;EACI;EACA;EACA;;;AC9apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFvBS;EEwBT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/CW;EEgDX;;AAEA;EACE;EACA;EACA;;;ACvDN;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH/DhB;EGgEgB;;AAGJ;EACI;EACA;;;AC7E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI,kBJVK;EIWL;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJhCT;EIiCS;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJjEhB;EIkEgB;EACA;;AAGJ;EACI,OJvEhB;EIwEgB;EACA;;AAIR;EACI;EACA;EACA,kBJxFhB;EIyFgB;EACA;EACA,OJtFb;EIuFa;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;AC5FxB;EACE%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCzFP;ED0FO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC5HG;ED6HH,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDEK;ECDL,ODLA;ECMA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7BhB;EC8BgB;;AAGJ;EACI;EACA;EACA,ODpChB;ECqCgB;EACA;;AAGJ;EACI;EACA;EACA,OD5ChB;EC6CgB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODrDhB;ECsDgB;;AAGA;EACI;;AAIR;EACI;EACA,ODhEhB;ECiEgB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFpB;ECiFoB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD7FhB;EC8FgB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODzGpB;EC0GoB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODhJpB;ECiJoB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,OD/SpB;ECgToB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD9TJ;EC+TI;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD9WhB;EC+WgB;EACA;EACA;;AAOpB;EACI,YDlXO;ECmXP,ODjXG;ECkXH;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODtYR;ECuYQ,kBD9XL;EC+XK;;AAEA;EACI;EACA,YDpYR;ECqYQ,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODlZL;ECmZK;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,OD7ZL;EC8ZK;EACA;;AAGA;EACI;EACA;EACA;;;AC9apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFvBS;EEwBT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/CW;EEgDX;;AAEA;EACE;EACA;EACA;;;ACvDN;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH9DhB;EG+DgB;;AAGJ;EACI;EACA;;;AC5E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI,kBJVK;EIWL;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJhCT;EIiCS;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJjEhB;EIkEgB;EACA;;AAGJ;EACI,OJvEhB;EIwEgB;EACA;;AAIR;EACI;EACA;EACA,kBJxFhB;EIyFgB;EACA;EACA,OJtFb;EIuFa;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;ACnGxB;EACI;EACA;EACA;EACA;;AAIA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OLlBL;EKmBK;EACA;EACA,kBLdC;EKeD,OLrBJ;EKsBI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OLhCL;EKiCK;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OLhDL;EKiDK;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,OLlET;EKmES;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBL1ER;EK2EQ;;AAIR;EACI;EACA,kBL5FD;EK6FC;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;AChGhB;EACE%22,%22file%22:%22main.css%22%7D */

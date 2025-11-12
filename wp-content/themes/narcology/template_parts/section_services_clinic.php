@@ -1,5 +1,5 @@
 <section class="service-clinic">
-    <h1 class="main-title">УСЛУГИ КЛИНИКИ</h1>
+    <h1 class="clinic-title">УСЛУГИ КЛИНИКИ</h1>
     
     <div class="services-section">
         <div class="service-card-grid">

@@ -1,0 +1,113 @@
+@use 'variables' as var;
+
+.treatment-features {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+
+
+
+    .treatment-title-subtitle {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+
+        .treatment-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: var.$text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: var.$blueDarker;
+            color: var.$white;
+            max-width: 634px;
+            width: 100%;
+            padding: 5px 10px;
+            margin: 0px;
+        }
+
+        .treatment-subtitle {
+            font-size: 24px;
+            letter-spacing: 1px;
+            color: var.$text;
+            margin: 0px;
+            padding: 10px 0px;
+        }
+    }
+
+    .treatment-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 1110px;
+        width: 100%;
+        
+        .treatment-card {
+            padding-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+
+            .treatment-card-title {
+                font-size: 23px;
+                color: var.$blueDark;
+                text-transform: uppercase;
+                font-weight: 500;
+            }
+
+            .treatment-card-icon {
+                position: absolute;
+                top: 12%;
+            }
+
+            .treatment-card-list {
+                list-style: none;
+                text-align: left;
+                margin-bottom: 40px;
+                flex-grow: 1;
+                width: 100%;
+
+                li {
+                    color: var.$blueDark;
+                    font-size: 16px;
+                    line-height: 1.8;
+                    margin-bottom: 15px;
+                    padding-left: 30px;
+                    position: relative;
+                }
+
+                li::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 8px;
+                    height: 8px;
+                    background-color: var.$greenDark;
+                    border-radius: 50%;
+                }
+            }
+
+            .treatment-card-btn {
+                padding: 16px 24px;
+                background-color: var.$blueLightest;
+                border: none;
+                border-radius: 8px;
+                color: #1e3a5f;
+                font-size: 16px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-family: Arial, sans-serif;
+                margin-top: auto;
+            }
+        }
+    }
+
+}
