@@ -792,7 +792,6 @@
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-family: Arial, sans-serif;
   margin-top: auto;
 }
 
@@ -1023,8 +1022,207 @@
   width: 100%;
 }
 
+.section-form {
+  background-image: url("/wp-content/themes/narcology/assets/images/section-form/bg-img.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.section-form .layout-shell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-form .layout-shell .calculator {
+  width: min(940px, 100%);
+  background: #03045E;
+  border-radius: 20px;
+  padding: clamp(32px, 6vw, 56px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+  backdrop-filter: blur(12px);
+}
+.section-form .layout-shell .calculator .calculator__title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: white;
+}
+.section-form .layout-shell .calculator .calculator__subtitle {
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+  color: white;
+}
+.section-form .layout-shell .calculator .calculator-form {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 20px);
+  flex-wrap: wrap;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(16px, 3vw, 24px);
+  border-radius: 4px;
+  background-color: #00337C;
+  border: 1px solid transparent;
+  flex: 1 1 240px;
+  min-height: 64px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field .form-field__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  width: 20px;
+  height: 20px;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field .form-field__icon svg {
+  display: block;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field:focus-within {
+  border-color: white;
+  background-color: rgba(24, 29, 110, 0.94);
+  box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
+}
+.section-form .layout-shell .calculator .calculator-form .form-field input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: white;
+  font-size: clamp(16px, 2.5vw, 18px);
+}
+.section-form .layout-shell .calculator .calculator-form .form-field input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit {
+  border: none;
+  border-radius: 4px;
+  padding: 0 clamp(28px, 6vw, 46px);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.015em;
+  background-color: #CAF0F8;
+  color: #03045E;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  min-height: 64px;
+  flex: 0 0 auto;
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit:hover {
+  background-color: white;
+  box-shadow: 0 18px 28px -18px rgba(46, 104, 255, 0.65);
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit:active {
+  transform: translateY(1px);
+  background-color: white;
+}
+.section-form .layout-shell .calculator .calculator__terms {
+  margin: 0;
+  font-size: 16px;
+  color: white;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+}
+.section-form .layout-shell .calculator .calculator__terms-accent {
+  font-weight: 600;
+  color: white;
+}
+.section-form .layout-shell .calculator .calculator__terms-link {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s ease;
+}
+.section-form .layout-shell .calculator .calculator__terms-link:hover {
+  color: white;
+}
+
+.services-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #03045E;
+  margin: 50px 0px 50px 0px;
+  padding: 50px 0px 50px 0px;
+}
+.services-price .pricing {
+  max-width: 1380px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 460px);
+  gap: 40px;
+  align-items: center;
+}
+.services-price .pricing .pricing__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0px;
+  align-items: center;
+}
+.services-price .pricing .pricing__list .pricing__items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+}
+.services-price .pricing .pricing__list .pricing__items .pricing__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-size: 24px;
+  font-weight: 600;
+  box-shadow: 0 8px 16px rgba(5, 3, 70, 0.2);
+  min-width: 740px;
+}
+.services-price .pricing .pricing__list .pricing__button {
+  margin-top: 8px;
+  background-color: #CAF0F8;
+  color: #03045E;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 24px;
+  padding: 28px 80px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 10px 18px rgba(5, 3, 70, 0.25);
+  text-transform: uppercase;
+  min-width: 500px;
+  margin: 0;
+}
+.services-price .pricing .pricing__visual {
+  justify-self: center;
+}
+.services-price .pricing .pricing__visual img {
+  width: 550px;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 12px 24px rgba(5, 3, 70, 0.35);
+}
+
 .site-main {
   margin: 0 auto;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_steps_help.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_doctors.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/guarantees.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_sertificates.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCzFP;ED0FO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC5HG;ED6HH,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDEK;ECDL,ODLA;ECMA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7BhB;EC8BgB;;AAGJ;EACI;EACA;EACA,ODpChB;ECqCgB;EACA;;AAGJ;EACI;EACA;EACA,OD5ChB;EC6CgB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODrDhB;ECsDgB;;AAGA;EACI;;AAIR;EACI;EACA,ODhEhB;ECiEgB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFpB;ECiFoB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD7FhB;EC8FgB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODzGpB;EC0GoB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODhJpB;ECiJoB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,OD/SpB;ECgToB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD9TJ;EC+TI;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD9WhB;EC+WgB;EACA;EACA;;AAOpB;EACI,YDlXO;ECmXP,ODjXG;ECkXH;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODtYR;ECuYQ,kBD9XL;EC+XK;;AAEA;EACI;EACA,YDpYR;ECqYQ,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODlZL;ECmZK;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,OD7ZL;EC8ZK;EACA;;AAGA;EACI;EACA;EACA;;;AC9apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFvBS;EEwBT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/CW;EEgDX;;AAEA;EACE;EACA;EACA;;;ACvDN;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH9DhB;EG+DgB;;AAGJ;EACI;EACA;;;AC5E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI,kBJVK;EIWL;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJhCT;EIiCS;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJjEhB;EIkEgB;EACA;;AAGJ;EACI,OJvEhB;EIwEgB;EACA;;AAIR;EACI;EACA;EACA,kBJxFhB;EIyFgB;EACA;EACA,OJtFb;EIuFa;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;ACnGxB;EACI;EACA;EACA;EACA;;AAIA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OLlBL;EKmBK;EACA;EACA,kBLdC;EKeD,OLrBJ;EKsBI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OL1BD;EK2BC;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OLhDL;EKiDK;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,OLlET;EKmES;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBL1ER;EK2EQ;;AAIR;EACI;EACA,kBL5FD;EK6FC;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;ACzGhB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ONfL;EMgBK;EACA;;AAGJ;EACI;EACA;EACA,ONjBD;EMkBC;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;;ACrDhB;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAGF;EACE;;;AAMR;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;;AACA;EACE;;;AChFV;EAEI;;AAEA;EACI;EACA;EACA;EACA,ORTD;EQUC;EACA;EACA,kBRLK;EQML,ORZA;EQaA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAMA;EACI;EACA;EACA;EACA;EACA,kBRlCJ;EQmCI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA,kBRxDP;EQyDO;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ORxEhB;EQyEgB,QRzEhB;;AQ6EQ;EACI,ORxEP;EQyEO;EACA;EACA;EACA;EACA;EACA;;;ACpFpB;EACI;EACA;EACA;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;ACRR;EACE%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_steps_help.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_doctors.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/guarantees.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_sertificates.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_section_form.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_services_price.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCzFP;ED0FO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC5HG;ED6HH,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDEK;ECDL,ODLA;ECMA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7BhB;EC8BgB;;AAGJ;EACI;EACA;EACA,ODpChB;ECqCgB;EACA;;AAGJ;EACI;EACA;EACA,OD5ChB;EC6CgB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODrDhB;ECsDgB;;AAGA;EACI;;AAIR;EACI;EACA,ODhEhB;ECiEgB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFpB;ECiFoB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD7FhB;EC8FgB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODzGpB;EC0GoB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODhJpB;ECiJoB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,OD/SpB;ECgToB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD9TJ;EC+TI;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD9WhB;EC+WgB;EACA;EACA;;AAOpB;EACI,YDlXO;ECmXP,ODjXG;ECkXH;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODtYR;ECuYQ,kBD9XL;EC+XK;;AAEA;EACI;EACA,YDpYR;ECqYQ,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODlZL;ECmZK;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,OD7ZL;EC8ZK;EACA;;AAGA;EACI;EACA;EACA;;;AC9apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFvBS;EEwBT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/CW;EEgDX;;AAEA;EACE;EACA;EACA;;;ACvDN;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH9DhB;EG+DgB;;AAGJ;EACI;EACA;;;AC5E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI,kBJVK;EIWL;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJhCT;EIiCS;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJjEhB;EIkEgB;EACA;;AAGJ;EACI,OJvEhB;EIwEgB;EACA;;AAIR;EACI;EACA;EACA,kBJxFhB;EIyFgB;EACA;EACA,OJtFb;EIuFa;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;ACnGxB;EACI;EACA;EACA;EACA;;AAIA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OLlBL;EKmBK;EACA;EACA,kBLdC;EKeD,OLrBJ;EKsBI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OL1BD;EK2BC;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OLhDL;EKiDK;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,OLlET;EKmES;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBL1ER;EK2EQ;;AAIR;EACI;EACA,kBL5FD;EK6FC;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;ACxGhB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ONfL;EMgBK;EACA;;AAGJ;EACI;EACA;EACA,ONjBD;EMkBC;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;;ACrDhB;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAGF;EACE;;;AAMR;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;;AACA;EACE;;;AChFV;EAEI;;AAEA;EACI;EACA;EACA;EACA,ORTD;EQUC;EACA;EACA,kBRLK;EQML,ORZA;EQaA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAMA;EACI;EACA;EACA;EACA;EACA,kBRlCJ;EQmCI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA,kBRxDP;EQyDO;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ORxEhB;EQyEgB,QRzEhB;;AQ6EQ;EACI,ORxEP;EQyEO;EACA;EACA;EACA;EACA;EACA;;;ACpFpB;EACI;EACA;EACA;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;ACrBR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA,YVVC;EUWD;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OV9BR;;AUiCQ;EACA;EACA;EACA;EACA;EACA,OVtCR;;AUyCI;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVlDT;EUmDS;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI,cV3EhB;EU4EgB;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OVtFhB;EUuFgB;;AAEA;EACI;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVpGL;EUqGK,OVjGP;EUkGO;EACA;EACA;EACA;;AAEA;EACI,kBV9GhB;EU+GgB;;AAGJ;EACI;EACA,kBVpHhB;;AUyHI;EACQ;EACA;EACA,OV5HZ;EU6HY;EACA;;AAEA;EACI;EACA,OVlIhB;;AUqIY;EACI,OVtIhB;EUuIgB;EACA;EACA;;AAEA;EACA,OV5IhB;;;AWAR;EACI;EACA;EACA;EACA,kBXES;EWDT;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEC;EACG;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBXlCZ;EWmCY;EACA;EACA;EACA;EACA;EACA;;AAKR;EACI;EACA,kBX7CD;EW8CC,OX1CH;EW2CG;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIR;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;;ACvDhB;EACE%22,%22file%22:%22main.css%22%7D */
