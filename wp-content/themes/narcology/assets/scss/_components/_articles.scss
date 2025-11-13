@@ -1,0 +1,55 @@
+@use 'variables' as var;
+
+.articles {
+    text-align: center;
+    padding-bottom: 50px;
+
+    .articles-title {
+        font-size: 32px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .articles-grid {
+        max-width: 1380px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin: 0 auto;
+
+
+        .articles-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+
+            .articles-card-content {
+                padding: 25px 30px;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+                
+                .articles-card-btn {
+                    margin-top: 200px;
+                    padding: 17px 22px;
+                    background-color: var.$white;
+                    border: 2px solid var.$blueDarker;
+                    border-radius: 4px;
+                    color: var.$blueDarker;
+                    font-size: 14px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    width: 100%;
+                }
+            }
+
+        
+        }
+    }
+}
