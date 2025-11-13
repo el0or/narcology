@@ -8,6 +8,9 @@
          <?php get_template_part( 'template_parts/section_services_clinic'); ?>
          <?php get_template_part( 'template_parts/section_treatment_features'); ?>
          <?php get_template_part( 'template_parts/section_steps_help'); ?>
+         <?php get_template_part( 'template_parts/section_doctors'); ?>
+         <?php get_template_part( 'template_parts/section_guarantees'); ?>
+         <?php get_template_part( 'template_parts/section_sertificates'); ?>
       </div>
   </div>
 

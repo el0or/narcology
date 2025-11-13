@@ -1,0 +1,93 @@
+@use 'variables' as var;
+
+.guarantees {
+
+    padding-bottom: 50px;
+
+    .guarantees-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        color: var.$text;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background-color: var.$blueDarker;
+        color: var.$white;
+        max-width: 634px;
+        width: 100%;
+        padding: 5px 10px;
+        margin: 0 auto;
+        margin-bottom: 50px;
+    }
+
+    .guarantees-grid-img {
+        max-width: 1350px;
+        margin: 0 auto;
+        position: relative;
+
+        .guarantees-img {
+
+        }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 0;
+            background-color: var.$white;
+            max-width: 800px;
+            width: 100%;
+            position: absolute;
+            top: 5%;
+            left: 40%;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+
+            .guarantee-quadrant {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 40px 30px;
+                border-right: 1px solid var.$grayLight;
+                border-bottom: 1px solid var.$grayLight;
+
+                &:nth-child(2n) {
+                    border-right: none;
+                }
+
+                &:nth-child(n+3) {
+                    border-bottom: none;
+                }
+
+                .guarantee-icon {
+                    width: 80px;
+                    height: 80px;
+                    background-color: var.$blueDarker;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+
+                    svg {
+                        width: 48px;
+                        height: 48px;
+                        color: var.$white;
+                        stroke: var.$white;
+                    }
+                }
+
+                .guarantee-text {
+                    color: var.$blueDarker;
+                    font-size: 18px;
+                    line-height: 1.5;
+                    font-weight: 500;
+                    max-width: 300px;
+                    padding-top: 15px;
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+}
