@@ -16,7 +16,7 @@
 
         .calculator {
             width: min(940px, 100%);
-            background: var.$blueDarker;
+            background: rgb(255, 255, 255, 50%);
             border-radius: 20px;
             padding: clamp(32px, 6vw, 56px);
             text-align: center;
@@ -30,7 +30,7 @@
                 font-size: clamp(28px, 4vw, 40px);
                 font-weight: 700;
                 letter-spacing: 0.01em;
-                color: var.$white;
+                color: var.$text;
             }
 
                 .calculator__subtitle {
@@ -38,7 +38,7 @@
                 font-size: 18px;
                 line-height: 1.5;
                 letter-spacing: 1.5px;
-                color: var.$white;
+                color: var.$text;
             }
 
             .calculator-form {
@@ -55,7 +55,8 @@
                     gap: 12px;
                     padding: 0 clamp(16px, 3vw, 24px);
                     border-radius: 4px;
-                    background-color: var.$blueDark;
+                    background-color: var.$yellowLight;
+                    color: var.$black;
                     border: 1px solid transparent;
                     flex: 1 1 240px;
                     min-height: 64px;
@@ -65,7 +66,7 @@
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        color: rgba(255, 255, 255, 0.85);
+                        color: var.$black;
                         width: 20px;
                         height: 20px;
 
@@ -76,7 +77,7 @@
 
                     &:focus-within {
                         border-color: var.$white;
-                        background-color: rgba(24, 29, 110, 0.94);
+                        background-color: var.$yellowLightest;
                         box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
                     }
 
@@ -86,7 +87,7 @@
                         border: none;
                         outline: none;
                         font: inherit;
-                        color: var.$white;
+                        color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
 
                         &::placeholder {
@@ -102,21 +103,20 @@
                     font-weight: 600;
                     font-size: 18px;
                     letter-spacing: 0.015em;
-                    background-color: var.$blueLightest;
-                    color: var.$blueDarker;
+                    background-color: var.$purpleBase;
+                    color: var.$white;
                     cursor: pointer;
                     transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
                     min-height: 64px;
                     flex: 0 0 auto;
 
                     &:hover {
-                        background-color: var.$white;
-                        box-shadow: 0 18px 28px -18px rgba(46, 104, 255, 0.65);
+                        background-color: var.$purpleBase;
                     }
 
                     &:active {
                         transform: translateY(1px);
-                        background-color: var.$white;
+                        background-color: var.$purpleBase;
                     }
                 }
             }
@@ -124,23 +124,23 @@
             .calculator__terms {
                     margin: 0;
                     font-size: 16px;
-                    color: var.$white;
+                    color: var.$text;
                     line-height: 1.6;
                     letter-spacing: 1.5px;
 
                     &-accent {
                         font-weight: 600;
-                        color: var.$white;
+                        color: var.$text;
                     }
 
                     &-link {
-                        color: var.$white;
+                        color: var.$text;
                         text-decoration: underline;
                         text-underline-offset: 4px;
                         transition: color 0.25s ease;
 
                         &:hover {
-                        color: var.$white;
+                        color: var.$text;
                         }
                     }
                 }
