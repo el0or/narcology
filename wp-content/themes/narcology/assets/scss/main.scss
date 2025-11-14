@@ -21,4 +21,25 @@
   margin: 0 auto;
 }
 
+section.container_section{
+  padding-top: 25px;
+  padding-bottom: 25px;
+  
+}
 
+.section-title-h2{
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+ }
+
+.section-title-h2.background_color{
+    background-color: #FFE073;
+    max-width: 634px;
+    margin: auto;
+    margin-bottom: 20px;
+
+}

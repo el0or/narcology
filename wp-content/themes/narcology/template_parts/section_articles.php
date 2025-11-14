@@ -1,7 +1,7 @@
-<section class="articles">
-    <h1 class="articles-title">
+<section class="container_section">
+    <h2 class="section-title-h2">
         Статьи
-    </h1>
+    </h2>
 
     <!-- <div class="articles-grid">
         <div class="articles-card">

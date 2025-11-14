@@ -4,8 +4,8 @@
 - **WordPress:** последняя версия
 
 ## Установка
-1. Скопируйте папку `narcology/` в `wp-content/themes/`.
-2. В корне темы выполните:
+1. Склонируйте репозиторий в папку где разместите ядро wp.
+2. В корне темы wp-content\themes\narcology выполните:
    ```bash
    yarn install
    yarn dev    # режим разработки (watch + source maps)

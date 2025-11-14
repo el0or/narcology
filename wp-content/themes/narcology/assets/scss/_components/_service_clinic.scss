@@ -1,20 +1,6 @@
 @use 'variables' as var;
-
-.service-clinic {
-    padding-bottom: 50px;
-    padding-top: 50px;
-    
-
-    .clinic-title {
-        text-align: center;
-        font-size: 32px;
-        font-weight: 700;
-        color: var.$text;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-
-    }
-
+.services-clinic{
+ 
     .services-section {
         background-color: var.$yellowLightest;
         padding: 40px 0;

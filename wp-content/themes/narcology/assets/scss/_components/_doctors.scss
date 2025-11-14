@@ -1,61 +1,17 @@
 @use 'variables' as var;
 
-.doctors-section {
+.doctors-cards {
   text-align: center;
   padding: 60px 0;
   overflow: hidden;
-
-  .doctors-title {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 40px;
-  }
 
   .swiper {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     overflow: visible;
-
-    .swiper-slide {
-      transition: transform 0.5s ease, opacity 0.5s ease;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      cursor: pointer;
-
-      img {
-        width: 100%;
-        height: auto;
-        border-radius: 28px;
-        display: block;
-      }
-
-      &.active {
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
-      }
-    }
-  }
-}
-
-.doctors-section {
-  text-align: center;
-  padding: 60px 0;
-  overflow: hidden;
-
-  .doctors-title {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 40px;
-  }
-
-  .swiper {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    overflow: visible;
-
-    .swiper-wrapper {
+    
+     .swiper-wrapper {
       align-items: center;
       display: flex;
     }
@@ -70,7 +26,7 @@
       cursor: pointer;
 
       img {
-        width: 100%;
+       width: 100%;
         height: auto;
         border-radius: 28px;
         display: block;
@@ -86,3 +42,4 @@
     }
   }
 }
+
