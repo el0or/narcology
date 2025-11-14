@@ -16,7 +16,7 @@
     }
 
     .services-section {
-        background-color: var.$blueDarker;
+        background-color: var.$yellowLightest;
         padding: 40px 0;
         gap: 25px;
         width: 100%;
@@ -37,14 +37,14 @@
                 border: 1px solid var.$white;
                 
                 .card-header {
-                    background-color: var.$blueDark;
+                    background-color: var.$purpleBase;
                     padding: 20px;
                     text-align: center;
                     color: var.$white;
                 }
 
                 .card-content {
-                    padding: 25px 20px;
+                    padding: 0px 20px 25px 20px;
                     display: flex;
                     flex-direction: column;
                     flex-grow: 1;
@@ -59,8 +59,9 @@
                         color: var.$text;
                         font-size: 23px;
                         text-align: center;
+                        margin: 0px;
                         margin-bottom: 20px;
-                        padding-top: 30px;
+                        
                     }
 
                     .video-section {
@@ -89,19 +90,25 @@
                         margin-top: auto;
                         padding: 17px 22px;
                         background-color: var.$white;
-                        border: 2px solid var.$blueDark;
+                        border: 2px solid var.$purpleBase;
                         border-radius: 4px;
-                        color: var.$blueDark;
+                        color: var.$purpleBase;
                         font-size: 14px;
                         font-weight: 600;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
                         cursor: pointer;
                         transition: all 0.3s ease;
-                        font-family: Arial, sans-serif;
                         width: 100%;
                     }
                 }
+            .service-card-img {
+
+                img {
+                     width: 100%;
+                }
+            }
+
         }
         }
 
