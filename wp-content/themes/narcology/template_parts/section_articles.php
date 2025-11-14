@@ -3,7 +3,7 @@
         Статьи
     </h1>
 
-    <div class="articles-grid">
+    <!-- <div class="articles-grid">
         <div class="articles-card">
             <div class="articles-card-img">
                 <img src="\wp-content\themes\narcology\assets\images\articles\Background.png" alt="">
@@ -51,8 +51,8 @@
                 </button>
             </div>
         </div>
-    </div>
-    <!-- <div class="service-card-grid">
+    </div> -->
+    <div class="service-card-grid">
         <div class="service-card">
             <div class="card-header">
                 <h2>АЛКОГОЛИЗМ</h2>
@@ -124,5 +124,5 @@
                 <button class="learn-more-btn">УЗНАТЬ ПОДРОБНЕЕ</button>
             </div>
         </div>
-    </div> -->
+    </div>
 </section>
