@@ -1,39 +1,16 @@
 @use 'variables' as var;
 
-.treatment-features {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 50px;
-
-
-
+.treatment-features{
     .treatment-title-subtitle {
         display: flex;
         align-items: center;
         flex-direction: column;
-
-        .treatment-title {
-            text-align: center;
-            font-size: 32px;
-            font-weight: 700;
-            color: var.$text;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            background-color: var.$yellowLight;
-            color: var.$text;
-            max-width: 634px;
-            width: 100%;
-            padding: 5px 10px;
-            margin: 0px;
-        }
 
         .treatment-subtitle {
             font-size: 24px;
             letter-spacing: 1px;
             color: var.$text;
             margin: 0px;
-            padding: 10px 0px;
         }
     }
 
@@ -44,6 +21,7 @@
         width: 100%;
         gap: 40px;
         padding-top: 50px;
+        margin: auto;
         
         .treatment-card {
             padding-top: 30px;
@@ -114,5 +92,4 @@
             }
         }
     }
-
 }

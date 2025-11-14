@@ -1,19 +1,12 @@
 @use 'variables' as var;
-
-.popular-services {
-    margin: 0 auto;
-    max-width: 1375px;
-    
-    .popular-services-title {
-        font-size: 32px;
-        font-weight: 700;
-        text-align: center;
-    }
-
+.popular-services{
+ 
     .services-grid {
         display: grid;
         grid-template-columns: 1.05fr 1fr;
         align-items: start;
+        margin: 0 auto;
+        max-width: 1375px;
 
         .grid-media {
             position: relative;

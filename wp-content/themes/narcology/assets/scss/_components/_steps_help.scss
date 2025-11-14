@@ -1,23 +1,10 @@
 @use 'variables' as var;
 
-.steps-help {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 50px;
-
+.steps-help{
     .steps-help-title-subtitle {
         display: flex;
         align-items: center;
         flex-direction: column;
-
-        .steps-help-title {
-            font-size: 32px;
-            font-weight: 700;
-            color: var.$text;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
 
         .steps-help-subtitle {
             font-size: 24px;
@@ -36,6 +23,7 @@
         max-width: 1380px;
         width: 100%;
         padding-top: 40px;
+        margin: auto;
 
         .steps-help-card {
             background-image: url('/wp-content/themes/narcology/assets/images/header_icons/step-serivces-card.png');
