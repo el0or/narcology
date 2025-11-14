@@ -1,15 +1,5 @@
 @use 'variables' as var;
 
-.articles {
-    text-align: center;
-    padding-bottom: 50px;
-
-    .articles-title {
-        font-size: 32px;
-        font-weight: 700;
-        text-transform: uppercase;
-    }
-
     // .articles-grid {
     //     max-width: 1380px;
     //     display: grid;
@@ -144,4 +134,3 @@
 
     }
     }
-}

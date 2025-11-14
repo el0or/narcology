@@ -1,19 +1,21 @@
-<section class="sertificates">
-    <h1 class="sertificates-title">
+<section class="container_section">
+    <h2 class="section-title-h2">
         наши лицензии и сертификаты
-    </h1>
+    </h2>
 
-    <div class="block-sertificates">
-        <div class="block-sertificates-item">
-            <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-1.png" alt="">
-        </div>
+    <div class="sertificates">
+        <div class="block-sertificates">
+            <div class="block-sertificates-item">
+                <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-1.png" alt="">
+            </div>
 
-        <div class="block-sertificates-item">
-            <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-2.png" alt="">
-        </div>
+            <div class="block-sertificates-item">
+                <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-2.png" alt="">
+            </div>
 
-        <div class="block-sertificates-item">
-            <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-3.png" alt="">
+            <div class="block-sertificates-item">
+                <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-3.png" alt="">
+            </div>
         </div>
     </div>
 </section>
