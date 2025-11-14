@@ -1,0 +1,149 @@
+@use 'variables' as var;
+
+.section-form {
+    background-image: url('/wp-content/themes/narcology/assets/images/section-form/bg-img.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+
+    .layout-shell {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .calculator {
+            width: min(940px, 100%);
+            background: rgb(255, 255, 255, 50%);
+            border-radius: 20px;
+            padding: clamp(32px, 6vw, 56px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(20px, 3vw, 32px);
+            backdrop-filter: blur(12px);
+
+            .calculator__title {
+                margin: 0;
+                font-size: clamp(28px, 4vw, 40px);
+                font-weight: 700;
+                letter-spacing: 0.01em;
+                color: var.$text;
+            }
+
+                .calculator__subtitle {
+                margin: 0 auto;
+                font-size: 18px;
+                line-height: 1.5;
+                letter-spacing: 1.5px;
+                color: var.$text;
+            }
+
+            .calculator-form {
+                display: flex;
+                align-items: stretch;
+                justify-content: center;
+                gap: clamp(12px, 2vw, 20px);
+                flex-wrap: wrap;
+
+                .form-field {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 0 clamp(16px, 3vw, 24px);
+                    border-radius: 4px;
+                    background-color: var.$yellowLight;
+                    color: var.$black;
+                    border: 1px solid transparent;
+                    flex: 1 1 240px;
+                    min-height: 64px;
+                    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+
+                    .form-field__icon {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: var.$black;
+                        width: 20px;
+                        height: 20px;
+
+                        svg {
+                            display: block;
+                        }
+                    }
+
+                    &:focus-within {
+                        border-color: var.$white;
+                        background-color: var.$yellowLightest;
+                        box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
+                    }
+
+                    input {
+                        flex: 1 1 auto;
+                        background: transparent;
+                        border: none;
+                        outline: none;
+                        font: inherit;
+                        color: var.$text;
+                        font-size: clamp(16px, 2.5vw, 18px);
+
+                        &::placeholder {
+                            color: rgba(255, 255, 255, 0.55);
+                        }
+                    }
+                }
+
+                .calculator-form__submit {
+                    border: none;
+                    border-radius: 4px;
+                    padding: 0 clamp(28px, 6vw, 46px);
+                    font-weight: 600;
+                    font-size: 18px;
+                    letter-spacing: 0.015em;
+                    background-color: var.$purpleBase;
+                    color: var.$white;
+                    cursor: pointer;
+                    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+                    min-height: 64px;
+                    flex: 0 0 auto;
+
+                    &:hover {
+                        background-color: var.$purpleBase;
+                    }
+
+                    &:active {
+                        transform: translateY(1px);
+                        background-color: var.$purpleBase;
+                    }
+                }
+            }
+
+            .calculator__terms {
+                    margin: 0;
+                    font-size: 16px;
+                    color: var.$text;
+                    line-height: 1.6;
+                    letter-spacing: 1.5px;
+
+                    &-accent {
+                        font-weight: 600;
+                        color: var.$text;
+                    }
+
+                    &-link {
+                        color: var.$text;
+                        text-decoration: underline;
+                        text-underline-offset: 4px;
+                        transition: color 0.25s ease;
+
+                        &:hover {
+                        color: var.$text;
+                        }
+                    }
+                }
+        }
+    }   
+ }

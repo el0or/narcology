@@ -1,0 +1,61 @@
+@use 'variables' as var;
+
+.steps-help {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 50px;
+
+    .steps-help-title-subtitle {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+
+        .steps-help-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var.$text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .steps-help-subtitle {
+            font-size: 24px;
+            letter-spacing: 1px;
+            color: var.$purpleBase;
+            font-weight: 600;
+            margin: 0px;
+            padding: 10px 0px;
+        }
+    }
+
+    .steps-help-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 45px;
+        max-width: 1380px;
+        width: 100%;
+        padding-top: 40px;
+
+        .steps-help-card {
+            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/step-serivces-card.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            min-height: 250px;
+
+            .steps-help-card-icon {
+                width: 40px;
+                height: 40px;
+                padding: 16px 0px 0px 16px;
+            }
+
+            .steps-help-card-title {
+                font-size: 24px;
+                margin: 0px;
+                padding-top: 140px;
+                padding-left: 20px;
+            }
+        }
+    }
+}

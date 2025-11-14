@@ -1,5 +1,5 @@
 <section class="service-clinic">
-    <h1 class="main-title">УСЛУГИ КЛИНИКИ</h1>
+    <h1 class="clinic-title">УСЛУГИ КЛИНИКИ</h1>
     
     <div class="services-section">
         <div class="service-card-grid">
@@ -7,8 +7,11 @@
                 <div class="card-header">
                     <h2>АЛКОГОЛИЗМ</h2>
                 </div>
+                <p class="placeholder-text">Текст</p>
+                <div class="service-card-img">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
+                </div>
                 <div class="card-content">
-                    <p class="placeholder-text">Текст</p>
                     <p class="pricing">от 1600 Р выезд</p>
                     <div class="video-section">
                         <div class="video-placeholder"></div>
@@ -22,8 +25,11 @@
                 <div class="card-header">
                     <h2>НАРКОМАНИЯ</h2>
                 </div>
+                <p class="placeholder-text">Текст</p>
+                <div class="service-card-img">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
+                </div>
                 <div class="card-content">
-                    <p class="placeholder-text">Текст</p>
                     <p class="pricing">от 1600 Р выезд</p>
                     <div class="video-section">
                         <div class="video-placeholder"></div>
@@ -37,8 +43,11 @@
                 <div class="card-header">
                     <h2>ПСИХИАТРИЯ</h2>
                 </div>
+                <p class="placeholder-text">Текст</p>
+                <div class="service-card-img">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
+                </div>
                 <div class="card-content">
-                    <p class="placeholder-text">Текст</p>
                     <p class="pricing">от 1600 Р выезд</p>
                     <div class="video-section">
                         <div class="video-placeholder"></div>
@@ -52,8 +61,11 @@
                 <div class="card-header">
                     <h2>РЕАБИЛИТАЦИЯ</h2>
                 </div>
+                <p class="placeholder-text">Текст</p>
+                <div class="service-card-img">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
+                </div>
                 <div class="card-content">
-                    <p class="placeholder-text">Текст</p>
                     <p class="pricing">от 1600 Р выезд</p>
                     <div class="video-section">
                         <div class="video-placeholder"></div>

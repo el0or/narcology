@@ -47,3 +47,36 @@ function theme_register_menus() {
     ]);
 }
 add_action('init', 'theme_register_menus');
+
+// слайдер
+
+// Подключаем Swiper
+function enqueue_swiper_assets() {
+    // Стили Swiper
+    wp_enqueue_style(
+        'swiper-css',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+        array(),
+        null
+    );
+
+    // Скрипт Swiper
+    wp_enqueue_script(
+        'swiper-js',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+        array(),
+        null,
+        true
+    );
+
+    // Твой кастомный JS для слайдера врачей
+    wp_enqueue_script(
+        'doctors-slider',
+        get_template_directory_uri() . '/assets/js/doctors-slider.js',
+        array('swiper-js'),
+        null,
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
+

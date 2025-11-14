@@ -1,0 +1,147 @@
+@use 'variables' as var;
+
+.articles {
+    text-align: center;
+    padding-bottom: 50px;
+
+    .articles-title {
+        font-size: 32px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    // .articles-grid {
+    //     max-width: 1380px;
+    //     display: grid;
+    //     grid-template-columns: repeat(4, 1fr);
+    //     gap: 25px;
+    //     margin: 0 auto;
+
+
+    //     .articles-card {
+    //         background-color: white;
+    //         border-radius: 10px;
+    //         overflow: hidden;
+    //         display: flex;
+    //         flex-direction: column;
+    //         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+
+    //         .articles-card-content {
+    //             padding: 25px 30px;
+    //             display: flex;
+    //             flex-direction: column;
+    //             flex-grow: 1;
+                
+    //             .articles-card-btn {
+    //                 margin-top: 200px;
+    //                 padding: 17px 22px;
+    //                 background-color: var.$white;
+    //                 border: 2px solid var.$purpleBase;
+    //                 border-radius: 4px;
+    //                 color: var.$purpleBase;
+    //                 font-size: 14px;
+    //                 font-weight: 600;
+    //                 text-transform: uppercase;
+    //                 letter-spacing: 0.5px;
+    //                 cursor: pointer;
+    //                 transition: all 0.3s ease;
+    //                 width: 100%;
+    //             }
+    //         }
+
+        
+    //     }
+    // }
+
+    .service-card-grid {
+        max-width: 1380px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin: 0 auto;
+
+        .service-card {
+            background-color: var.$white;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var.$white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            
+            .card-header {
+                background-color: var.$purpleBase;
+                padding: 20px;
+                text-align: center;
+                color: var.$white;
+            }
+
+            .card-content {
+                padding: 0px 20px 25px 20px;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+
+                .placeholder-text {
+                    color: var.$grayLight;
+                    font-size: 14px;
+                    margin-bottom: 20px;
+                }
+
+                .pricing {
+                    color: var.$text;
+                    font-size: 23px;
+                    text-align: center;
+                    margin: 0px;
+                    margin-bottom: 20px;
+                    
+                }
+
+                .video-section {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 25px;
+                    justify-content: center;
+
+                    .video-placeholder {
+                        width: 50px;
+                        height: 50px;
+                        background-color: var.$grayLight;
+                        border-radius: 4px;
+                        flex-shrink: 0;
+                    }
+
+                    .video-link {
+                        color: var.$grayLight;
+                        text-decoration: underline;
+                        font-size: 14px;
+                    }
+                }
+
+                .learn-more-btn {
+                    margin-top: auto;
+                    padding: 17px 22px;
+                    background-color: var.$white;
+                    border: 2px solid var.$purpleBase;
+                    border-radius: 4px;
+                    color: var.$purpleBase;
+                    font-size: 14px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    width: 100%;
+                }
+            }
+        .service-card-img {
+
+            img {
+                    width: 100%;
+            }
+        }
+
+    }
+    }
+}

@@ -1,0 +1,36 @@
+@use 'variables' as var;
+
+.sertificates {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    margin-bottom: 20px;
+    background-color: var.$yellowLightest;
+
+
+    .sertificates-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0;
+        margin-bottom: 40px;
+        text-transform: uppercase;
+    }
+
+    .block-sertificates {
+        align-items: center;
+        display: flex;
+        max-width: 1400px;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+
+        .block-sertificates-item {
+            border-radius: 5px;
+            img {
+                box-shadow: 20px 10px 8px rgba(0, 0, 0, 0.2);
+            }
+        }
+    }
+}

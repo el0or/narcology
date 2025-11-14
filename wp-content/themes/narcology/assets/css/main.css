@@ -76,7 +76,7 @@
   border-radius: 10px;
   cursor: pointer;
   font-size: 16px;
-  background-color: #03045E;
+  background-color: #5B4CD8;
   color: white;
 }
 .site-header .container .middlebar .cta-search .search {
@@ -99,7 +99,7 @@
   height: 20px;
 }
 .site-header .container .mainnav {
-  background: #CAF0F8;
+  background: #FFE073;
   color: #000000;
   display: flex;
   gap: 36px;
@@ -117,8 +117,8 @@
   width: 100%;
 }
 .site-footer .footer-main {
-  background: #03045E;
-  color: white;
+  background: #FFE073;
+  color: #000000;
   padding: 48px 0 32px;
 }
 .site-footer .footer-main .footer-container {
@@ -142,20 +142,20 @@
   font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
-  color: white;
+  color: #000000;
   margin: 0 0 12px 0;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-title-large {
   font-size: 20px;
   font-weight: 700;
-  color: white;
+  color: #000000;
   margin: 0 0 12px 0;
   line-height: 1.3;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-description {
   font-size: 14px;
   line-height: 1.6;
-  color: white;
+  color: #000000;
   margin: 0 0 20px 0;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-details {
@@ -163,7 +163,7 @@
   flex-direction: column;
   gap: 2px;
   font-size: 14px;
-  color: white;
+  color: #000000;
   line-height: 1.5;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-details p {
@@ -171,7 +171,7 @@
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-availability {
   font-size: 14px;
-  color: white;
+  color: #000000;
   margin: 0 0 16px 0;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-phone-list {
@@ -186,7 +186,7 @@
   gap: 10px;
   font-size: 18px;
   font-weight: 700;
-  color: white;
+  color: #000000;
   text-decoration: none;
   transition: opacity 0.2s;
 }
@@ -195,7 +195,7 @@
   flex-direction: column-reverse;
   gap: 10px;
   font-size: 14px;
-  color: white;
+  color: #000000;
   margin-bottom: 12px;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-social {
@@ -205,7 +205,7 @@
   font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
-  color: white;
+  color: #000000;
   margin: 0 0 12px 0;
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-social .footer-social-icons {
@@ -238,7 +238,7 @@
 }
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-link-list a {
   font-size: 14px;
-  color: white;
+  color: #000000;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s;
@@ -374,7 +374,7 @@
 .site-footer .footer-main .footer-container .footer-grid .footer-col .footer-accessibility .footer-accessibility-icon {
   width: 32px;
   height: 32px;
-  color: white;
+  color: #000000;
   stroke: currentColor;
   stroke-width: 2;
   fill: none;
@@ -389,7 +389,7 @@
   margin-top: 0;
 }
 .site-footer .footer-main .footer-container .footer-placeholder-block {
-  background: #B4B4B4;
+  background: white;
   height: 100px;
   border-radius: 8px;
 }
@@ -408,7 +408,7 @@
   content: "";
   flex-grow: 1;
   height: 1.5px;
-  background: rgb(255, 255, 255);
+  background: rgb(0, 0, 0);
 }
 .site-footer .footer-main .footer-container .footer-services .footer-services-list {
   padding: 0;
@@ -424,14 +424,14 @@
 }
 .site-footer .footer-main .footer-container .footer-services .footer-services-list a {
   font-size: 14px;
-  color: white;
+  color: #000000;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s;
 }
 .site-footer .footer-bottom {
-  background: #f3f4f6;
-  color: #414141;
+  background: #000000;
+  color: white;
   padding: 0px 0px 32px;
 }
 .site-footer .footer-bottom .footer-container {
@@ -443,26 +443,27 @@
   text-align: center;
   font-size: 14px;
   margin: 0;
-  color: white;
-  background-color: #414141;
+  color: #000000;
+  background-color: white;
   padding: 16px 0px;
 }
 .site-footer .footer-bottom .footer-container .footer-disclaimer .age-badge {
   display: inline-block;
-  background: #B4B4B4;
+  background: none;
   color: #000000;
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 12px;
   font-weight: 600;
   margin-left: 4px;
+  border: 1px solid #000000;
 }
 .site-footer .footer-bottom .footer-container .footer-partner {
   text-align: center;
   font-size: 13px;
   line-height: 1.6;
   margin: 0;
-  color: #414141;
+  color: white;
   max-width: 1168px;
   margin: 0 auto;
 }
@@ -471,7 +472,7 @@
   font-size: 12px;
   line-height: 1.6;
   margin: 0;
-  color: #414141;
+  color: white;
   max-width: 1168px;
   margin: 0 auto;
 }
@@ -507,7 +508,7 @@
   font-size: 20px;
   padding: 30px 60px;
   border-radius: 10px;
-  background-color: #03045E;
+  background-color: #5B4CD8;
   border: none;
   color: white;
   transform: translateX(-50%);
@@ -526,18 +527,19 @@
 }
 .banner-cards .banner-card {
   padding: 10px 170px;
-  background-color: #CAF0F8;
+  background-color: #5B4CD8;
   border-radius: 10px;
 }
 .banner-cards .banner-card p {
   font-size: 20px;
   font-weight: 450;
   padding: 0px 0px;
+  color: white;
 }
 
 .popular-services {
   margin: 0 auto;
-  max-width: 1440px;
+  max-width: 1375px;
 }
 .popular-services .popular-services-title {
   font-size: 32px;
@@ -547,7 +549,6 @@
 .popular-services .services-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: 36px 48px;
   align-items: start;
 }
 .popular-services .services-grid .grid-media {
@@ -610,16 +611,16 @@
   padding-bottom: 50px;
   padding-top: 50px;
 }
-.service-clinic .main-title {
+.service-clinic .clinic-title {
   text-align: center;
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 700;
   color: #000000;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 .service-clinic .services-section {
-  background-color: #03045E;
+  background-color: #FFEFB8;
   padding: 40px 0;
   gap: 25px;
   width: 100%;
@@ -640,13 +641,13 @@
   border: 1px solid white;
 }
 .service-clinic .services-section .service-card-grid .service-card .card-header {
-  background-color: #00337C;
+  background-color: #5B4CD8;
   padding: 20px;
   text-align: center;
   color: white;
 }
 .service-clinic .services-section .service-card-grid .service-card .card-content {
-  padding: 25px 20px;
+  padding: 0px 20px 25px 20px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -660,8 +661,8 @@
   color: #000000;
   font-size: 23px;
   text-align: center;
+  margin: 0px;
   margin-bottom: 20px;
-  padding-top: 30px;
 }
 .service-clinic .services-section .service-card-grid .service-card .card-content .video-section {
   display: flex;
@@ -686,16 +687,641 @@
   margin-top: auto;
   padding: 17px 22px;
   background-color: white;
-  border: 2px solid #00337C;
+  border: 2px solid #5B4CD8;
   border-radius: 4px;
-  color: #00337C;
+  color: #5B4CD8;
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-family: Arial, sans-serif;
+  width: 100%;
+}
+.service-clinic .services-section .service-card-grid .service-card .service-card-img img {
+  width: 100%;
+}
+
+.treatment-features {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+}
+.treatment-features .treatment-title-subtitle {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.treatment-features .treatment-title-subtitle .treatment-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-color: #FFE073;
+  color: #000000;
+  max-width: 634px;
+  width: 100%;
+  padding: 5px 10px;
+  margin: 0px;
+}
+.treatment-features .treatment-title-subtitle .treatment-subtitle {
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #000000;
+  margin: 0px;
+  padding: 10px 0px;
+}
+.treatment-features .treatment-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 1110px;
+  width: 100%;
+  gap: 40px;
+  padding-top: 50px;
+}
+.treatment-features .treatment-card-grid .treatment-card {
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  border: 2px solid #FFE073;
+  border-radius: 12px;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
+  font-size: 23px;
+  color: #000000;
+  text-transform: uppercase;
+  font-weight: 500;
+  z-index: 10;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
+  position: absolute;
+  top: -9%;
+  z-index: 1;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 40px;
+  flex-grow: 1;
+  width: 100%;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
+  color: #000000;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  padding-left: 30px;
+  position: relative;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background-color: #5B4CD8;
+  border-radius: 50%;
+}
+.treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
+  padding: 22px 30px;
+  background-color: #5B4CD8;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: -25px;
+}
+
+.steps-help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+}
+.steps-help .steps-help-title-subtitle {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.steps-help .steps-help-title-subtitle .steps-help-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.steps-help .steps-help-title-subtitle .steps-help-subtitle {
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #5B4CD8;
+  font-weight: 600;
+  margin: 0px;
+  padding: 10px 0px;
+}
+.steps-help .steps-help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  max-width: 1380px;
+  width: 100%;
+  padding-top: 40px;
+}
+.steps-help .steps-help-grid .steps-help-card {
+  background-image: url("/wp-content/themes/narcology/assets/images/header_icons/step-serivces-card.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 250px;
+}
+.steps-help .steps-help-grid .steps-help-card .steps-help-card-icon {
+  width: 40px;
+  height: 40px;
+  padding: 16px 0px 0px 16px;
+}
+.steps-help .steps-help-grid .steps-help-card .steps-help-card-title {
+  font-size: 24px;
+  margin: 0px;
+  padding-top: 140px;
+  padding-left: 20px;
+}
+
+.doctors-section {
+  text-align: center;
+  padding: 60px 0;
+  overflow: hidden;
+}
+.doctors-section .doctors-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+.doctors-section .swiper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.doctors-section .swiper .swiper-slide {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+.doctors-section .swiper .swiper-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  display: block;
+}
+.doctors-section .swiper .swiper-slide.active {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.doctors-section {
+  text-align: center;
+  padding: 60px 0;
+  overflow: hidden;
+}
+.doctors-section .doctors-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+.doctors-section .swiper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.doctors-section .swiper .swiper-wrapper {
+  align-items: center;
+  display: flex;
+}
+.doctors-section .swiper .swiper-slide {
+  flex-shrink: 0;
+  width: 220px;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+.doctors-section .swiper .swiper-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.doctors-section .swiper .swiper-slide.active {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+.doctors-section .swiper .swiper-slide.active img {
+  transform: scale(1.05);
+}
+
+.guarantees {
+  padding-bottom: 50px;
+}
+.guarantees .guarantees-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-color: #FFE073;
+  color: #000000;
+  max-width: 634px;
+  width: 100%;
+  padding: 5px 10px;
+  margin: 0 auto;
+  margin-bottom: 50px;
+}
+.guarantees .guarantees-grid-img {
+  max-width: 1350px;
+  margin: 0 auto;
+  position: relative;
+}
+.guarantees .guarantees-grid-img .guarantee-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0;
+  background-color: white;
+  max-width: 800px;
+  width: 100%;
+  position: absolute;
+  top: 5%;
+  left: 40%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px 30px;
+  border-right: 1px solid #B4B4B4;
+  border-bottom: 1px solid #B4B4B4;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant:nth-child(2n) {
+  border-right: none;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant:nth-child(n+3) {
+  border-bottom: none;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #FFE073;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon svg {
+  width: 48px;
+  height: 48px;
+  color: #000000;
+  stroke: #000000;
+}
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
+  color: #000000;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  max-width: 300px;
+  padding-top: 15px;
+  margin: 0;
+}
+
+.sertificates {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  margin-bottom: 20px;
+  background-color: #FFEFB8;
+}
+.sertificates .sertificates-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+.sertificates .block-sertificates {
+  align-items: center;
+  display: flex;
+  max-width: 1400px;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+.sertificates .block-sertificates .block-sertificates-item {
+  border-radius: 5px;
+}
+.sertificates .block-sertificates .block-sertificates-item img {
+  box-shadow: 20px 10px 8px rgba(0, 0, 0, 0.2);
+}
+
+.section-form {
+  background-image: url("/wp-content/themes/narcology/assets/images/section-form/bg-img.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+.section-form .layout-shell {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-form .layout-shell .calculator {
+  width: min(940px, 100%);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: clamp(32px, 6vw, 56px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+  backdrop-filter: blur(12px);
+}
+.section-form .layout-shell .calculator .calculator__title {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #000000;
+}
+.section-form .layout-shell .calculator .calculator__subtitle {
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+  color: #000000;
+}
+.section-form .layout-shell .calculator .calculator-form {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 20px);
+  flex-wrap: wrap;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(16px, 3vw, 24px);
+  border-radius: 4px;
+  background-color: #FFE073;
+  color: #000000;
+  border: 1px solid transparent;
+  flex: 1 1 240px;
+  min-height: 64px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field .form-field__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  width: 20px;
+  height: 20px;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field .form-field__icon svg {
+  display: block;
+}
+.section-form .layout-shell .calculator .calculator-form .form-field:focus-within {
+  border-color: white;
+  background-color: #FFEFB8;
+  box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
+}
+.section-form .layout-shell .calculator .calculator-form .form-field input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  color: #000000;
+  font-size: clamp(16px, 2.5vw, 18px);
+}
+.section-form .layout-shell .calculator .calculator-form .form-field input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit {
+  border: none;
+  border-radius: 4px;
+  padding: 0 clamp(28px, 6vw, 46px);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.015em;
+  background-color: #5B4CD8;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  min-height: 64px;
+  flex: 0 0 auto;
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit:hover {
+  background-color: #5B4CD8;
+}
+.section-form .layout-shell .calculator .calculator-form .calculator-form__submit:active {
+  transform: translateY(1px);
+  background-color: #5B4CD8;
+}
+.section-form .layout-shell .calculator .calculator__terms {
+  margin: 0;
+  font-size: 16px;
+  color: #000000;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+}
+.section-form .layout-shell .calculator .calculator__terms-accent {
+  font-weight: 600;
+  color: #000000;
+}
+.section-form .layout-shell .calculator .calculator__terms-link {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.25s ease;
+}
+.section-form .layout-shell .calculator .calculator__terms-link:hover {
+  color: #000000;
+}
+
+.services-price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #FFEFB8;
+  margin: 50px 0px 50px 0px;
+  padding: 50px 0px 50px 0px;
+}
+.services-price .pricing {
+  max-width: 1380px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(380px, 460px);
+  gap: 40px;
+  align-items: center;
+}
+.services-price .pricing .pricing__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0px;
+  align-items: center;
+}
+.services-price .pricing .pricing__list .pricing__items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+}
+.services-price .pricing .pricing__list .pricing__items .pricing__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-size: 24px;
+  font-weight: 600;
+  min-width: 740px;
+}
+.services-price .pricing .pricing__list .pricing__button {
+  margin-top: 8px;
+  background-color: #5B4CD8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 24px;
+  padding: 28px 80px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-transform: uppercase;
+  min-width: 500px;
+  margin: 0;
+}
+.services-price .pricing .pricing__visual {
+  justify-self: center;
+}
+.services-price .pricing .pricing__visual img {
+  width: 550px;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+}
+
+.articles {
+  text-align: center;
+  padding-bottom: 50px;
+}
+.articles .articles-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.articles .service-card-grid {
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: 0 auto;
+}
+.articles .service-card-grid .service-card {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.articles .service-card-grid .service-card .card-header {
+  background-color: #5B4CD8;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+.articles .service-card-grid .service-card .card-content {
+  padding: 0px 20px 25px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.articles .service-card-grid .service-card .card-content .placeholder-text {
+  color: #B4B4B4;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.articles .service-card-grid .service-card .card-content .pricing {
+  color: #000000;
+  font-size: 23px;
+  text-align: center;
+  margin: 0px;
+  margin-bottom: 20px;
+}
+.articles .service-card-grid .service-card .card-content .video-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+.articles .service-card-grid .service-card .card-content .video-section .video-placeholder {
+  width: 50px;
+  height: 50px;
+  background-color: #B4B4B4;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.articles .service-card-grid .service-card .card-content .video-section .video-link {
+  color: #B4B4B4;
+  text-decoration: underline;
+  font-size: 14px;
+}
+.articles .service-card-grid .service-card .card-content .learn-more-btn {
+  margin-top: auto;
+  padding: 17px 22px;
+  background-color: white;
+  border: 2px solid #5B4CD8;
+  border-radius: 4px;
+  color: #5B4CD8;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+.articles .service-card-grid .service-card .service-card-img img {
   width: 100%;
 }
 
@@ -703,4 +1329,4 @@
   margin: 0 auto;
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCzFP;ED0FO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC5HG;ED6HH,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDEK;ECDL,ODLA;ECMA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7BhB;EC8BgB;;AAGJ;EACI;EACA;EACA,ODpChB;ECqCgB;EACA;;AAGJ;EACI;EACA;EACA,OD5ChB;EC6CgB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODrDhB;ECsDgB;;AAGA;EACI;;AAIR;EACI;EACA,ODhEhB;ECiEgB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFpB;ECiFoB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD7FhB;EC8FgB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODzGpB;EC0GoB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODhJpB;ECiJoB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,OD/SpB;ECgToB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD9TJ;EC+TI;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD9WhB;EC+WgB;EACA;EACA;;AAOpB;EACI,YDlXO;ECmXP,ODjXG;ECkXH;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODtYR;ECuYQ,kBD9XL;EC+XK;;AAEA;EACI;EACA,YDpYR;ECqYQ,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODlZL;ECmZK;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,OD7ZL;EC8ZK;EACA;;AAGA;EACI;EACA;EACA;;;AC9apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFvBS;EEwBT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/CW;EEgDX;;AAEA;EACE;EACA;EACA;;;ACvDN;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH/DhB;EGgEgB;;AAGJ;EACI;EACA;;;AC7E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI,kBJVK;EIWL;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJhCT;EIiCS;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJjEhB;EIkEgB;EACA;;AAGJ;EACI,OJvEhB;EIwEgB;EACA;;AAIR;EACI;EACA;EACA,kBJxFhB;EIyFgB;EACA;EACA,OJtFb;EIuFa;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;;AC5FxB;EACE%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_steps_help.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_doctors.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_guarantees.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_sertificates.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_section_form.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_services_price.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_articles.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22AAKI;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA,OC7BjB;;ADkCS;EACI;EACA;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;;AAGJ;EACI,OC7Eb;ED8Ea;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBC7EP;ED8EO,OChGZ;;ADmGQ;EACI;EACA;EACA;EACA;EACA,YCjGL;EDkGK;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKR;EACI;EACA;;AAMZ;EACI,YC7GE;ED8GF,OC9HJ;ED+HI;EACA;EACA;EACA;EACA;;AAEA;EACI,OCxIT;EDyIS;EACA;;;AEzIhB;EACI;;AAEA;EACI,YDaM;ECZN,ODND;ECOC;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD9BjB;EC+BiB;;AAGJ;EACI;EACA;EACA,ODrCjB;ECsCiB;EACA;;AAGJ;EACI;EACA;EACA,OD7CjB;EC8CiB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODtDjB;ECuDiB;;AAGA;EACI;;AAIR;EACI;EACA,ODjEjB;ECkEiB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODjFrB;ECkFqB;EACA;;AAMR;EACI;EACA;EACA;EACA;EACA,OD9FjB;EC+FiB;;AAIJ;EACI;;AAEA;EACI;EACA;EACA;EACA,OD1GrB;EC2GqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODjJrB;ECkJqB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDtKpB;ECuKoB;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAMZ;EACI,YDpLT;ECqLS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvMrB;ECwMqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODnNzB;ECoNyB;EACA,YD5MpB;EC6MoB;;AAIR;EACI;EACA;EACA,OD7NrB;EC8NqB;;AAGR;EACI,YD1NT;EC2NS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,OD5PrB;;AC+PiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,ODzRjB;EC0RiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODhTrB;ECiTqB;EACA;EACA;;AAOZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YDtUR;ECuUQ;EACA;;AAGJ;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACA;;AAGA;EACI;EACA,OD/WjB;ECgXiB;EACA;EACA;;AAOpB;EACI,YDxXA;ECyXA,OD1XA;EC2XA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODvYT;ECwYS,kBDvYR;ECwYQ;;AAEA;EACI;EACA;EACA,OD9Yb;EC+Ya;EACA;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,OD5ZR;EC6ZQ;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA,ODvaR;ECwaQ;EACA;;AAGA;EACI;EACA;EACA;;;AC/apB;EACE;EACA;;AAEA;EACI;EACA;EACA;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA,OFlBI;EEmBJ;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA,kBFXS;EEYT;EACA,OF/BI;EEgCJ;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA,kBF/BS;EEgCT;;AAEA;EACE;EACA;EACA;EACA,OFxDE;;;AGAR;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH9DhB;EG+DgB;;AAGJ;EACI;EACA;;;AC5E5B;EACI;EACA;;AAGA;EACI;EACA;EACA;EACA,OJVD;EIWC;EACA;;AAIJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJ7BR;EI8BQ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJnBP;EIoBO;EACA;EACA,OJxCZ;;AI2CQ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ1CZ;EI2CY;EACA;;AAGJ;EACI,OJzDjB;EI0DiB;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJlEhB;EImEgB;EACA;;AAGJ;EACI,OJxEhB;EIyEgB;EACA;;AAIR;EACI;EACA;EACA,kBJzFhB;EI0FgB;EACA;EACA,OJ1EX;EI2EW;EACA;EACA;EACA;EACA;EACA;EACA;;AAKR;EACK;;;ACzGrB;EACI;EACA;EACA;EACA;;AAIA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OLlBL;EKmBK;EACA;EACA,kBLHE;EKIF,OLtBL;EKuBK;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OLhCL;EKiCK;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OL1DT;EK2DS;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,OL9Eb;EK+Ea;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBL3EP;EK4EO;;AAIR;EACI;EACA,kBLlFH;EKmFG;EACA;EACA,OLvGR;EKwGQ;EACA;EACA;EACA;EACA;EACA;EACA;;;AC9GhB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ONfL;EMgBK;EACA;;AAGJ;EACI;EACA;EACA,ONJC;EMKD;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;;ACtDhB;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAGF;EACE;;;AAMR;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;;AACA;EACE;;;AChFV;EAEI;;AAEA;EACI;EACA;EACA;EACA,ORTD;EQUC;EACA;EACA,kBRMM;EQLN,ORbD;EQcC;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAMA;EACI;EACA;EACA;EACA;EACA,kBRlCJ;EQmCI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA,kBR7CN;EQ8CM;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ORzEjB;EQ0EiB,QR1EjB;;AQ8ES;EACI,OR/Eb;EQgFa;EACA;EACA;EACA;EACA;EACA;;;ACpFpB;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBTSa;;ASNb;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AACA;EACI;;;AC7BhB;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OV/BT;;AUkCS;EACA;EACA;EACA;EACA;EACA,OVvCT;;AU0CK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVtCN;EUuCM,OVvDZ;EUwDY;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OVjEhB;EUkEgB;EACA;;AAEA;EACI;;AAIR;EACI,cV5EhB;EU6EgB,kBV7DP;EU8DO;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OVxFjB;EUyFiB;;AAEA;EACI;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVrFP;EUsFO,OVxGZ;EUyGY;EACA;EACA;EACA;;AAEA;EACI,kBV7FX;;AUgGO;EACI;EACA,kBVlGX;;AUuGD;EACQ;EACA;EACA,OV7Hb;EU8Ha;EACA;;AAEA;EACI;EACA,OVnIjB;;AUsIa;EACI,OVvIjB;EUwIiB;EACA;EACA;;AAEA;EACA,OV7IjB;;;AWCP;EACI;EACA;EACA;EACA,kBXYa;EWXb;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEC;EACG;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBXlCZ;EWmCY;EACA;EACA;EACA;EACA;;AAKR;EACI;EACA,kBX5BH;EW6BG,OX/CR;EWgDQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAIR;EACI;;AAEA;EACI;EACA;EACA;EACA;;;ACpEhB;EACI;EACA;;AAEA;EACI;EACA;EACA;;AA8CJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBZ7DJ;EY8DI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,kBZpDH;EYqDG;EACA;EACA,OZzER;;AY4EI;EACI;EACA;EACA;EACA;;AAEA;EACI,OZ3ER;EY4EQ;EACA;;AAGJ;EACI,OZ1Fb;EY2Fa;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBZnGZ;EYoGY;EACA;;AAGJ;EACI,OZzGZ;EY0GY;EACA;;AAIR;EACI;EACA;EACA,kBZ1HZ;EY2HY;EACA;EACA,OZ3GP;EY4GO;EACA;EACA;EACA;EACA;EACA;EACA;;AAKR;EACQ;;;ACzHpB;EACE%22,%22file%22:%22main.css%22%7D */

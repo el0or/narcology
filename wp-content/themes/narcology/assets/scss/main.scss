@@ -6,6 +6,16 @@
 @use '_components/main_banner';
 @use '_components/popular_services';
 @use '_components/service_clinic';
+@use '_components/treatment_features';
+@use '_components/steps_help';
+@use '_components/doctors';
+@use '_components/guarantees';
+@use '_components/sertificates';
+@use '_components/section_form';
+@use '_components/services_price';
+@use '_components/articles';
+
+
 
 .site-main {
   margin: 0 auto;
