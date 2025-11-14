@@ -12,6 +12,14 @@
     <div class="topbar">
       <p>Адрес клиники</p>
 
+      <button class="burger-menu" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="menu-overlay"></div>
+
       <div class="nav-social">
           <nav class="navbar">
               <?php
