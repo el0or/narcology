@@ -48,6 +48,48 @@ function theme_register_menus() {
 }
 add_action('init', 'theme_register_menus');
 
+//header adaptive
+
+function header_burger_script() {
+  ?>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const burgerMenu = document.querySelector('.burger-menu');
+    const navSocial = document.querySelector('.nav-social');
+    const menuOverlay = document.querySelector('.menu-overlay');
+    const body = document.body;
+    
+    if (burgerMenu && navSocial) {
+      function toggleMenu() {
+        const isExpanded = burgerMenu.getAttribute('aria-expanded') === 'true';
+        burgerMenu.setAttribute('aria-expanded', !isExpanded);
+        navSocial.classList.toggle('active');
+        burgerMenu.classList.toggle('active');
+        if (menuOverlay) {
+          menuOverlay.classList.toggle('active');
+        }
+        body.classList.toggle('menu-open');
+      }
+      
+      burgerMenu.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleMenu();
+      });
+      
+      // Закрытие меню при клике на затемнение
+      if (menuOverlay) {
+        menuOverlay.addEventListener('click', function() {
+          if (navSocial.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      }
+    }
+  });
+  </script>
+  <?php
+}
+add_action('wp_footer', 'header_burger_script');
 // слайдер
 
 // Подключаем Swiper
