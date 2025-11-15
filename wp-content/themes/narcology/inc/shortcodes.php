@@ -7,6 +7,12 @@ if ( ! defined('ABSPATH') ) { exit; }
  * Выведет безопасный блок с текстом и названием сайта.
  * Подробнее о шорткодах: https://wp-kama.ru/handbook/codex/shortcodes
  */
+
+ // Подключаем файлы шорткодов из поддиректории
+require_once get_template_directory() . '/inc/shortcodes/general_shortcodes.php';
+require_once get_template_directory() . '/inc/shortcodes/section_banner.php';
+require_once get_template_directory() . '/inc/shortcodes/section_popular_services.php';
+
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
   $atts = shortcode_atts([
     'text' => ''
