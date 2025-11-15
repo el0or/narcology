@@ -1,4 +1,3 @@
-
 <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-container">
