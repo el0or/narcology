@@ -1,67 +1,71 @@
 @use 'variables' as var;
 
 .hero {
-  position: relative;
-  text-align: center;
-
-  .main-banner {
-      padding-top: 50px;
-      margin: 0 auto;
-      text-align: center;
-
-      img {
-        width: 100%;
-        max-width: 1375px; 
-      }
-  }
-
-  .hero-title {
-    position: absolute;
-    font-size: 48px;
+    position: relative;
     text-align: center;
-    top: 20%;
-    left: 50%;
-    font-weight: 400;
-    color: var.$white;
-    transform: translateX(-50%);
-    max-width: 1000px;
-    width: 100%;
-  }
 
-  .hero-btn {
-    position: absolute;
-    font-size: 20px;
-    padding: 30px 60px;
-    border-radius: 10px;
-    background-color: var.$purpleBase;
-    border: none;
-    color: var.$white;
-    transform: translateX(-50%);
-    top: 60%;
-  }
+    // Убираем <br> теги, которые добавляет WordPress
+    br {
+        display: none;
+    }
+
+    .main-banner {
+        padding-top: 50px;
+        margin: 0 auto;
+        text-align: center;
+
+        img {
+            width: 100%;
+            max-width: 1375px;
+        }
+    }
+
+    .hero-title {
+        position: absolute;
+        font-size: 48px;
+        text-align: center;
+        top: 20%;
+        left: 50%;
+        font-weight: 400;
+        color: var.$white;
+        transform: translateX(-50%);
+        max-width: 1000px;
+        width: 100%;
+    }
+
+    .hero-btn {
+        position: absolute;
+        font-size: 20px;
+        padding: 30px 60px;
+        border-radius: 10px;
+        background-color: var.$purpleBase;
+        border: none;
+        color: var.$white;
+        transform: translateX(-50%);
+        top: 60%;
+    }
 }
 
 .banner-cards {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  gap: 25px;
-  justify-content: center;
-  z-index: 10;
-  margin-top: -30px;
-  padding-bottom: 50px;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    justify-content: center;
+    z-index: 10;
+    margin-top: -30px;
+    // padding-bottom: 50px;
 
-  .banner-card {
-    padding: 10px 170px;
-    background-color: var.$purpleBase;
-    border-radius: 10px;
+    .banner-card {
+        padding: 10px 170px;
+        background-color: var.$purpleBase;
+        border-radius: 10px;
 
-    p {
-      font-size: 20px;
-      font-weight: 450;
-      padding: 0px 0px;
-      color: var.$white;
+        p {
+            font-size: 20px;
+            font-weight: 450;
+            padding: 0px 0px;
+            color: var.$white;
+        }
     }
-    
-  }
 }

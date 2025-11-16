@@ -10,7 +10,7 @@ add_shortcode('screen_banner', function ($atts, $content = null) {
 
 add_shortcode('screen_banner_background', function ($atts, $content = null) {
     $image_url = trim($content);
-    return '<div class="main-banner"> <img src="' . esc_url($image_url) . '" alt=""></div>';
+    return '<div class="main-banner"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
 add_shortcode('screen_banner_title', function ($atts, $content = null) {
@@ -39,9 +39,5 @@ add_shortcode('screen_banner_cards', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_banner_card', function ($atts, $content = null) {
-    return '<div class="banner-card">
-            <p>' .
-        esc_html(trim($content)) .
-        '</p>
-        </div>';
+    return '<div class="banner-card"><p>' . esc_html(trim($content)) . '</p></div>';
 });
