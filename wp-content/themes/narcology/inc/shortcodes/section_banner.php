@@ -31,8 +31,7 @@ add_shortcode('screen_banner_cards', function ($atts, $content = null) {
     } elseif ($card_count == 2) {
         $width_class = 'width-50';
     }
-    // TODO: Добавить CSS стили для классов width-100 и width-50 в _main_banner.scss
-
+   
     $content = do_shortcode($content);
 
     return '<div class="banner-cards ' . esc_attr($width_class) . '">' . $content . '</div>';

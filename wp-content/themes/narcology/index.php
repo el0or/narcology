@@ -1,16 +1,14 @@
 <?php get_header(); ?>
 
   <div class="site-main">
-    
-      <?php // Выводим контент страницы
-
-if (have_posts()) {
+  <div class="container">
+      <?php if (have_posts()) {
           while (have_posts()) {
               the_post();
               the_content();
           }
       } ?>
-        <div class="container">
+        
          <?php get_template_part('template_parts/section_banner'); ?>
          <?php get_template_part('template_parts/section_popular_services'); ?>
          <?php get_template_part('template_parts/section_services_clinic'); ?>

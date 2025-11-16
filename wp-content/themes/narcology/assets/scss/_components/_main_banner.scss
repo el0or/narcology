@@ -45,21 +45,24 @@
         top: 60%;
     }
 }
-
 .banner-cards {
     position: relative;
     display: flex;
     flex-direction: row;
-    gap: 25px;
+    gap: 25px; 
     justify-content: center;
     z-index: 10;
     margin-top: -30px;
-    // padding-bottom: 50px;
+    max-width: 1375px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
 
     .banner-card {
         padding: 10px 170px;
         background-color: var.$purpleBase;
         border-radius: 10px;
+        box-sizing: border-box;
 
         p {
             font-size: 20px;
@@ -68,4 +71,26 @@
             color: var.$white;
         }
     }
+}
+
+.banner-cards.width-100 {
+    gap: 0; 
+}
+
+.banner-cards.width-100 .banner-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 170px;
+    box-sizing: border-box;
+}
+
+.banner-cards.width-50 {
+    gap: 25px; 
+}
+
+.banner-cards.width-50 .banner-card {
+    width: calc(50% - 12.5px); 
+    max-width: calc(50% - 12.5px);
+    padding: 10px 50px; 
+    box-sizing: border-box;
 }
