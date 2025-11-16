@@ -1,31 +1,47 @@
 <?php
-if ( ! defined('ABSPATH') ) { exit; }
+if (!defined('ABSPATH')) {
+    exit();
+}
 
-// Шорткоды для баннера будут здесь
-
-add_shortcode('screen_banner', function($atts, $content = null) {
-    // Обрабатываем вложенные шорткоды
+add_shortcode('screen_banner', function ($atts, $content = null) {
     $content = do_shortcode($content);
-   
     return '<section class="hero">' . $content . '</section>';
 });
 
-
-add_shortcode('screen_banner_background', function($atts, $content = null) {
-  
+add_shortcode('screen_banner_background', function ($atts, $content = null) {
     $image_url = trim($content);
-
-    return '<div class="main-banner"> <img src="'. esc_url($image_url).'" alt=""></div>';
+    return '<div class="main-banner"> <img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
-
-add_shortcode('screen_banner_title', function($atts, $content = null) {
-  
+add_shortcode('screen_banner_title', function ($atts, $content = null) {
     return '<p class="hero-title">' . esc_html(trim($content)) . '</p>';
 });
 
-
-add_shortcode('screen_banner_button', function($atts, $content = null) {
-  
+add_shortcode('screen_banner_button', function ($atts, $content = null) {
     return '<button class="hero-btn">' . esc_html(trim($content)) . '</button>';
+});
+
+add_shortcode('screen_banner_cards', function ($atts, $content = null) {
+    preg_match_all('/\[screen_banner_card\].*?\[\/screen_banner_card\]/', $content, $matches);
+    $card_count = count($matches[0]);
+
+    $width_class = '';
+    if ($card_count == 1) {
+        $width_class = 'width-100';
+    } elseif ($card_count == 2) {
+        $width_class = 'width-50';
+    }
+    // TODO: Добавить CSS стили для классов width-100 и width-50 в _main_banner.scss
+
+    $content = do_shortcode($content);
+
+    return '<div class="banner-cards ' . esc_attr($width_class) . '">' . $content . '</div>';
+});
+
+add_shortcode('screen_banner_card', function ($atts, $content = null) {
+    return '<div class="banner-card">
+            <p>' .
+        esc_html(trim($content)) .
+        '</p>
+        </div>';
 });
