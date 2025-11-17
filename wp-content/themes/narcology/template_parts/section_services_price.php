@@ -28,8 +28,8 @@
             </div>
             <div class="pricing__visual">
                 <img
-                src="\wp-content\themes\narcology\assets\images\header_icons\guarantees.png"
-                alt="Консультация специалистов"
+                    src="\wp-content\themes\narcology\assets\images\header_icons\guarantees.png"
+                    alt="Консультация специалистов"
                 />
             </div>
         </div>
