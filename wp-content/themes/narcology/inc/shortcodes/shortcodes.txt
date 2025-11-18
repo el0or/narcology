@@ -136,3 +136,12 @@
 [/screen_guarantees_grid]
 [/screen_guarantees]
 [/screen]
+
+[screen]
+[screen_title]наши лицензии и сертификаты[/screen_title]
+[screen_sertificates]
+[screen_sertificates_item]/wp-content/themes/narcology/assets/images/sertificates/sertificat-1.png[/screen_sertificates_item]
+[screen_sertificates_item]/wp-content/themes/narcology/assets/images/sertificates/sertificat-2.png[/screen_sertificates_item]
+[screen_sertificates_item]/wp-content/themes/narcology/assets/images/sertificates/sertificat-3.png[/screen_sertificates_item]
+[/screen_sertificates]
+[/screen]
