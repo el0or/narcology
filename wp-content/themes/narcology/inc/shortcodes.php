@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/shortcodes/section_banner.php';
 require_once get_template_directory() . '/inc/shortcodes/section_popular_services.php';
 require_once get_template_directory() . '/inc/shortcodes/section_treatment_features.php';
 require_once get_template_directory() . '/inc/shortcodes/section_steps_help.php';
+require_once get_template_directory() . '/inc/shortcodes/section_guarantees.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(
