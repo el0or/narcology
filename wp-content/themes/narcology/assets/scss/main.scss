@@ -19,11 +19,6 @@
 }
 
 section.container_section {
-    // Убираем <br> теги, которые добавляет WordPress
-    br {
-        display: none;
-    }
-
     padding-top: 25px;
     padding-bottom: 25px;
 }
