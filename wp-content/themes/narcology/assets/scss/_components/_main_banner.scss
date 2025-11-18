@@ -78,6 +78,8 @@
     max-width: 100%;
     padding: 10px 170px;
     box-sizing: border-box;
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 .banner-cards.width-50 {
@@ -89,4 +91,6 @@
     max-width: calc(50% - 12.5px);
     padding: 10px 50px; 
     box-sizing: border-box;
+    margin-left: 10px;
+    margin-right: 10px;
 }
