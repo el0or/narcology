@@ -1,6 +1,6 @@
 @use 'variables' as var;
 
-.steps-help{
+.steps-help {
     .steps-help-title-subtitle {
         display: flex;
         align-items: center;
@@ -31,6 +31,8 @@
             background-size: cover;
             background-position: center;
             min-height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
 
             .steps-help-card-icon {
                 width: 40px;
@@ -45,5 +47,26 @@
                 padding-left: 20px;
             }
         }
+    }
+}
+
+// Адаптивность для 1 карточки
+.steps-help-grid.width-100 {
+    grid-template-columns: 1fr !important;
+    gap: 0;
+
+    .steps-help-card {
+        padding: 10px 170px;
+        box-sizing: border-box;
+    }
+}
+
+.steps-help-grid.width-50 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 25px;
+
+    .steps-help-card {
+        padding: 10px 50px;
+        box-sizing: border-box;
     }
 }
