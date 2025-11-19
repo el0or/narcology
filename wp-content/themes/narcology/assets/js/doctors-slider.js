@@ -51,6 +51,28 @@
 //     if (abs === 0) slide.classList.add("active");
 //   });
 // }
+
+// сортировка слайдов
+const customOrder = [6, 4, 2, 1, 3, 5, 7];
+
+window.addEventListener("DOMContentLoaded", () => {
+  const wrapper = document.querySelector(".doctorsSwiper .swiper-wrapper");
+  const slides = Array.from(wrapper.children);
+
+  // переставляем карточки
+  const reordered = customOrder.map(num => slides[num - 1]).filter(Boolean);
+
+  wrapper.innerHTML = "";
+  reordered.forEach(sl => wrapper.appendChild(sl));
+
+  swiper.init();
+
+  // ставим центральную карточку активной
+  swiper.slideTo(3, 0); // индекс 3 = 4-я карточка (в центре)
+});
+
+
+
 const swiper = new Swiper(".doctorsSwiper", {
   slidesPerView: "auto",
   centeredSlides: true,
@@ -59,6 +81,7 @@ const swiper = new Swiper(".doctorsSwiper", {
   speed: 600,
   grabCursor: true,
   slideToClickedSlide: true,
+  init: false, // ВАЖНО — отключаем автозапуск!
   on: {
     init(sw) {
       updateDepthEffect(sw);
@@ -84,6 +107,7 @@ const swiper = new Swiper(".doctorsSwiper", {
     },
   },
 });
+
 
 // функция визуального эффекта
 function updateDepthEffect(swiper) {
