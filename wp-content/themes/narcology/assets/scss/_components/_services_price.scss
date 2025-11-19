@@ -71,6 +71,78 @@
                 display: block;
             }
         }
+    }
 
+    @media (max-width:1500px) {
+        .pricing {
+            max-width: 1300px;
+
+            .pricing__list {
+                .pricing__items {
+                    .pricing__item {
+                        min-width: 600px;
+                    }
+                }
+            }
+
+            .pricing__visual {
+                img {
+                    width: 500px;
+                    height: 360px;
+                }
+            }
+        }
+    }
+
+    @media (max-width:1350px) {
+        .pricing {
+            max-width: 1000px;
+
+            .pricing__list {
+                .pricing__items {
+                    .pricing__item {
+                        min-width: 480px;
+                    }
+                }
+
+                .pricing__button {
+                    font-size: 18px;
+                    padding: 20px 60px;
+                    min-width: 300px;
+                }
+            }
+
+            .pricing__visual {
+                img {
+                    width: 400px;
+                    height: 300px;
+                }
+            }
+        }
+    }
+
+    @media (max-width:1024px) {
+        .pricing {
+            max-width: 1000px;
+            grid-template-columns: 1fr;
+
+            .pricing__list {
+                .pricing__items {
+                    .pricing__item {
+                        min-width: 600px;
+                    }
+                }
+
+                .pricing__button {
+                    font-size: 18px;
+                    padding: 20px 60px;
+                    min-width: 320px;
+                }
+            }
+
+            .pricing__visual {
+                display: none;
+            }
+        }
     }
 }

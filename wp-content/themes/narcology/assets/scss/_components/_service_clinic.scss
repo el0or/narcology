@@ -96,8 +96,76 @@
             }
 
         }
-        }
+        }   
+    }
 
-        
+    @media (max-width: 1400px) {
+        .services-section {
+            .service-card-grid {
+                padding: 0px 16px;
+            }
+        }
+    }
+
+    @media (max-width: 1120px) {
+        .services-section {
+            .service-card-grid {
+                gap: 15px;
+                // grid-template-columns: repeat(3, 1fr);
+                .service-card {
+                    .card-header {
+                        h2 {
+                            font-size: 20px;
+                            margin: 5px 0px;
+                        }
+                    }
+
+                    .placeholder-text {
+                        margin: 5px 0px;
+                        font-size: 14px;
+                    }
+
+                    .card-content {
+                        .pricing {
+                            font-size: 18px;
+                        }
+
+                        .video-section {
+                            .video-placeholder  {
+                                width: 40px;
+                                height: 40px;
+                            }
+
+                            .video-link {
+                                font-size: 13px;
+                            }
+                        }
+
+                        .learn-more-btn {
+                            font-size: 12px;
+                            padding: 14px 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 915px) {
+        .services-section {
+            .service-card-grid {
+                grid-template-columns: repeat(3, 1fr);
+                
+            }
+        }
+    }
+
+    @media (max-width: 700px) {
+        .services-section {
+            .service-card-grid {
+                grid-template-columns: repeat(2, 1fr);
+                
+            }
+        }
     }
 }
