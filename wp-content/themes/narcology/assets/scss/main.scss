@@ -14,8 +14,18 @@
 @use '_components/services_price';
 @use '_components/articles';
 
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
 .site-main {
-    margin: 0 auto;
+  margin: 0 auto;
+  width: 100%;
+
 }
 
 section.container_section {
@@ -37,4 +47,11 @@ section.container_section {
     max-width: 634px;
     margin: auto;
     margin-bottom: 20px;
+}
+
+
+@media (max-width: 1024px) {
+    .section-title-h2 {
+        font-size: 28px;
+    }
 }

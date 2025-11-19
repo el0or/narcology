@@ -437,3 +437,39 @@
         }
     }
 }
+
+@media (max-width: 1024px) {
+    .site-footer {
+        .footer-main {
+            .footer-container {
+                .footer-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 32px;
+
+                    .footer-company { order: 1; }
+                    .footer-right   { order: 2; }
+                    .footer-links   { order: 3; }
+                    .footer-contacts { order: 4; }
+                }
+
+                .footer-services {
+                    .footer-services-list {
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+                }
+            }
+        }
+
+        .footer-bottom {
+            .footer-container {
+                text-align: center;
+
+                .footer-partner,
+                .footer-legal {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+}

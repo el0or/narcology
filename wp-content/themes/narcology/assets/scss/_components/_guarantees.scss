@@ -9,10 +9,6 @@
         margin: 0 auto;
         position: relative;
 
-        .guarantees-img {
-
-        }
-
         .guarantee-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -74,4 +70,180 @@
         }
     }
 
+    @media (max-width: 1400px) {
+        padding-top: 50px;;
+        .guarantees-grid-img {
+            max-width: 1200px;
+
+            .guarantee-grid {
+                max-width: 610px;
+                top: -5%;
+                left: 50%;
+
+                .guarantee-quadrant {
+                    .guarantee-text {
+                        font-size: 16px
+                    }   
+                }
+            }
+
+            .guarantees-img {
+                img {
+                    height: 500px;
+                    width: 700px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1200px) {
+        .guarantees-grid-img {
+            max-width: 1000px;
+
+            .guarantee-grid {
+                max-width: 520px;
+                max-height: 400px;
+                top: -5%;
+                left: 50%;
+
+                .guarantee-quadrant {
+                    .guarantee-icon {
+                        height: 50px;
+                        width: 50px;
+
+                        img {
+                            height: 32px;
+                            width: 32px;
+                        }
+                    }
+                    
+                    .guarantee-text {
+                        font-size: 16px
+                    }   
+                }
+            }
+
+            .guarantees-img {
+                img {
+                    height: 420px;
+                    width: 600px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .guarantees-grid-img {
+            max-width: 800px;
+
+            .guarantee-grid {
+                max-width: 480px;
+                max-height: 380px;
+                top: -5%;
+                left: 43%;
+
+                .guarantee-quadrant {
+                    padding: 20px 15px;
+
+                    .guarantee-icon {
+                        height: 50px;
+                        width: 50px;
+
+                        img {
+                            height: 32px;
+                            width: 32px;
+                        }
+                    }
+                    
+                    .guarantee-text {
+                        font-size: 14px
+                    }   
+                }
+            }
+
+            .guarantees-img {
+                img {
+                    height: 380px;
+                    width: 520px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 850px) {
+        .guarantees-grid-img {
+            max-width: 600px;
+
+            .guarantee-grid {
+                max-width: 400px;
+                max-height: 380px;
+                top: -5%;
+                left: 43%;
+
+                .guarantee-quadrant {
+                    padding: 20px 15px;
+
+                    .guarantee-icon {
+                        height: 40px;
+                        width: 40px;
+
+                        img {
+                            height: 24px;
+                            width: 24px;
+                        }
+                    }
+                    
+                    .guarantee-text {
+                        font-size: 13px
+                    }   
+                }
+            }
+
+            .guarantees-img {
+                img {
+                    height: 320px;
+                    width: 440px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 730px) {
+        height: 400px;
+
+        .guarantees-grid-img {
+            max-width: 600px;
+
+            .guarantee-grid {
+                max-width: 630px;
+                max-height: 500px;
+                top: -5%;
+                left: 0%;
+
+                .guarantee-quadrant {
+                    padding: 40px 15px;
+
+                    .guarantee-icon {
+                        height: 40px;
+                        width: 40px;
+
+                        img {
+                            height: 24px;
+                            width: 24px;
+                        }
+                    }
+                    
+                    .guarantee-text {
+                        font-size: 15px
+                    }   
+                }
+            }
+
+            .guarantees-img {
+                img {
+                    display: none;
+                }
+            }
+        }
+    }
 }

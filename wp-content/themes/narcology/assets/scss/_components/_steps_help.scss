@@ -70,3 +70,76 @@
         box-sizing: border-box;
     }
 }
+
+
+    @media (max-width: 1400px) {
+        .steps-help-grid {
+            gap: 25px;
+            padding: 50px 16px 0px 16px;
+
+            .steps-help-card {
+                max-height: 200px;
+                max-width: 400px;
+                border-radius: 10px;
+
+                .steps-help-card-title {
+                    width: 200px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1300px) {
+        .steps-help-grid {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 1000px;
+
+            .steps-help-card {
+                margin: auto;
+                max-height: 300px;
+                max-width: 500px;
+                width: 100%;
+                height: 100%;
+                border-radius: 10px;
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .steps-help-grid {
+            max-width: 800px;
+
+            .steps-help-card {
+                margin: auto;
+                max-height: 250px;
+                max-width: 400px;
+                width: 100%;
+                height: 100%;
+                border-radius: 10px;
+            }
+        }
+    }
+
+    @media (max-width: 850px) {
+        .steps-help-title-subtitle {
+            .steps-help-subtitle {
+                font-size: 20px;
+            }
+        }
+        
+
+        .steps-help-grid {
+            max-width: 650px;
+
+            .steps-help-card {
+                margin: auto;
+                max-height: 150px;
+                max-width: 330px;
+                width: 100%;
+                height: 100%;
+                border-radius: 10px;
+            }
+        }
+    }
+
+
