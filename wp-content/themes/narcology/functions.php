@@ -53,38 +53,48 @@ function header_burger_script() {
   ?>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-    const burgerMenu = document.querySelector('.burger-menu');
-    const navSocial = document.querySelector('.nav-social');
-    const menuOverlay = document.querySelector('.menu-overlay');
-    const body = document.body;
-    
-    if (burgerMenu && navSocial) {
-      function toggleMenu() {
-        const isExpanded = burgerMenu.getAttribute('aria-expanded') === 'true';
-        burgerMenu.setAttribute('aria-expanded', !isExpanded);
-        navSocial.classList.toggle('active');
-        burgerMenu.classList.toggle('active');
-        if (menuOverlay) {
-          menuOverlay.classList.toggle('active');
-        }
-        body.classList.toggle('menu-open');
-      }
+      const burgerMenu = document.querySelector('.burger-menu');
+      const navSocial = document.querySelector('.nav-social');
+      const menuOverlay = document.querySelector('.menu-overlay');
+      const body = document.body;
       
-      burgerMenu.addEventListener('click', function(e) {
-        e.stopPropagation();
-        toggleMenu();
-      });
-      
-      // Закрытие меню при клике на затемнение
-      if (menuOverlay) {
-        menuOverlay.addEventListener('click', function() {
-          if (navSocial.classList.contains('active')) {
-            toggleMenu();
+      if (burgerMenu && navSocial) {
+        
+        function toggleMenu() {
+          const isExpanded = burgerMenu.getAttribute('aria-expanded') === 'true';
+          burgerMenu.setAttribute('aria-expanded', !isExpanded);
+
+          navSocial.classList.toggle('active');
+          burgerMenu.classList.toggle('active');
+
+          if (menuOverlay) {
+            menuOverlay.classList.toggle('active');
           }
+
+          // Блокировка/разблокировка скролла
+          if (!isExpanded) {
+            body.classList.add('menu-open');   // меню открылось → запрет скролла
+          } else {
+            body.classList.remove('menu-open'); // меню закрылось → вернуть скролл
+          }
+        }
+        
+        burgerMenu.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleMenu();
         });
+        
+        // Закрытие меню при клике на затемнение
+        if (menuOverlay) {
+          menuOverlay.addEventListener('click', function() {
+            if (navSocial.classList.contains('active')) {
+              toggleMenu();
+            }
+          });
+        }
       }
-    }
   });
+
   </script>
   <?php
 }
@@ -120,4 +130,3 @@ function enqueue_swiper_assets() {
     );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
-
