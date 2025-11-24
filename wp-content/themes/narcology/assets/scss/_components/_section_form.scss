@@ -7,6 +7,9 @@
     background-position: center;
     padding-top: 50px;
     padding-bottom: 50px;
+    max-width: 1380px;
+    margin: auto;
+    border-radius: 20px;
 
     .layout-shell {
         width: 100%;
@@ -16,7 +19,7 @@
 
         .calculator {
             width: min(940px, 100%);
-            background: rgb(255, 255, 255, 50%);
+            background: var.$white;
             border-radius: 20px;
             padding: clamp(32px, 6vw, 56px);
             text-align: center;
@@ -24,6 +27,7 @@
             flex-direction: column;
             gap: clamp(20px, 3vw, 32px);
             backdrop-filter: blur(12px);
+            border-top: 10px solid var.$yellowLight;
 
             .calculator__title {
                 margin: 0;
@@ -31,6 +35,7 @@
                 font-weight: 700;
                 letter-spacing: 0.01em;
                 color: var.$text;
+                text-transform: uppercase;
             }
 
                 .calculator__subtitle {
@@ -55,10 +60,10 @@
                     gap: 12px;
                     padding: 0 clamp(16px, 3vw, 24px);
                     border-radius: 4px;
-                    background-color: var.$yellowLight;
-                    color: var.$black;
-                    border: 1px solid transparent;
-                    flex: 1 1 240px;
+                    background-color: var.$grayLightest;
+                    color: var.$grayBase;
+                    border: 1px solid var.$grayBase;
+                    max-width: 240px;
                     min-height: 64px;
                     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 
@@ -76,14 +81,12 @@
                     }
 
                     &:focus-within {
-                        border-color: var.$white;
-                        background-color: var.$yellowLightest;
                         box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
                     }
 
                     input {
                         flex: 1 1 auto;
-                        background: transparent;
+                        background: none !important;
                         border: none;
                         outline: none;
                         font: inherit;
@@ -91,7 +94,7 @@
                         font-size: clamp(16px, 2.5vw, 18px);
 
                         &::placeholder {
-                            color: rgba(255, 255, 255, 0.55);
+                            color: var.$grayLight;
                         }
                     }
                 }
@@ -185,7 +188,7 @@
                     align-items: stretch;
 
                     .form-field {
-                        flex: 1 1 100%;
+                        max-width: 100%;
                         min-height: 56px;
                     }
 

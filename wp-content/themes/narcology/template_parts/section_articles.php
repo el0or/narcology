@@ -1,128 +1,65 @@
-<section class="container_section">
-    <h2 class="section-title-h2">
-        Статьи
-    </h2>
-
-    <!-- <div class="articles-grid">
-        <div class="articles-card">
-            <div class="articles-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\articles\Background.png" alt="">
-            </div>
-
-            <div class="articles-card-content">
-                <button class="articles-card-btn">
-                    подробнее
-                </button>
-            </div>
-        </div>
-        
-        <div class="articles-card">
-            <div class="articles-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\articles\Background.png" alt="">
-            </div>
-
-            <div class="articles-card-content">
-                <button class="articles-card-btn">
-                    подробнее
-                </button>
-            </div>
-        </div>
-
-        <div class="articles-card">
-            <div class="articles-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\articles\Background.png" alt="">
-            </div>
-
-            <div class="articles-card-content">
-                <button class="articles-card-btn">
-                    подробнее
-                </button>
-            </div>
-        </div>
-
-        <div class="articles-card">
-            <div class="articles-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\articles\Background.png" alt="">
-            </div>
-
-            <div class="articles-card-content">
-                <button class="articles-card-btn">
-                    подробнее
-                </button>
-            </div>
-        </div>
-    </div> -->
-    <div class="service-card-grid">
-        <div class="service-card">
-            <div class="card-header">
-                <h2>АЛКОГОЛИЗМ</h2>
-            </div>
-            <p class="placeholder-text">Текст</p>
-            <div class="service-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
-            </div>
-            <div class="card-content">
-                <p class="pricing">от 1600 Р выезд</p>
-                <div class="video-section">
-                    <div class="video-placeholder"></div>
-                    <a href="#" class="video-link">Смотреть видео</a>
+<div class="articles">
+    <div class="articles__wrapper">
+        <button class="articles__control articles__control--prev" aria-label="Назад">
+            <span>&lt;</span>
+        </button>
+        <h2 class="section-title-h2">Статьи</h2>
+        <div class="articles__grid">
+            <article class="article-card">
+                <div class="article-card__image">
+                    <span class="article-card__tag">Алкоголизм</span>
                 </div>
-                <button class="learn-more-btn">УЗНАТЬ ПОДРОБНЕЕ</button>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="card-header">
-                <h2>НАРКОМАНИЯ</h2>
-            </div>
-            <p class="placeholder-text">Текст</p>
-            <div class="service-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
-            </div>
-            <div class="card-content">
-                <p class="pricing">от 1600 Р выезд</p>
-                <div class="video-section">
-                    <div class="video-placeholder"></div>
-                    <a href="#" class="video-link">Смотреть видео</a>
+                <div class="article-card__body">
+                    <h3 class="article-card__title">Причины алкоголизма</h3>
+                    <p class="article-card__excerpt">
+                        Алкогольная зависимость — это патологическое состояние, характеризующееся
+                        непреодолимым желанием.
+                    </p>
+                    <button class="article-card__cta">Читать подробнее</button>
                 </div>
-                <button class="learn-more-btn">УЗНАТЬ ПОДРОБНЕЕ</button>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="card-header">
-                <h2>ПСИХИАТРИЯ</h2>
-            </div>
-            <p class="placeholder-text">Текст</p>
-            <div class="service-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
-            </div>
-            <div class="card-content">
-                <p class="pricing">от 1600 Р выезд</p>
-                <div class="video-section">
-                    <div class="video-placeholder"></div>
-                    <a href="#" class="video-link">Смотреть видео</a>
+            </article>
+            <article class="article-card">
+                <div class="article-card__image">
+                    <span class="article-card__tag">Наркомания</span>
                 </div>
-                <button class="learn-more-btn">УЗНАТЬ ПОДРОБНЕЕ</button>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="card-header">
-                <h2>РЕАБИЛИТАЦИЯ</h2>
-            </div>
-            <p class="placeholder-text">Текст</p>
-            <div class="service-card-img">
-                <img src="\wp-content\themes\narcology\assets\images\header_icons\img-card-services.png" alt="">
-            </div>
-            <div class="card-content">
-                <p class="pricing">от 1600 Р выезд</p>
-                <div class="video-section">
-                    <div class="video-placeholder"></div>
-                    <a href="#" class="video-link">Смотреть видео</a>
+                <div class="article-card__body">
+                    <h3 class="article-card__title">Причины наркомании</h3>
+                    <p class="article-card__excerpt">
+                        Алкогольная зависимость — это патологическое состояние, характеризующееся
+                        непреодолимым желанием.
+                    </p>
+                    <button class="article-card__cta">Читать подробнее</button>
                 </div>
-                <button class="learn-more-btn">УЗНАТЬ ПОДРОБНЕЕ</button>
-            </div>
+            </article>
+            <article class="article-card">
+                <div class="article-card__image">
+                    <span class="article-card__tag">Алкоголизм</span>
+                </div>
+                <div class="article-card__body">
+                    <h3 class="article-card__title">Причины алкоголизма</h3>
+                    <p class="article-card__excerpt">
+                        Алкогольная зависимость — это патологическое состояние, характеризующееся
+                        непреодолимым желанием.
+                    </p>
+                    <button class="article-card__cta">Читать подробнее</button>
+                </div>
+            </article>
+            <article class="article-card">
+                <div class="article-card__image">
+                    <span class="article-card__tag">Алкоголизм</span>
+                </div>
+                <div class="article-card__body">
+                    <h3 class="article-card__title">Причины алкоголизма</h3>
+                    <p class="article-card__excerpt">
+                        Алкогольная зависимость — это патологическое состояние, характеризующееся
+                        непреодолимым желанием.
+                    </p>
+                    <button class="article-card__cta">Читать подробнее</button>
+                </div>
+            </article>
         </div>
+        <button class="articles__control articles__control--next" aria-label="Вперед">
+            <span>&gt;</span>
+        </button>
     </div>
-</section>
+</div>

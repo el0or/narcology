@@ -14,38 +14,35 @@ add_shortcode('screen_steps_help_subtitle', function ($atts, $content = null) {
         '</p></div>';
 });
 
-add_shortcode('screen_steps_help_cards', function ($atts, $content = null) {
-
-    preg_match_all(
-        '/\[screen_steps_help_card\].*?\[\/screen_steps_help_card\]/s',
-        $content,
-        $matches,
-    );
-    $card_count = count($matches[0]);
-
-    $width_class = '';
-    if ($card_count == 1) {
-        $width_class = 'width-100';
-    } elseif ($card_count == 2) {
-        $width_class = 'width-50';
-    }
-
+add_shortcode('screen_steps', function ($atts, $content = null) {
     $content = do_shortcode($content);
-
-    $class_attr = $width_class ? ' ' . esc_attr($width_class) : '';
-    return '<div class="steps-help-grid' . $class_attr . '">' . $content . '</div>';
+    return '<div class="steps-img">' . $content . '</div>';
 });
 
-add_shortcode('screen_steps_help_card', function ($atts, $content = null) {
+add_shortcode('screen_steps_list', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="steps-help-card">' . $content . '</div>';
+    $content = preg_replace('/\s*<br\s*\/?>\s*/i', '', $content);
+    $content = trim($content);
+    return '<div class="steps">' . $content . '</div>';
 });
 
-add_shortcode('screen_steps_help_card_icon', function ($atts, $content = null) {
+add_shortcode('screen_step_card', function ($atts, $content = null) {
+    $atts = shortcode_atts([
+        'img' => ''
+    ], $atts);
+
+    $text = esc_html(trim($content));
+    $img  = esc_url($atts['img']);
+
+    return '
+        <article class="step-card">
+            <img src="' . $img . '" alt="">
+            <p>' . $text . '</p>
+        </article>
+    ';
+});
+
+add_shortcode('screen_steps_media', function ($atts, $content = null) {
     $image_url = trim($content);
-    return '<div class="steps-help-card-icon"><img src="' . esc_url($image_url) . '" alt=""></div>';
-});
-
-add_shortcode('screen_steps_help_card_title', function ($atts, $content = null) {
-    return '<h4 class="steps-help-card-title">' . esc_html(trim($content)) . '</h4>';
+    return '<div class="steps__image"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });

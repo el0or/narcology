@@ -13,6 +13,8 @@
 @use '_components/section_form';
 @use '_components/services_price';
 @use '_components/articles';
+@use '_components/page_404';
+
 
 
 html, body {
@@ -29,12 +31,12 @@ html, body {
 }
 
 section.container_section {
-    padding-top: 25px;
-    padding-bottom: 25px;
+    padding-top: 100px;
+    padding-bottom: 0px;
 }
 
 .section-title-h2 {
-    font-size: 32px;
+    font-size: 40px;
     font-weight: 700;
     margin: 0;
     text-transform: uppercase;
@@ -44,7 +46,7 @@ section.container_section {
 
 .section-title-h2.background_color {
     background-color: #ffe073;
-    max-width: 634px;
+    max-width: 810px;
     margin: auto;
     margin-bottom: 20px;
 }

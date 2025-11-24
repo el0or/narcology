@@ -1,5 +1,5 @@
 <section class="container_section">
-    <h2 class="section-title-h2">
+    <h2 class="section-title-h2 background_color">
         наши лицензии и сертификаты
     </h2>
 
@@ -13,6 +13,10 @@
                 <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-2.png" alt="">
             </div>
 
+            <div class="block-sertificates-item">
+                <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-3.png" alt="">
+            </div>
+            
             <div class="block-sertificates-item">
                 <img src="\wp-content\themes\narcology\assets\images\sertificates\sertificat-3.png" alt="">
             </div>
