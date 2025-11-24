@@ -8,6 +8,7 @@
         max-width: 1350px;
         margin: 0 auto;
         position: relative;
+        
 
         .guarantee-grid {
             display: grid;
@@ -42,7 +43,7 @@
                 .guarantee-icon {
                     width: 80px;
                     height: 80px;
-                    background-color: var.$yellowLight;
+                    background-color: var.$purpleLight;
                     border-radius: 12px;
                     display: flex;
                     align-items: center;
@@ -52,8 +53,8 @@
                     svg {
                         width: 48px;
                         height: 48px;
-                        color: var.$text;
-                        stroke: var.$text;
+                        color: var.$purpleBase;
+                        stroke: var.$purpleBase;
                     }
                 }
 

@@ -7,139 +7,62 @@
         flex-direction: column;
 
         .steps-help-subtitle {
-            font-size: 24px;
+            font-size: 20px;
             letter-spacing: 1px;
-            color: var.$purpleBase;
-            font-weight: 600;
+            color: var.$text;
+            font-weight: 500;
             margin: 0px;
-            padding: 10px 0px;
+            padding: 0px 0px;
         }
     }
 
-    .steps-help-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 45px;
-        max-width: 1380px;
-        width: 100%;
-        padding-top: 40px;
+    .steps-img {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
         margin: auto;
+        max-width: 1380px;
+        padding-top: 50px;
 
-        .steps-help-card {
-            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/step-serivces-card.png');
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            min-height: 250px;
-            border-radius: 10px;
-            overflow: hidden;
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 0;
 
-            .steps-help-card-icon {
-                width: 40px;
-                height: 40px;
-                padding: 16px 0px 0px 16px;
-            }
+            .step-card {
+                background-color: var.$white;
+                padding: 20px 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                position: relative;
+                border-left: 4px solid var.$yellowLight;
+                max-height: 130px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                max-width: 290px;
 
-            .steps-help-card-title {
-                font-size: 24px;
-                margin: 0px;
-                padding-top: 140px;
-                padding-left: 20px;
-            }
-        }
-    }
-}
+                img {
+                    width: 40px;
+                    height: 40px;
+                }
 
-// Адаптивность для 1 карточки
-.steps-help-grid.width-100 {
-    grid-template-columns: 1fr !important;
-    gap: 0;
-
-    .steps-help-card {
-        padding: 10px 170px;
-        box-sizing: border-box;
-    }
-}
-
-.steps-help-grid.width-50 {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 25px;
-
-    .steps-help-card {
-        padding: 10px 50px;
-        box-sizing: border-box;
-    }
-}
-
-
-    @media (max-width: 1400px) {
-        .steps-help-grid {
-            gap: 25px;
-            padding: 50px 16px 0px 16px;
-
-            .steps-help-card {
-                max-height: 200px;
-                max-width: 400px;
-                border-radius: 10px;
-
-                .steps-help-card-title {
-                    width: 200px;
+                p {
+                    font-size: 16px;
+                    color: var.$text;
+                    line-height: 1.5;
+                    margin: 0;
                 }
             }
         }
-    }
 
-    @media (max-width: 1300px) {
-        .steps-help-grid {
-            grid-template-columns: repeat(2, 1fr);
-            max-width: 1000px;
-
-            .steps-help-card {
-                margin: auto;
-                max-height: 300px;
-                max-width: 500px;
-                width: 100%;
-                height: 100%;
-                border-radius: 10px;
+            .steps__image {
+                img {
+                    width: 330px;
+                    height: 350px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                }
             }
         }
-    }
-
-    @media (max-width: 1024px) {
-        .steps-help-grid {
-            max-width: 800px;
-
-            .steps-help-card {
-                margin: auto;
-                max-height: 250px;
-                max-width: 400px;
-                width: 100%;
-                height: 100%;
-                border-radius: 10px;
-            }
-        }
-    }
-
-    @media (max-width: 850px) {
-        .steps-help-title-subtitle {
-            .steps-help-subtitle {
-                font-size: 20px;
-            }
-        }
-        
-
-        .steps-help-grid {
-            max-width: 650px;
-
-            .steps-help-card {
-                margin: auto;
-                max-height: 150px;
-                max-width: 330px;
-                width: 100%;
-                height: 100%;
-                border-radius: 10px;
-            }
-        }
-    }
-
-
+}

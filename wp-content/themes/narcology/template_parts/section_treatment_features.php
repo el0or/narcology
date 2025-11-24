@@ -12,7 +12,7 @@
         <div class="treatment-card-grid">
             <div class="treatment-card">
                 <div class="treatment-card-icon">
-                    <img src="\wp-content\themes\narcology\assets\images\header_icons\treament-card-icon.svg" alt="">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\home.svg" alt="">
                 </div>
 
                 <h3 class="treatment-card-title">
@@ -36,7 +36,7 @@
 
             <div class="treatment-card">
                 <div class="treatment-card-icon">
-                    <img src="\wp-content\themes\narcology\assets\images\header_icons\treament-card-icon.svg" alt="">
+                    <img src="\wp-content\themes\narcology\assets\images\header_icons\staticionar.svg" alt="">
                 </div>
 
                 <h3 class="treatment-card-title">

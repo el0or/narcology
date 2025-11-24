@@ -38,5 +38,19 @@ add_shortcode('screen_banner_cards', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_banner_card', function ($atts, $content = null) {
-    return '<div class="banner-card"><p>' . esc_html(trim($content)) . '</p></div>';
+    $atts = shortcode_atts([
+        'img' => ''
+    ], $atts);
+
+    $text = esc_html(trim($content));
+    $img  = esc_url($atts['img']);
+
+    return '
+        <div class="banner-card">
+            <div class="text-icon">
+                <p>' . $text . '</p>
+                <img src="' . $img . '" alt="">
+            </div>
+        </div>
+    ';
 });

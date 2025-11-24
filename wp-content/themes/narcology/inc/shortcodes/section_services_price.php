@@ -5,46 +5,40 @@ if (!defined('ABSPATH')) {
 
 add_shortcode('screen_services_price', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="services-price"><div class="pricing">' . $content . '</div></div>';
+    return '<div class="service-price__panel">' . $content . '</div>';
 });
 
-add_shortcode('screen_services_price_pricing_list', function ($atts, $content = null) {
+add_shortcode('screen_services_price_list', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="pricing__list">' . $content . '</div>';
+    return '<div class="service-price__price-list">' . $content . '</div>';
 });
-add_shortcode('screen_services_price_pricing_items', function ($atts, $content = null) {
+
+add_shortcode('screen_services_price_item', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<ul class="pricing__items">' . $content . '</ul>';
+    return '<div class="service-price__item">' . $content . '</div>';
 });
 
-add_shortcode('screen_services_price_pricing_item', function ($atts, $content = null) {
-    $parts = array_pad(explode('|', trim($content)), 2, '');
-    $name = trim($parts[0]);
-    $price = trim($parts[1]);
+add_shortcode('screen_services_price_info', function ($atts, $content = null) {
+    $text = esc_html(trim($content));
+    return '
+    <div class="service-price__info">
+        <span class="service-price__title">'. $text .'</span> 
+        <span class="service-price__line"></span>
+    </div>';
+});
 
-    return sprintf(
-        '<li class="pricing__item">' .
-            '<span class="pricing__service">%s</span>' .
-            '<span class="pricing__price">%s</span>' .
-            '</li>',
-        esc_html($name),
-        esc_html($price),
-    );
+add_shortcode('screen_services_price_price', function ($atts, $content = null) {
+    $text = esc_html(trim($content));
+    return '<span class="service-price__price">'. $text .'</span>';
 });
 
 add_shortcode('screen_services_price_button', function ($atts, $content = null) {
-    return '<button class="pricing__button">' . esc_html(trim($content)) . '</button>';
+    $text = esc_html(trim($content));
+    return '<button class="service-price__cta">' . $text . '</button>';
 });
-add_shortcode('screen_services_price_visual', function ($atts, $content = null) {
-    $parts = array_pad(explode('|', trim($content)), 2, '');
-    $image_url = trim($parts[0]);
-    $alt_text = trim($parts[1]);
 
-    return '<div class="pricing__visual">' .
-        '<img src="' .
-        esc_url($image_url) .
-        '" alt="' .
-        esc_attr($alt_text) .
-        '" />' .
-        '</div>';
+
+add_shortcode('screen_services_price_visual', function ($atts, $content = null) {
+    $image_url = trim($content);
+    return '<div class="service-price__visual"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
