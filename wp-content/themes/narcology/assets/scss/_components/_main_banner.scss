@@ -18,15 +18,16 @@
 
     .hero-title {
         position: absolute;
-        font-size: 48px;
+        font-size: 64px;
         text-align: center;
-        top: 20%;
+        top: 10%;
         left: 50%;
-        font-weight: 400;
+        font-weight: 700;
         color: var.$white;
         transform: translateX(-50%);
         max-width: 1000px;
         width: 100%;
+        text-transform: uppercase;
     }
 
     .hero-btn {
@@ -39,6 +40,8 @@
         color: var.$white;
         transform: translateX(-50%);
         top: 60%;
+        text-transform: uppercase;
+        font-weight: 700;
     }
 }
 .banner-cards {
@@ -55,16 +58,25 @@
     width: 100%;
 
     .banner-card {
-        padding: 10px 170px;
-        background-color: var.$purpleBase;
+        max-width: 370px;
+        width: 100%;
+        padding: 20px 40px;
+        background-color: var.$white;
         border-radius: 10px;
         box-sizing: border-box;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 
-        p {
-            font-size: 20px;
-            font-weight: 450;
-            padding: 0px 0px;
-            color: var.$white;
+        .text-icon {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+
+          p {
+              font-size: 20px;
+              font-weight: 700;
+              padding: 0px 0px;
+              color: var.$text;
+          }
         }
     }
 }

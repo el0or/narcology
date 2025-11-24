@@ -130,3 +130,77 @@ function enqueue_swiper_assets() {
     );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
+
+// поиск меню Ajax search suggestions
+add_action('wp_ajax_search_suggestions', 'search_suggestions');
+add_action('wp_ajax_nopriv_search_suggestions', 'search_suggestions');
+
+function search_suggestions() {
+    $query = sanitize_text_field($_GET['q']);
+
+    $args = [
+        's' => $query,
+        'posts_per_page' => 5,
+        'post_type' => ['post', 'page'], // можно добавить свои CPT
+    ];
+
+    $posts = get_posts($args);
+
+    $suggestions = [];
+
+    foreach ($posts as $post) {
+        $suggestions[] = [
+            'title' => $post->post_title,
+            'link'  => get_permalink($post)
+        ];
+    }
+
+    wp_send_json($suggestions);
+}
+
+function custom_search_script() {
+  ?>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const input = document.querySelector('.live-search');
+        const box = document.querySelector('.search-suggestions');
+
+        input.addEventListener('input', function () {
+            let q = this.value.trim();
+
+            if (q.length < 2) {
+                box.innerHTML = "";
+                box.style.display = "none";
+                return;
+            }
+
+            fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
+                .then(res => res.json())
+                .then(data => {
+                    box.innerHTML = "";
+                    if (data.length === 0) {
+                        box.style.display = "none";
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        let li = document.createElement('li');
+                        li.innerHTML = item.title;
+                        li.addEventListener('click', () => location.href = item.link);
+                        box.appendChild(li);
+                    });
+
+                    box.style.display = "block";
+                });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search')) {
+                box.style.display = "none";
+            }
+        });
+    });
+    </script>
+  <?php
+}
+add_action('wp_footer', 'custom_search_script');

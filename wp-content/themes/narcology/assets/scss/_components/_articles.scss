@@ -1,197 +1,177 @@
 @use 'variables' as var;
+.articles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
 
-    // .articles-grid {
-    //     max-width: 1380px;
-    //     display: grid;
-    //     grid-template-columns: repeat(4, 1fr);
-    //     gap: 25px;
-    //     margin: 0 auto;
-
-
-    //     .articles-card {
-    //         background-color: white;
-    //         border-radius: 10px;
-    //         overflow: hidden;
-    //         display: flex;
-    //         flex-direction: column;
-    //         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-
-    //         .articles-card-content {
-    //             padding: 25px 30px;
-    //             display: flex;
-    //             flex-direction: column;
-    //             flex-grow: 1;
-                
-    //             .articles-card-btn {
-    //                 margin-top: 200px;
-    //                 padding: 17px 22px;
-    //                 background-color: var.$white;
-    //                 border: 2px solid var.$purpleBase;
-    //                 border-radius: 4px;
-    //                 color: var.$purpleBase;
-    //                 font-size: 14px;
-    //                 font-weight: 600;
-    //                 text-transform: uppercase;
-    //                 letter-spacing: 0.5px;
-    //                 cursor: pointer;
-    //                 transition: all 0.3s ease;
-    //                 width: 100%;
-    //             }
-    //         }
-
-        
-    //     }
-    // }
-
-.service-card-grid {
-    max-width: 1380px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    margin: 0 auto;
-
-    .service-card {
-        background-color: var.$white;
-        border-radius: 10px;
-        overflow: hidden;
+    &__wrapper {
+        width: 100%;
+        max-width: 1380px;
+        position: relative;
         display: flex;
         flex-direction: column;
-        border: 1px solid var.$white;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-        
-        .card-header {
-            background-color: var.$purpleBase;
-            padding: 20px;
-            text-align: center;
-            color: var.$white;
+        gap: 32px;
+    }
+
+    &__header {
+        text-align: center;
+
+        h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    &__control {
+        position: absolute;
+        top: 65%;
+        transform: translateY(-50%);
+        border: none;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: var.$purpleBase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 18px 25px rgba(96, 77, 255, 0.35);
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: translateY(-50%) scale(1.05);
         }
 
-        .card-content {
-            padding: 0px 20px 25px 20px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-
-            .placeholder-text {
-                color: var.$grayLight;
-                font-size: 14px;
-                margin-bottom: 20px;
-            }
-
-            .pricing {
-                color: var.$text;
-                font-size: 23px;
-                text-align: center;
-                margin: 0px;
-                margin-bottom: 20px;
-                
-            }
-
-            .video-section {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 25px;
-                justify-content: center;
-
-                .video-placeholder {
-                    width: 50px;
-                    height: 50px;
-                    background-color: var.$grayLight;
-                    border-radius: 4px;
-                    flex-shrink: 0;
-                }
-
-                .video-link {
-                    color: var.$grayLight;
-                    text-decoration: underline;
-                    font-size: 14px;
-                }
-            }
-
-            .learn-more-btn {
-                margin-top: auto;
-                padding: 17px 22px;
-                background-color: var.$white;
-                border: 2px solid var.$purpleBase;
-                border-radius: 4px;
-                color: var.$purpleBase;
-                font-size: 14px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                width: 100%;
-            }
+        span {
+            transform: translateY(-1px);
         }
-        .service-card-img {
 
-            img {
-                    width: 100%;
-            }
+        &--prev {
+            left: -27px;
+        }
+
+        &--next {
+            right: -27px;
         }
     }
 }
 
-    @media (max-width: 1400px) {
-        .service-card-grid {
-            padding: 0px 16px;
+.article-card {
+    background: var.$white;
+    border-radius: 28px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+
+    &__image {
+        position: relative;
+        height: 200px;
+        background-image: url("/wp-content/themes/narcology/assets/images/header_icons/Banner.png");
+        background-size: cover;
+        background-position: center;
+
+        &--alt {
+            background-image: url("/wp-content/themes/narcology/assets/images/header_icons/Banner.png");
         }
     }
 
-    @media (max-width: 1120px) {
-        .service-card-grid {
-            gap: 15px;
-            // grid-template-columns: repeat(3, 1fr);
-            .service-card {
-                .card-header {
-                    h2 {
-                        font-size: 20px;
-                        margin: 5px 0px;
-                    }
-                }
+    &__tag {
+        position: absolute;
+        left: 24px;
+        bottom: -18px;
+        padding: 8px 18px;
+        background: var.$yellowLight;
+        border-radius: 999px;
+        text-transform: uppercase;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var.$text;
 
-                .placeholder-text {
-                    margin: 5px 0px;
-                    font-size: 14px;
-                }
-
-                .card-content {
-                    .pricing {
-                        font-size: 18px;
-                    }
-
-                    .video-section {
-                        .video-placeholder  {
-                            width: 40px;
-                            height: 40px;
-                        }
-
-                        .video-link {
-                            font-size: 13px;
-                        }
-                    }
-
-                    .learn-more-btn {
-                        font-size: 12px;
-                        padding: 14px 16px;
-                    }
-                }
-            }
+        &--muted {
+            background: var.$yellowLight;
         }
     }
 
-    @media (max-width: 915px) {
-        .service-card-grid {
-            grid-template-columns: repeat(3, 1fr);
-            
+    &__body {
+        padding: 32px 28px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+    }
+
+    &__title {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    &__excerpt {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var.$grayBase;
+        margin: 0;
+    }
+
+    &__cta {
+        margin-top: auto;
+        border: 2px solid var.$purpleBase;
+        border-radius: 12px;
+        background: transparent;
+        color: var.$purpleBase;
+        font-weight: 600;
+        padding: 14px 22px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            background: var.$purpleBase;
+            color: var.$white;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .articles {
+        &__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__control {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .articles {
+        padding: 40px 14px;
+
+        &__grid {
+            grid-template-columns: 1fr;
         }
     }
 
-    @media (max-width: 700px) {
-        .service-card-grid {
-            grid-template-columns: repeat(2, 1fr);
-            
+    .article-card {
+        &__body {
+            padding: 26px 22px 30px;
         }
     }
+}
+

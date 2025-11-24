@@ -36,7 +36,7 @@
           <button type="submit" class="calculator-form__submit">
             Рассчитать
           </button>
-        </form> -->
+        </form>  -->
         <?php echo do_shortcode('[contact-form-7 id="b25ed26" title="calculator form"]'); ?>
         <p class="calculator__terms">
           Нажимая кнопку

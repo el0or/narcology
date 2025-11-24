@@ -85,11 +85,12 @@
 
           <div class="footer-col footer-right">
             <div class="footer-search">
-              <label class="footer-search-input">
+              <label class="search">
                 <svg class="footer-search-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"/>
                 </svg>
-                <input type="search" placeholder="Поиск" aria-label="Поиск по сайту">
+                <input type="search" class="live-search" placeholder="Поиск" aria-label="Поиск по сайту">
+                <ul class="search-suggestions"></ul>
               </label>
             </div>
 
