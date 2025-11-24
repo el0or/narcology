@@ -25,7 +25,7 @@
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: clamp(20px, 3vw, 32px);
+            gap: 40px;
             backdrop-filter: blur(12px);
             border-top: 10px solid var.$yellowLight;
 
@@ -52,6 +52,12 @@
                 justify-content: center;
                 gap: clamp(12px, 2vw, 20px);
                 flex-wrap: wrap;
+
+                p {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    line-height: 0 !important;
+                }
 
                 .form-field {
                     position: relative;

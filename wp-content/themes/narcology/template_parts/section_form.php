@@ -1,18 +1,16 @@
 <section class="section-form">
     <div class="layout-shell">
       <div class="calculator" aria-labelledby="calculator-title">
-        <h1 id="calculator-title" class="calculator__title">
+        <span class="calculator__title">
           Рассчитать стоимость
-        </h1>
+        </span>
         <p class="calculator__subtitle">
           Не нашли категорию или остались вопросы? Оставьте заявку и мы поможем
           вам
         </p>
         <!-- <form class="calculator-form" action="#" method="post">
           <label class="form-field">
-            <span class="form-field__icon" aria-hidden="true">
-              <img src="/wp-content/themes/narcology/assets/images/section-form/people.svg" alt="">
-            </span>
+
             <input
               type="text"
               name="name"
@@ -22,9 +20,6 @@
             />
           </label>
           <label class="form-field">
-            <span class="form-field__icon" aria-hidden="true">
-              <img src="/wp-content/themes/narcology/assets/images/section-form/phone.svg" alt="">
-            </span>
             <input
               type="tel"
               name="phone"
@@ -44,6 +39,6 @@
           согласие на обработку
           <a href="#" class="calculator__terms-link">персональных данных</a>
         </p>
-      </в>
+      </div>
     </div>
 </section>
