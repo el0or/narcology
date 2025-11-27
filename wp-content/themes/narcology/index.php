@@ -8,7 +8,7 @@
               the_content();
           }
       } ?>
-         <?php get_template_part('template_parts/section_doctors'); ?>
+         <!-- <?php get_template_part('template_parts/section_doctors'); ?> -->
       </div>
   </div>
 
