@@ -45,7 +45,7 @@ add_shortcode('screen_cf_terms', function($atts, $content = null) {
     ';
 });
 
-// Поля CF7 [screen_cf7]
+// Поля CF7 [screen_cf7][contact-form-7 id="b25ed26" title="calculator form"]
 add_shortcode('screen_cf7', function($atts, $content = null) {
-    return do_shortcode('[contact-form-7 id="b25ed26" title="calculator form"]');
+    return do_shortcode('[contact-form-7 id="a9f6187" title="calculation form"]');
 });

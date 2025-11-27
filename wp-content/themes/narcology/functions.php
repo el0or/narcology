@@ -157,50 +157,53 @@ function search_suggestions() {
 
     wp_send_json($suggestions);
 }
-
 function custom_search_script() {
   ?>
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const input = document.querySelector('.live-search');
-        const box = document.querySelector('.search-suggestions');
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchBlocks = document.querySelectorAll('.search');
+
+      searchBlocks.forEach(block => {
+        const input = block.querySelector('.live-search');
+        const box = block.querySelector('.search-suggestions');
 
         input.addEventListener('input', function () {
-            let q = this.value.trim();
+          let q = this.value.trim();
 
-            if (q.length < 2) {
-                box.innerHTML = "";
+          if (q.length < 2) {
+            box.innerHTML = "";
+            box.style.display = "none";
+            return;
+          }
+
+          fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
+            .then(res => res.json())
+            .then(data => {
+              box.innerHTML = "";
+              if (data.length === 0) {
                 box.style.display = "none";
                 return;
-            }
+              }
 
-            fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
-                .then(res => res.json())
-                .then(data => {
-                    box.innerHTML = "";
-                    if (data.length === 0) {
-                        box.style.display = "none";
-                        return;
-                    }
+              data.forEach(item => {
+                let li = document.createElement('li');
+                li.innerHTML = item.title;
+                li.addEventListener('click', () => location.href = item.link);
+                box.appendChild(li);
+              });
 
-                    data.forEach(item => {
-                        let li = document.createElement('li');
-                        li.innerHTML = item.title;
-                        li.addEventListener('click', () => location.href = item.link);
-                        box.appendChild(li);
-                    });
-
-                    box.style.display = "block";
-                });
+              box.style.display = "block";
+            });
         });
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.search')) {
-                box.style.display = "none";
-            }
+          if (!e.target.closest('.search')) {
+            box.style.display = "none";
+          }
         });
+      });
     });
-    </script>
+  </script>
   <?php
 }
 add_action('wp_footer', 'custom_search_script');
