@@ -71,7 +71,9 @@
         text-transform: uppercase;
         letter-spacing: 0.02em;
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
         box-shadow: 0 16px 30px rgba(86, 68, 246, 0.25);
 
         &:hover {
@@ -81,7 +83,6 @@
     }
 
     &__visual {
-
         img {
             height: 508px;
             width: 410px;
@@ -105,31 +106,113 @@
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .service-price {
-        padding: 16px;
+        padding: 60px 15px 0 15px;
 
         &__panel {
-            padding: 24px;
+            padding: 0;
+            gap: 0;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        &__price-list {
+            gap: 18px;
+            margin-top: 0;
+            order: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         &__item {
-            flex-direction: column;
-            align-items: flex-start;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            padding: 20px 28px;
+            border-radius: 24px;
+            border-left: 6px solid var.$yellowLight;
+            gap: 12px !important;
+        }
+
+        &__info {
+            width: 100%;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
         }
 
         &__line {
-            display: none;
+            display: none !important;
         }
 
         &__price {
-            font-size: 16px;
+            align-self: flex-start;
+            white-space: normal;
+        }
+
+        &__title {
+            font-size: 20px;
+        }
+
+        &__price {
+            font-size: 18px;
         }
 
         &__cta {
             width: 100%;
+            max-width: 100%;
             text-align: center;
+            font-size: 15px;
+            padding: 20.5px 30px;
+            margin-top: 20px;
+            margin-bottom: 0;
+        }
+
+        &__visual {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            order: 2;
+            width: 100%;
+            margin-top: 20px;
+
+            img {
+                width: 100%;
+                max-width: 345px;
+                height: auto;
+                object-fit: cover;
+                border-radius: 20px;
+                display: block;
+            }
         }
     }
 }
 
+@media (max-width: 480px) {
+    .service-price {
+        padding: 12px;
+
+        &__panel {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        &__item {
+            padding: 12px 16px;
+        }
+
+        &__title {
+            font-size: 16px;
+        }
+
+        &__price {
+            font-size: 14px;
+        }
+
+        &__cta {
+            font-size: 13px;
+            padding: 16px 20px;
+        }
+    }
+}

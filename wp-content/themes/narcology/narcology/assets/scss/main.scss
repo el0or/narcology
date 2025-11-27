@@ -1,0 +1,82 @@
+@use 'variables' as var;
+@use 'mixins';
+@use '_components/header';
+@use '_components/footer';
+@use '_components/main_banner';
+@use '_components/popular_services';
+@use '_components/service_clinic';
+@use '_components/treatment_features';
+@use '_components/steps_help';
+@use '_components/doctors';
+@use '_components/guarantees';
+@use '_components/sertificates';
+@use '_components/section_form';
+@use '_components/services_price';
+@use '_components/articles';
+@use '_components/page_404';
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.site-main {
+    margin: 0 auto;
+    width: 100%;
+
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+}
+
+section.container_section {
+    padding-top: 100px;
+    padding-bottom: 0px;
+}
+
+.section-title-h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-title-h2.background_color {
+    background-color: #ffe073;
+    max-width: 810px;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+    .section-title-h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-main {
+        .container {
+            padding: 0;
+        }
+    }
+
+    section.container_section {
+        padding-top: 60px;
+        padding-bottom: 0px;
+    }
+
+    .section-title-h2 {
+        font-size: 30px;
+        padding: 0 15px;
+        text-align: left;
+    }
+}

@@ -1,0 +1,236 @@
+@use 'variables' as var;
+
+.treatment-features{
+    .treatment-title-subtitle {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+
+        .treatment-subtitle {
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: var.$text; 
+            font-weight: 500;
+            margin: 0px;
+        }
+    }
+
+    .treatment-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 1110px;
+        width: 100%;
+        gap: 40px;
+        padding-top: 50px;
+        margin: auto;
+        
+        @media (max-width: 768px) {
+            display: flex !important;
+            flex-direction: column !important;
+            grid-template-columns: none !important;
+        }
+        
+        .treatment-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border: 5px solid var.$yellowLight;
+            border-radius: 12px;
+
+            .treatment-card-title {
+                font-size: 32px;
+                color: var.$text;
+                text-transform: uppercase;
+                font-weight: 700;
+                z-index: 10;
+            }
+
+            .treatment-card-icon {
+                position: absolute;
+                top: -15%;
+                z-index: 1;
+            }
+
+            .treatment-card-list {
+                list-style: none;
+                text-align: left;
+                margin-bottom: 40px;
+                flex-grow: 1;
+                max-width: 370px;
+                width: 100%;
+
+                li {
+                    color: var.$text;
+                    font-size: 16px;
+                    line-height: 1.8;
+                    padding-left: 30px;
+                    position: relative;
+                }
+
+                li::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 8px;
+                    height: 8px;
+                    background-color: var.$purpleBase;
+                    border-radius: 50%;
+                }
+            }
+
+            .treatment-card-btn {
+                padding: 22px 30px;
+                background-color: var.$purpleBase;
+                border: none;
+                border-radius: 8px;
+                color: var.$white;
+                font-size: 16px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-bottom: -25px;
+            }
+        }
+    }
+
+    @media (max-width: 1150px) {
+        .treatment-card-grid {
+            padding: 50px 16px 0px 16px;
+            max-width: 1000px;
+        }
+    }
+    
+    @media (max-width: 1024px) {
+        .treatment-title-subtitle {
+            .treatment-subtitle {
+                font-size: 20px;
+            }
+        }
+        
+        .treatment-card-grid {
+            max-width: 800px;
+
+            .treatment-card {
+                .treatment-card-title {
+                    font-size: 20px;
+                }
+                
+                .treatment-card-list {
+                    li {
+                        font-size: 14px;
+                    }
+                }
+
+                .treatment-card-btn {
+                    font-size: 14px;
+                    padding: 18px 20px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .treatment-features {
+            .treatment-title-subtitle {
+                padding: 0 15px;
+                
+                .treatment-subtitle {
+                    font-size: 16px;
+                    padding: 0;
+                    text-align: center;
+                }
+            }
+
+            .treatment-card-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                grid-template-columns: none !important;
+                gap: 30px;
+                padding: 30px 15px 0px 15px;
+                max-width: 100%;
+                margin: 0 auto;
+
+                .treatment-card {
+                    max-width: 100%;
+                    width: 100%;
+                    margin: 0 auto;
+                    padding: 60px 20px 20px 20px;
+
+                    .treatment-card-title {
+                        font-size: 18px;
+                    }
+
+                    .treatment-card-list {
+                        max-width: 100%;
+                        margin: 0 auto;
+                        padding-left: 0;
+
+                        li {
+                            font-size: 14px;
+                            line-height: 1.5;
+                            padding-left: 26px;
+                        }
+
+                        li::before {
+                            width: 6px;
+                            height: 6px;
+                            left: 0;
+                        }
+                    }
+
+                    .treatment-card-btn {
+                        font-size: 13px;
+                        padding: 16px 18px;
+                        width: 100%;
+                        max-width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        .treatment-features {
+            .treatment-title-subtitle {
+                padding: 0 15px;
+                
+                .treatment-subtitle {
+                    font-size: 14px;
+                }
+            }
+
+            .treatment-card-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 30px;
+                padding: 20px 15px 0px 15px;
+
+                .treatment-card {
+                    padding: 50px 16px 16px 16px;
+
+                    .treatment-card-title {
+                        font-size: 16px;
+                    }
+
+                    .treatment-card-list {
+                        li {
+                            font-size: 13px;
+                        }
+                    }
+
+                    .treatment-card-btn {
+                        font-size: 12px;
+                        padding: 14px 16px;
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}
