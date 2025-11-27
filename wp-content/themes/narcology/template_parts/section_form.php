@@ -44,6 +44,6 @@
           согласие на обработку
           <a href="#" class="calculator__terms-link">персональных данных</a>
         </p>
-      </в>
+      </div>
     </div>
 </section>

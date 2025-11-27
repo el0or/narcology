@@ -15,19 +15,24 @@
 @use '_components/articles';
 @use '_components/page_404';
 
-
-
-html, body {
+html,
+body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
 }
 
-
 .site-main {
-  margin: 0 auto;
-  width: 100%;
+    margin: 0 auto;
+    width: 100%;
 
+    .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
 }
 
 section.container_section {
@@ -51,9 +56,27 @@ section.container_section {
     margin-bottom: 20px;
 }
 
-
 @media (max-width: 1024px) {
     .section-title-h2 {
         font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-main {
+        .container {
+            padding: 0;
+        }
+    }
+
+    section.container_section {
+        padding-top: 60px;
+        padding-bottom: 0px;
+    }
+
+    .section-title-h2 {
+        font-size: 30px;
+        padding: 0 15px;
+        text-align: left;
     }
 }
