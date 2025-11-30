@@ -70,6 +70,8 @@ add_shortcode('screen_cf7', function ($atts, $content = null) {
             // Удаляем лишние обертки CF7
             $form = preg_replace('/<span class="wpcf7-form-control-wrap[^"]*">/', '', $form);
             $form = preg_replace('/<\/span>/', '', $form);
+            // Удаляем <br> теги
+            $form = preg_replace('/<br\s*\/?>/i', '', $form);
             return $form;
         },
         10,
