@@ -54,6 +54,34 @@
                         text-align: center;
                     }
 
+                    .service-card-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        text-align: left;
+
+                        li {
+                            color: var.$text;
+                            font-size: 16px;
+                            line-height: 1.6;
+                            padding-left: 25px;
+                            position: relative;
+                            margin-bottom: 10px;
+
+                            &::before {
+                                content: "•";
+                                position: absolute;
+                                left: 0;
+                                color: var.$purpleBase;
+                                font-weight: bold;
+                            }
+
+                            &:last-child {
+                                margin-bottom: 0;
+                            }
+                        }
+                    }
+
                     .pricing {
                         color: var.$text;
                         font-size: 18px;

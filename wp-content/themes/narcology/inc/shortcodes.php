@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/shortcodes/section_steps_help.php'
 require_once get_template_directory() . '/inc/shortcodes/section_guarantees.php';
 require_once get_template_directory() . '/inc/shortcodes/section_sertificates.php';
 require_once get_template_directory() . '/inc/shortcodes/section_services_price.php';
+require_once get_template_directory() . '/inc/shortcodes/section_cards.php';
 require_once get_template_directory() . '/inc/shortcodes/section_articles.php';
 require_once get_template_directory() . '/inc/shortcodes/section_doctors_slider.php';
 require_once get_template_directory() . '/inc/shortcodes/section_form.php';
