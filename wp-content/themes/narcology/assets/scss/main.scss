@@ -77,6 +77,11 @@ section.container_section {
     .section-title-h2 {
         font-size: 30px;
         padding: 0 15px;
-        text-align: left;
+        text-align: center;
+    }
+
+    .section-title-h2.background_color {
+        margin-left: 15px;
+        margin-right: 15px;
     }
 }
