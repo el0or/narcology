@@ -36,6 +36,45 @@ class Only_Links_Walker extends Walker_Nav_Menu {
     }
 }
 
+class Mobile_Menu_Walker extends Walker_Nav_Menu {
+    function start_lvl(&$output, $depth = 0, $args = null) {
+        $indent = str_repeat("\t", $depth);
+        $output .= "\n$indent<ul class=\"sub-menu\">\n";
+    }
+    
+    function end_lvl(&$output, $depth = 0, $args = null) {
+        $indent = str_repeat("\t", $depth);
+        $output .= "$indent</ul>\n";
+    }
+    
+    function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
+        $indent = ($depth) ? str_repeat("\t", $depth) : '';
+        
+        $classes = empty($item->classes) ? array() : (array) $item->classes;
+        $classes[] = 'menu-item-' . $item->ID;
+        
+        $has_children = in_array('menu-item-has-children', $classes);
+        
+        $output .= $indent . '<li class="' . implode(' ', $classes) . '">';
+        
+        $url = !empty($item->url) ? esc_attr($item->url) : '#';
+        $title = esc_html($item->title);
+        
+        if ($has_children && $depth === 0) {
+            $output .= '<button class="menu-toggle" aria-expanded="false" aria-label="Открыть подменю">';
+            $output .= '<span class="menu-link">' . $title . '</span>';
+            $output .= '<span class="menu-arrow">▼</span>';
+            $output .= '</button>';
+        } else {
+            $output .= '<a href="' . $url . '">' . $title . '</a>';
+        }
+    }
+    
+    function end_el(&$output, $item, $depth = 0, $args = null) {
+        $output .= "</li>\n";
+    }
+}
+
 
 function theme_register_menus() {
     register_nav_menus([
@@ -93,6 +132,24 @@ function header_burger_script() {
           });
         }
       }
+      
+      // Работа подменю в мобильном меню
+      const menuToggles = document.querySelectorAll('.menu-toggle');
+      menuToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          const submenu = this.nextElementSibling;
+          
+          if (submenu && submenu.classList.contains('sub-menu')) {
+            this.setAttribute('aria-expanded', !isExpanded);
+            submenu.classList.toggle('active');
+            this.classList.toggle('active');
+          }
+        });
+      });
   });
 
   </script>

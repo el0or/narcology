@@ -1,0 +1,263 @@
+<?php
+if ( ! defined('ABSPATH') ) { exit; }
+
+if ( ! defined('NARCOLOGY_VERSION') ) {
+  define('NARCOLOGY_VERSION', wp_get_theme()->get('Version'));
+}
+
+add_action('after_setup_theme', function () {
+  add_theme_support('title-tag');
+  add_theme_support('post-thumbnails');
+  add_theme_support('html5', ['search-form','gallery','caption','comment-list','comment-form']);
+  register_nav_menus([
+    'primary' => __('Primary Menu', 'narcology')
+  ]);
+});
+
+add_action('wp_enqueue_scripts', function () {
+  $dist_css = get_stylesheet_directory() . '/assets/css/main.css';
+  $dist_js  = get_stylesheet_directory_uri() . '/assets/js/main.js';
+
+  $css_ver = file_exists($dist_css) ? filemtime($dist_css) : NARCOLOGY_VERSION;
+  wp_enqueue_style('narcology-styles', get_stylesheet_directory_uri() . '/assets/css/main.css', [], $css_ver);
+
+  wp_enqueue_script('narcology-main', $dist_js, [], NARCOLOGY_VERSION, true);
+});
+
+require_once get_template_directory() . '/inc/shortcodes.php';
+
+//Header nav
+
+class Only_Links_Walker extends Walker_Nav_Menu {
+    function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
+        $url   = ! empty( $item->url ) ? esc_attr( $item->url ) : '#';
+        $title = esc_html( $item->title );
+        $output .= "<a href=\"{$url}\">{$title}</a>";
+    }
+}
+
+class Mobile_Menu_Walker extends Walker_Nav_Menu {
+    function start_lvl(&$output, $depth = 0, $args = null) {
+        $indent = str_repeat("\t", $depth);
+        $output .= "\n$indent<ul class=\"sub-menu\">\n";
+    }
+    
+    function end_lvl(&$output, $depth = 0, $args = null) {
+        $indent = str_repeat("\t", $depth);
+        $output .= "$indent</ul>\n";
+    }
+    
+    function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
+        $indent = ($depth) ? str_repeat("\t", $depth) : '';
+        
+        $classes = empty($item->classes) ? array() : (array) $item->classes;
+        $classes[] = 'menu-item-' . $item->ID;
+        
+        $has_children = in_array('menu-item-has-children', $classes);
+        
+        $output .= $indent . '<li class="' . implode(' ', $classes) . '">';
+        
+        $url = !empty($item->url) ? esc_attr($item->url) : '#';
+        $title = esc_html($item->title);
+        
+        if ($has_children && $depth === 0) {
+            $output .= '<button class="menu-toggle" aria-expanded="false" aria-label="Открыть подменю">';
+            $output .= '<span class="menu-link">' . $title . '</span>';
+            $output .= '<span class="menu-arrow">▼</span>';
+            $output .= '</button>';
+        } else {
+            $output .= '<a href="' . $url . '">' . $title . '</a>';
+        }
+    }
+    
+    function end_el(&$output, $item, $depth = 0, $args = null) {
+        $output .= "</li>\n";
+    }
+}
+
+
+function theme_register_menus() {
+    register_nav_menus([
+        'header_menu' => 'top-menu',
+        'middle_menu' => 'middle-menu',
+        'footer_menu' => 'footer-menu',
+        'footer_low_menu' => 'footer-low-menu',
+    ]);
+}
+add_action('init', 'theme_register_menus');
+
+//header adaptive
+
+function header_burger_script() {
+  ?>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const burgerMenu = document.querySelector('.burger-menu');
+      const navSocial = document.querySelector('.nav-social');
+      const menuOverlay = document.querySelector('.menu-overlay');
+      const body = document.body;
+      
+      if (burgerMenu && navSocial) {
+        
+        function toggleMenu() {
+          const isExpanded = burgerMenu.getAttribute('aria-expanded') === 'true';
+          burgerMenu.setAttribute('aria-expanded', !isExpanded);
+
+          navSocial.classList.toggle('active');
+          burgerMenu.classList.toggle('active');
+
+          if (menuOverlay) {
+            menuOverlay.classList.toggle('active');
+          }
+
+          // Блокировка/разблокировка скролла
+          if (!isExpanded) {
+            body.classList.add('menu-open');   // меню открылось → запрет скролла
+          } else {
+            body.classList.remove('menu-open'); // меню закрылось → вернуть скролл
+          }
+        }
+        
+        burgerMenu.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleMenu();
+        });
+        
+        // Закрытие меню при клике на затемнение
+        if (menuOverlay) {
+          menuOverlay.addEventListener('click', function() {
+            if (navSocial.classList.contains('active')) {
+              toggleMenu();
+            }
+          });
+        }
+      }
+      
+      // Работа подменю в мобильном меню
+      const menuToggles = document.querySelectorAll('.menu-toggle');
+      menuToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          const submenu = this.nextElementSibling;
+          
+          if (submenu && submenu.classList.contains('sub-menu')) {
+            this.setAttribute('aria-expanded', !isExpanded);
+            submenu.classList.toggle('active');
+            this.classList.toggle('active');
+          }
+        });
+      });
+  });
+
+  </script>
+  <?php
+}
+add_action('wp_footer', 'header_burger_script');
+// слайдер
+
+// Подключаем Swiper
+function enqueue_swiper_assets() {
+    // Стили Swiper
+    wp_enqueue_style(
+        'swiper-css',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+        array(),
+        null
+    );
+
+    // Скрипт Swiper
+    wp_enqueue_script(
+        'swiper-js',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+        array(),
+        null,
+        true
+    );
+
+    // Твой кастомный JS для слайдера врачей
+    wp_enqueue_script(
+        'doctors-slider',
+        get_template_directory_uri() . '/assets/js/doctors-slider.js',
+        array('swiper-js'),
+        null,
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
+
+// поиск меню Ajax search suggestions
+add_action('wp_ajax_search_suggestions', 'search_suggestions');
+add_action('wp_ajax_nopriv_search_suggestions', 'search_suggestions');
+
+function search_suggestions() {
+    $query = sanitize_text_field($_GET['q']);
+
+    $args = [
+        's' => $query,
+        'posts_per_page' => 5,
+        'post_type' => ['post', 'page'], // можно добавить свои CPT
+    ];
+
+    $posts = get_posts($args);
+
+    $suggestions = [];
+
+    foreach ($posts as $post) {
+        $suggestions[] = [
+            'title' => $post->post_title,
+            'link'  => get_permalink($post)
+        ];
+    }
+
+    wp_send_json($suggestions);
+}
+
+function custom_search_script() {
+  ?>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const input = document.querySelector('.live-search');
+        const box = document.querySelector('.search-suggestions');
+
+        input.addEventListener('input', function () {
+            let q = this.value.trim();
+
+            if (q.length < 2) {
+                box.innerHTML = "";
+                box.style.display = "none";
+                return;
+            }
+
+            fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
+                .then(res => res.json())
+                .then(data => {
+                    box.innerHTML = "";
+                    if (data.length === 0) {
+                        box.style.display = "none";
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        let li = document.createElement('li');
+                        li.innerHTML = item.title;
+                        li.addEventListener('click', () => location.href = item.link);
+                        box.appendChild(li);
+                    });
+
+                    box.style.display = "block";
+                });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search')) {
+                box.style.display = "none";
+            }
+        });
+    });
+    </script>
+  <?php
+}
+add_action('wp_footer', 'custom_search_script');
