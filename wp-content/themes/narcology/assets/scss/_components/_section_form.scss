@@ -38,7 +38,7 @@
                 text-transform: uppercase;
             }
 
-                .calculator__subtitle {
+            .calculator__subtitle {
                 margin: 0 auto;
                 font-size: 18px;
                 line-height: 1.5;
@@ -52,6 +52,25 @@
                 justify-content: center;
                 gap: clamp(12px, 2vw, 20px);
                 flex-wrap: wrap;
+
+                // Стили для Contact Form 7 структуры
+                .wpcf7 {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
+
+                form {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
 
                 p {
                     margin: 0;
@@ -72,7 +91,21 @@
                     border: 1px solid var.$grayBase;
                     max-width: 240px;
                     min-height: 64px;
-                    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+                    transition:
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease;
+                    width: 100%;
+
+                    // Стили для обёртки Contact Form 7
+                    .wpcf7-form-control-wrap {
+                        display: flex;
+                        align-items: center;
+                        flex: 1 1 auto;
+                        width: 100%;
+                        margin: 0;
+                        padding: 0;
+                    }
 
                     .form-field__icon {
                         display: inline-flex;
@@ -91,14 +124,18 @@
                         box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
                     }
 
-                    input {
+                    input,
+                    input.input-field {
                         flex: 1 1 auto;
                         background: none !important;
-                        border: none;
+                        border: none !important;
                         outline: none;
                         font: inherit;
                         color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
+                        width: 100%;
+                        margin: 0;
+                        padding: 0;
 
                         &::placeholder {
                             color: var.$grayLight;
@@ -116,7 +153,10 @@
                     background-color: var.$purpleBase;
                     color: var.$white;
                     cursor: pointer;
-                    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+                    transition:
+                        transform 0.2s ease,
+                        box-shadow 0.25s ease,
+                        background-color 0.25s ease;
                     min-height: 64px;
                     display: flex;
                     align-items: center;
@@ -135,33 +175,32 @@
             }
 
             .calculator__terms {
-                    margin: 0;
-                    font-size: 16px;
+                margin: 0;
+                font-size: 16px;
+                color: var.$text;
+                line-height: 1.6;
+                letter-spacing: 1.5px;
+
+                &-accent {
+                    font-weight: 600;
                     color: var.$text;
-                    line-height: 1.6;
-                    letter-spacing: 1.5px;
+                }
 
-                    &-accent {
-                        font-weight: 600;
-                        color: var.$text;
-                    }
+                &-link {
+                    color: var.$text;
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: color 0.25s ease;
 
-                    &-link {
+                    &:hover {
                         color: var.$text;
-                        text-decoration: underline;
-                        text-underline-offset: 4px;
-                        transition: color 0.25s ease;
-
-                        &:hover {
-                        color: var.$text;
-                        }
                     }
                 }
+            }
         }
-    }   
+    }
 
-
-     @media (max-width: 1024px) {
+    @media (max-width: 1024px) {
         padding-top: 40px;
         padding-bottom: 40px;
 
@@ -183,7 +222,6 @@
         background-position: right;
 
         .layout-shell {
-
             .calculator {
                 padding: 32px 24px;
                 gap: 20px;
@@ -197,7 +235,14 @@
                     flex-direction: column;
                     align-items: stretch;
 
+                    .wpcf7,
+                    form {
+                        flex-direction: column;
+                        align-items: stretch;
+                    }
+
                     .form-field {
+                        width: 100%;
                         max-width: 100%;
                         min-height: 56px;
                     }
@@ -237,11 +282,19 @@
                 .calculator-form {
                     gap: 12px;
 
+                    .wpcf7,
+                    form {
+                        gap: 12px;
+                    }
+
                     .form-field {
+                        width: 100%;
+                        max-width: 100%;
                         min-height: 52px;
                         padding: 0 16px;
 
-                        input {
+                        input,
+                        input.input-field {
                             font-size: 16px;
                         }
                     }
@@ -258,4 +311,4 @@
             }
         }
     }
- }
+}
