@@ -15,6 +15,10 @@
 @use '_components/articles';
 @use '_components/page_404';
 @use '_components/alcogolizm_banner';
+@use '_components/reasons';
+@use '_components/call_now';
+@use '_components/we_offer';
+@use '_components/alc_addiction';
 
 
 
@@ -51,6 +55,30 @@ section.container_section {
     max-width: 810px;
     margin: auto;
     margin-bottom: 20px;
+}
+
+.breadcrumbs {
+    font-size: 16px;
+    margin: 20px 0 25px;
+    color: #777;
+    margin: 0 auto;
+    max-width: 1380px;
+    padding-top: 30px;
+
+    a {
+        color: #555;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            color: #000;
+        }
+    }
+
+    span {
+        color: #000;
+        font-weight: 600;
+    }
 }
 
 

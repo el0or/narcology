@@ -207,3 +207,51 @@ function custom_search_script() {
   <?php
 }
 add_action('wp_footer', 'custom_search_script');
+
+function custom_breadcrumbs() {
+    // Settings
+    $separator = ' / ';
+    $home_title = 'Главная';
+
+    global $post;
+
+    echo '<nav class="breadcrumbs">';
+    
+    // Ссылка на главную
+    echo '<a href="' . home_url() . '">' . $home_title . '</a>';
+
+    // Если не на главной — строим цепочку
+    if (!is_front_page()) {
+        echo $separator;
+
+        if (is_page()) {
+
+            // Родительские страницы
+            if ($post->post_parent) {
+                $parents = array_reverse(get_post_ancestors($post->ID));
+                foreach ($parents as $parent_id) {
+                    echo '<a href="' . get_permalink($parent_id) . '">' . get_the_title($parent_id) . '</a>' . $separator;
+                }
+            }
+
+            // Текущая страница
+            echo '<span>' . get_the_title() . '</span>';
+        }
+
+        // Если это запись (post)
+        elseif (is_single()) {
+            $category = get_the_category();
+            if (!empty($category)) {
+                echo '<a href="' . get_category_link($category[0]->term_id) . '">' . $category[0]->name . '</a>' . $separator;
+            }
+            echo '<span>' . get_the_title() . '</span>';
+        }
+
+        // Категория
+        elseif (is_category()) {
+            echo '<span>' . single_cat_title('', false) . '</span>';
+        }
+    }
+
+    echo '</nav>';
+}

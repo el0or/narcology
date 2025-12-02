@@ -9,10 +9,16 @@
         margin: 0 auto;
         text-align: center;
 
+        .img-banner {
+          object-fit: cover;
+          border-radius: 20px;
+        }
+
         img {
             width: 100%;
             max-width: 1375px;
             height: 650px;
+            
         }
 
         .alcogolizm-banner-text {
@@ -60,7 +66,7 @@
 
         .banner-cards-alcogolizm {
             position: absolute;
-            top: 47%;
+            top: 50%;
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
@@ -159,7 +165,6 @@
                     display: flex;
                     align-items: center;
                     gap: 12px;
-                    padding: 0 clamp(16px, 3vw, 24px);
                     border-radius: 4px;
                     background-color: var.$grayLightest;
                     color: var.$grayBase;
@@ -193,6 +198,7 @@
                         color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
                         max-width: 300px;
+                        padding: 0px 15px;
 
                         &::placeholder {
                             color: var.$grayLight;
@@ -203,7 +209,7 @@
                 .calculator-form__submit {
                     border: none;
                     border-radius: 4px;
-                    padding: 0 clamp(28px, 6vw, 46px);
+                    padding: 0px 40px;
                     font-weight: 600;
                     font-size: 18px;
                     letter-spacing: 0.015em;
@@ -383,6 +389,198 @@
       .banner-cards .banner-card p {
         font-size: 18px;
       }
+    }
+  }
+}
+
+@media (max-width: 1400px) {
+  .hero {
+    .main-banner {
+      padding: 50px 16px 0px;
+      .alcogolizm-banner-text {
+        .hero-alcogolizm-title {
+          font-size: 45px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero {
+    .main-banner {
+      padding: 50px 16px 0px;
+      
+      .alcogolizm-banner-text {
+        .hero-alcogolizm-title {
+          font-size: 40px;
+          max-width: 800px;
+          margin: 40px auto 20px;
+        }
+      }
+
+      .banner-cards-alcogolizm {
+        max-width: 900px;
+
+        .banner-card {
+          .text-icon {
+            p {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    .main-banner {
+      .banner-cards-alcogolizm {
+        max-width: 900px;
+        top: 42%;
+
+        .banner-card {
+          .text-icon {
+            p {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    .main-banner {
+      .img-banner {
+        height: 1000px;
+      }
+
+      .alcogolizm-banner-text {
+        .alcogolizm-subtitle {
+          max-width: 600px;
+        }
+      }
+
+      .banner-cards-alcogolizm {
+        max-width: 900px;
+        top: 34%;
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    .main-banner {
+      
+      .alcogolizm-banner-text {
+        .hero-alcogolizm-title {
+          font-size: 32px;
+          max-width: 500px;
+        }
+
+        .alcogolizm-subtitle {
+          max-width: 400px;
+          font-size: 15px;
+        }
+
+        .aclogolizm-services {
+          .aclogolizm-services-title {
+            font-size: 24px;
+          }
+
+          .aclogolizm-services-subtitle {
+            font-size: 15px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    .main-banner {      
+      .alcogolizm-banner-text {
+        .hero-alcogolizm-title {
+          max-width: 300px;
+          font-size: 28px;
+        }
+
+        .alcogolizm-subtitle {
+          max-width: 300px;
+        }
+        
+        .aclogolizm-services {
+          .aclogolizm-services-title {
+            font-size: 24px;
+          }
+
+          .aclogolizm-services-subtitle {
+            font-size: 15px;
+          }
+        }
+      }
+
+      .banner-cards-alcogolizm {
+        top: 38%;
+        .banner-card {
+          padding: 10px 20px;
+          max-width: 310px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    .main-banner {  
+      padding: 50px 0px 0px;    
+
+      .banner-cards-alcogolizm {
+        top: 40%;
+        .banner-card {
+          max-width: 270px;
+        }
+      }
+    }
+
+    .layout-shell {
+      max-width: 400px;
+      margin: -70px auto 0px;
+      .calculator {
+        padding: 30px 10px;
+        .calculator__title {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .layout-shell {
+    max-width: 350px !important;
+
+    .calculator {
+      .calculator__title {
+        font-size: 24px;
+      }
+
+      .form-field {
+        max-width: 250px;
+      }
+    }
+    .calculator__terms {
+      font-size: 14px;
     }
   }
 }
