@@ -1,134 +1,136 @@
-// const swiper = new Swiper(".doctorsSwiper", {
-//   slidesPerView: "auto",
-//   centeredSlides: true,
-//   loop: false,
-//   spaceBetween: 30,
-//   speed: 600,
-//   grabCursor: true,
-//   slideToClickedSlide: true,
-//   initialSlide: 0,
-//   breakpoints: {
-//     1200: { slidesPerView: 5 },
-//     992: { slidesPerView: 4 },
-//     768: { slidesPerView: 3 },
-//     480: { slidesPerView: 2 },
-//     0: { slidesPerView: 1.3 },
-//   },
-//   on: {
-//     init(sw) {
-//       updateDepthEffect(sw);
-//     },
-//     slideChange(sw) {
-//       updateDepthEffect(sw);
-//     },
-//     click(sw, e) {
-//       const clicked = sw.clickedSlide;
-//       if (!clicked) return;
-//       const index = sw.slides.indexOf(clicked);
-
-//       if (clicked.classList.contains("active")) {
-//         const link = clicked.querySelector("a");
-//         if (link) setTimeout(() => (window.location.href = link.href), 500);
-//       } else {
-//         sw.slideTo(index);
-//       }
-//     },
-//   },
-// });
-
-// function updateDepthEffect(swiper) {
-//   const activeIndex = swiper.activeIndex;
-//   swiper.slides.forEach((slide, i) => {
-//     slide.classList.remove("active");
-//     const offset = i - activeIndex;
-//     const abs = Math.abs(offset);
-
-//     // обнуляем
-//     slide.style.zIndex = 10 - abs;
-//     slide.style.transform = `scale(${1 - abs * 0.1}) translateX(${offset * 60}px)`;
-//     slide.style.opacity = 1 - abs * 0.2;
-
-//     if (abs === 0) slide.classList.add("active");
-//   });
-// }
-
 // сортировка слайдов
-const customOrder = [6, 4, 2, 1, 3, 5, 7];
+const customOrder = [6, 4, 2, 1, 3, 5, 7,];
+
+let swiper = null;
+let isTransitioning = false; // Флаг для предотвращения конфликтов
 
 window.addEventListener("DOMContentLoaded", () => {
   const wrapper = document.querySelector(".doctorsSwiper .swiper-wrapper");
+  
+  if (!wrapper) {
+    return;
+  }
+  
   const slides = Array.from(wrapper.children);
+  
+  if (slides.length === 0) {
+    return;
+  }
 
   // переставляем карточки
   const reordered = customOrder.map(num => slides[num - 1]).filter(Boolean);
+  const totalSlides = reordered.length;
 
   wrapper.innerHTML = "";
-  reordered.forEach(sl => wrapper.appendChild(sl));
+  
+  // Дублируем слайды для бесшовной прокрутки (3 копии)
+  const copies = 3;
+  for (let i = 0; i < copies; i++) {
+    reordered.forEach(sl => {
+      const clone = sl.cloneNode(true);
+      wrapper.appendChild(clone);
+    });
+  }
 
-  swiper.init();
+  // Инициализируем swiper БЕЗ loop, но с большим количеством слайдов
+  if (!swiper) {
+    swiper = new Swiper(".doctorsSwiper", {
+      slidesPerView: "auto",
+      centeredSlides: true,
+      loop: false, // Отключаем встроенный loop
+      spaceBetween: -120,
+      speed: 600,
+      grabCursor: true,
+      slideToClickedSlide: true,
+      on: {
+        init(sw) {
+          // Ставим на среднюю копию
+          const startIndex = totalSlides; // начало второй копии
+          sw.slideTo(startIndex + 3, 0);
+          updateDepthEffect(sw);
+        },
+        slideChange(sw) {
+          updateDepthEffect(sw);
+        },
+        transitionEnd(sw) {
+          // Проверяем границы только после завершения анимации
+          if (isTransitioning) return;
+          
+          const currentIndex = sw.activeIndex;
+          const minIndex = totalSlides; // Начало средней копии
+          const maxIndex = totalSlides * 2 - 1; // Конец средней копии
+          
+          let targetIndex = null;
+          
+          if (currentIndex < minIndex) {
+            // Перескок вперед (ближе к началу)
+            targetIndex = currentIndex + totalSlides;
+          } else if (currentIndex > maxIndex) {
+            // Перескок назад (ближе к концу)
+            targetIndex = currentIndex - totalSlides;
+          }
+          
+          if (targetIndex !== null) {
+            isTransitioning = true;
+            // Перескакиваем без анимации для незаметного перехода
+            sw.allowSlidePrev = false;
+            sw.allowSlideNext = false;
+            sw.slideTo(targetIndex, 0); // speed: 0 для мгновенного перехода
+            
+            setTimeout(() => {
+              sw.allowSlidePrev = true;
+              sw.allowSlideNext = true;
+              isTransitioning = false;
+            }, 50);
+          }
+        },
+        click(sw, e) {
+          const clicked = sw.clickedSlide;
+          if (!clicked) return;
 
-  // ставим центральную карточку активной
-  swiper.slideTo(3, 0); // индекс 3 = 4-я карточка (в центре)
+          if (clicked.classList.contains("active")) {
+            const link = clicked.querySelector("a");
+            if (link && link.getAttribute("href") !== "#") {
+              setTimeout(() => {
+                window.location.href = link.getAttribute("href");
+              }, 500);
+            }
+          } else {
+            sw.slideTo(sw.clickedIndex);
+          }
+        },
+      },
+    });
+  }
 });
-
-
-
-const swiper = new Swiper(".doctorsSwiper", {
-  slidesPerView: "auto",
-  centeredSlides: true,
-  loop: false,
-  spaceBetween: 30,
-  speed: 600,
-  grabCursor: true,
-  slideToClickedSlide: true,
-  init: false, // ВАЖНО — отключаем автозапуск!
-  on: {
-    init(sw) {
-      updateDepthEffect(sw);
-    },
-    slideChange(sw) {
-      updateDepthEffect(sw);
-    },
-    click(sw, e) {
-      const clicked = sw.clickedSlide;
-      if (!clicked) return;
-      const index = sw.slides.indexOf(clicked);
-
-      if (clicked.classList.contains("active")) {
-        const link = clicked.querySelector("a");
-        if (link) {
-          setTimeout(() => {
-            window.location.href = link.getAttribute("href");
-          }, 500);
-        }
-      } else {
-        sw.slideTo(index);
-      }
-    },
-  },
-});
-
 
 // функция визуального эффекта
 function updateDepthEffect(swiper) {
   const activeIndex = swiper.activeIndex;
-
+  
   swiper.slides.forEach((slide, i) => {
-    const offset = i - activeIndex;
-    const abs = Math.abs(offset);
-
+    const visualOffset = Math.abs(i - activeIndex);
+    
+    if (visualOffset > 5) {
+      slide.style.opacity = 0;
+      slide.style.transform = `scale(0.4)`;
+      slide.style.zIndex = 0;
+      slide.classList.remove("active");
+      return;
+    }
+    
     slide.classList.remove("active");
 
-    // задаем масштаб и прозрачность по степени удалённости
-    const scale = 1 - abs * 0.12; // центральная = 1, потом 0.88, 0.76 ...
-    const opacity = 1 - abs * 0.15;
-    const zIndex = 10 - abs;
-    const translateX = offset * 1; // расстояние между слайдами
+    const scale = 1 - visualOffset * 0.12;
+    const opacity = 1 - visualOffset * 0.15;
+    const zIndex = 10 - visualOffset;
 
-    slide.style.transform = `translateX(${translateX}px) scale(${scale})`;
+    slide.style.transform = `scale(${scale})`;
     slide.style.opacity = opacity;
     slide.style.zIndex = zIndex;
 
-    if (abs === 0) slide.classList.add("active");
+    if (i === activeIndex) {
+      slide.classList.add("active");
+    }
   });
 }

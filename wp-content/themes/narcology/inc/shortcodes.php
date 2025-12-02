@@ -25,6 +25,8 @@ require_once get_template_directory() . '/inc/shortcodes/reasons_alc.php';
 require_once get_template_directory() . '/inc/shortcodes/call_now.php';
 require_once get_template_directory() . '/inc/shortcodes/we_offer.php';
 require_once get_template_directory() . '/inc/shortcodes/addition.php';
+require_once get_template_directory() . '/inc/shortcodes/section_doctors_slider.php';
+require_once get_template_directory() . '/inc/shortcodes/section_form.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(
@@ -47,6 +49,12 @@ add_shortcode('narcology_info', function ($atts = [], $content = null) {
     <?php endif; ?>
   </div>
   <?php return ob_get_clean();
+});
+
+add_shortcode('narcology_form', function ($atts = [], $content = null) {
+    ob_start();
+    get_template_part('template_parts/section_form');
+    return ob_get_clean();
 });
 
 add_filter(
