@@ -214,50 +214,101 @@ function search_suggestions() {
 
     wp_send_json($suggestions);
 }
-
 function custom_search_script() {
   ?>
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const input = document.querySelector('.live-search');
-        const box = document.querySelector('.search-suggestions');
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchBlocks = document.querySelectorAll('.search');
+
+      searchBlocks.forEach(block => {
+        const input = block.querySelector('.live-search');
+        const box = block.querySelector('.search-suggestions');
 
         input.addEventListener('input', function () {
-            let q = this.value.trim();
+          let q = this.value.trim();
 
-            if (q.length < 2) {
-                box.innerHTML = "";
+          if (q.length < 2) {
+            box.innerHTML = "";
+            box.style.display = "none";
+            return;
+          }
+
+          fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
+            .then(res => res.json())
+            .then(data => {
+              box.innerHTML = "";
+              if (data.length === 0) {
                 box.style.display = "none";
                 return;
-            }
+              }
 
-            fetch(`/wp-admin/admin-ajax.php?action=search_suggestions&q=${encodeURIComponent(q)}`)
-                .then(res => res.json())
-                .then(data => {
-                    box.innerHTML = "";
-                    if (data.length === 0) {
-                        box.style.display = "none";
-                        return;
-                    }
+              data.forEach(item => {
+                let li = document.createElement('li');
+                li.innerHTML = item.title;
+                li.addEventListener('click', () => location.href = item.link);
+                box.appendChild(li);
+              });
 
-                    data.forEach(item => {
-                        let li = document.createElement('li');
-                        li.innerHTML = item.title;
-                        li.addEventListener('click', () => location.href = item.link);
-                        box.appendChild(li);
-                    });
-
-                    box.style.display = "block";
-                });
+              box.style.display = "block";
+            });
         });
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.search')) {
-                box.style.display = "none";
-            }
+          if (!e.target.closest('.search')) {
+            box.style.display = "none";
+          }
         });
+      });
     });
-    </script>
+  </script>
   <?php
 }
 add_action('wp_footer', 'custom_search_script');
+
+function custom_breadcrumbs() {
+    // Settings
+    $separator = ' / ';
+    $home_title = 'Главная';
+
+    global $post;
+
+    echo '<nav class="breadcrumbs">';
+    
+    // Ссылка на главную
+    echo '<a href="' . home_url() . '">' . $home_title . '</a>';
+
+    // Если не на главной — строим цепочку
+    if (!is_front_page()) {
+        echo $separator;
+
+        if (is_page()) {
+
+            // Родительские страницы
+            if ($post->post_parent) {
+                $parents = array_reverse(get_post_ancestors($post->ID));
+                foreach ($parents as $parent_id) {
+                    echo '<a href="' . get_permalink($parent_id) . '">' . get_the_title($parent_id) . '</a>' . $separator;
+                }
+            }
+
+            // Текущая страница
+            echo '<span>' . get_the_title() . '</span>';
+        }
+
+        // Если это запись (post)
+        elseif (is_single()) {
+            $category = get_the_category();
+            if (!empty($category)) {
+                echo '<a href="' . get_category_link($category[0]->term_id) . '">' . $category[0]->name . '</a>' . $separator;
+            }
+            echo '<span>' . get_the_title() . '</span>';
+        }
+
+        // Категория
+        elseif (is_category()) {
+            echo '<span>' . single_cat_title('', false) . '</span>';
+        }
+    }
+
+    echo '</nav>';
+}

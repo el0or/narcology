@@ -1,0 +1,123 @@
+@use 'variables' as var;
+
+// функции-ограничители для vw
+@function clamp-vw($min-px, $vw, $max-px) {
+  @return clamp(#{$min-px}px, #{$vw}vw, #{$max-px}px);
+}
+
+.addiction {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp-vw(20, 3, 40) clamp-vw(16, 4, 40);
+  padding-top: 100px;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: clamp-vw(20, 4, 60);
+  }
+
+  &__left {
+    flex: 0 0 32%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp-vw(260, 26, 340);
+  }
+
+  &__right {
+    flex: 0 0 60%;
+  }
+
+  &__title {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin: 0 0 clamp-vw(24, 3, 40);
+    font-size: clamp-vw(22, 2.4, 34);
+  }
+
+  &__text {
+    font-weight: 400;
+    line-height: 1.5;
+    color: var.$grayBase;
+    margin: 0 0 clamp-vw(10, 1.3, 18);
+    font-size: clamp-vw(12, 1.1, 16);
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    padding: clamp-vw(10, 1.2, 22) clamp-vw(24, 2.2, 32);
+    font-size: clamp-vw(11, 1.1, 14);
+
+    &--primary {
+      background-color: var.$purpleBase;
+      color: var.$white;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    &--secondary {
+      background-color: transparent;
+      color: var.$purpleBase;
+      border: 2px solid var.$purpleBase;
+      margin-top: clamp-vw(18, 2, 26);
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__left {
+      flex: none;
+      min-height: auto;
+      margin-bottom: clamp-vw(24, 5, 40);
+    }
+
+    &__title {
+      text-align: left;
+    }
+
+    &__btn--primary {
+      align-self: stretch;
+      width: 100%;
+      max-width: none;
+      margin-top: clamp-vw(20, 4, 32);
+    }
+
+    &__right {
+      order: 2;
+    }
+
+    &__btn--secondary {
+      width: 100%;
+      max-width: 170px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    &__left {
+      flex: 0 0 35%;
+    }
+
+    &__right {
+      flex: 0 0 58%;
+    }
+  }
+}

@@ -19,6 +19,12 @@ require_once get_template_directory() . '/inc/shortcodes/section_sertificates.ph
 require_once get_template_directory() . '/inc/shortcodes/section_services_price.php';
 require_once get_template_directory() . '/inc/shortcodes/section_cards.php';
 require_once get_template_directory() . '/inc/shortcodes/section_articles.php';
+require_once get_template_directory() . '/inc/shortcodes/section_form.php';
+require_once get_template_directory() . '/inc/shortcodes/alcogolizm_banner.php';
+require_once get_template_directory() . '/inc/shortcodes/reasons_alc.php';
+require_once get_template_directory() . '/inc/shortcodes/call_now.php';
+require_once get_template_directory() . '/inc/shortcodes/we_offer.php';
+require_once get_template_directory() . '/inc/shortcodes/addition.php';
 require_once get_template_directory() . '/inc/shortcodes/section_doctors_slider.php';
 require_once get_template_directory() . '/inc/shortcodes/section_form.php';
 

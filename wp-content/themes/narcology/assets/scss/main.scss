@@ -14,12 +14,18 @@
 @use '_components/services_price';
 @use '_components/articles';
 @use '_components/page_404';
+@use '_components/alcogolizm_banner';
+@use '_components/reasons';
+@use '_components/call_now';
+@use '_components/we_offer';
+@use '_components/alc_addiction';
 
 html,
 body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+    background-color: var.$bg;
 }
 
 .site-main {
@@ -55,6 +61,31 @@ section.container_section {
     margin: auto;
     margin-bottom: 20px;
 }
+
+.breadcrumbs {
+    font-size: 16px;
+    margin: 20px 0 25px;
+    color: #777;
+    margin: 0 auto;
+    max-width: 1380px;
+    padding-top: 30px;
+
+    a {
+        color: #555;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            color: #000;
+        }
+    }
+
+    span {
+        color: #000;
+        font-weight: 600;
+    }
+}
+
 
 @media (max-width: 1024px) {
     .section-title-h2 {
