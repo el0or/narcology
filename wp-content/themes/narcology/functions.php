@@ -203,6 +203,15 @@ function enqueue_swiper_assets() {
         null,
         true
     );
+
+    // JS для слайдера сертификатов
+    wp_enqueue_script(
+        'certificates-slider',
+        get_template_directory_uri() . '/assets/js/certificates-slider.js',
+        array('swiper-js'),
+        null,
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
 
