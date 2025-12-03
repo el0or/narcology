@@ -3,7 +3,6 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
-// Основной контейнер формы
 add_shortcode('screen_cf', function ($atts, $content = null) {
     $content = do_shortcode($content);
 
@@ -18,7 +17,6 @@ add_shortcode('screen_cf', function ($atts, $content = null) {
     </section>';
 });
 
-// Фоновое изображение для формы
 add_shortcode('screen_cf_background', function ($atts, $content = null) {
     $image_url = trim($content);
     if (!empty($image_url)) {
@@ -27,19 +25,16 @@ add_shortcode('screen_cf_background', function ($atts, $content = null) {
     return '';
 });
 
-// Заголовок формы
 add_shortcode('screen_cf_title', function ($atts, $content = null) {
     $title = esc_html(trim($content));
     return '<h1 id="calculator-title" class="calculator__title">' . $title . '</h1>';
 });
 
-// Подзаголовок формы
 add_shortcode('screen_cf_text', function ($atts, $content = null) {
     $text = esc_html(trim($content));
     return '<p class="calculator__subtitle">' . $text . '</p>';
 });
 
-// Форма Contact Form 7
 add_shortcode('screen_cf7', function ($atts, $content = null) {
     $parts = array_pad(explode('|', trim($content)), 2, '');
     $form_id = trim($parts[0]);
@@ -55,22 +50,17 @@ add_shortcode('screen_cf7', function ($atts, $content = null) {
     $form_id = esc_attr($form_id);
     $form_title = esc_attr($form_title);
 
-    // Добавляем фильтр для изменения структуры формы CF7
     add_filter(
         'wpcf7_form_elements',
         function ($form) {
-            // Обертываем label в form-field
             $form = preg_replace('/<label([^>]*)>/', '<label class="form-field"$1>', $form);
-            // Обертываем submit в calculator-form__submit
             $form = preg_replace(
                 '/<input([^>]*type=["\']submit["\'][^>]*)>/',
                 '<button type="submit" class="calculator-form__submit">Рассчитать</button>',
                 $form,
             );
-            // Удаляем лишние обертки CF7
             $form = preg_replace('/<span class="wpcf7-form-control-wrap[^"]*">/', '', $form);
             $form = preg_replace('/<\/span>/', '', $form);
-            // Удаляем <br> теги
             $form = preg_replace('/<br\s*\/?>/i', '', $form);
             return $form;
         },
@@ -82,14 +72,11 @@ add_shortcode('screen_cf7', function ($atts, $content = null) {
         '[contact-form-7 id="' . $form_id . '" title="' . $form_title . '"]',
     );
 
-    // Удаляем фильтр после использования
     remove_all_filters('wpcf7_form_elements');
 
-    // Обертываем форму в контейнер с классом calculator-form
     return '<div class="calculator-form">' . $form_output . '</div>';
 });
 
-// Текст с условиями использования
 add_shortcode('screen_cf_terms', function ($atts, $content = null) {
     $parts = array_pad(explode('|', trim($content)), 3, '');
     $button_text = trim($parts[0]);
