@@ -123,7 +123,6 @@ function header_burger_script() {
           toggleMenu();
         });
         
-        // Закрытие меню при клике на затемнение
         if (menuOverlay) {
           menuOverlay.addEventListener('click', function() {
             if (navSocial.classList.contains('active')) {
@@ -156,11 +155,7 @@ function header_burger_script() {
   <?php
 }
 add_action('wp_footer', 'header_burger_script');
-// слайдер
-
-// Подключаем Swiper
 function enqueue_swiper_assets() {
-    // Стили Swiper
     wp_enqueue_style(
         'swiper-css',
         'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
@@ -168,7 +163,6 @@ function enqueue_swiper_assets() {
         null
     );
 
-    // Скрипт Swiper
     wp_enqueue_script(
         'swiper-js',
         'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
@@ -177,7 +171,6 @@ function enqueue_swiper_assets() {
         true
     );
 
-    // Твой кастомный JS для слайдера врачей
     wp_enqueue_script(
         'doctors-slider',
         get_template_directory_uri() . '/assets/js/doctors-slider.js',
@@ -186,7 +179,6 @@ function enqueue_swiper_assets() {
         true
     );
 
-    // JS для слайдера статей
     wp_enqueue_script(
         'articles-slider',
         get_template_directory_uri() . '/assets/js/articles-slider.js',
@@ -195,7 +187,6 @@ function enqueue_swiper_assets() {
         true
     );
 
-    // JS для слайдера этапов
     wp_enqueue_script(
         'steps-slider',
         get_template_directory_uri() . '/assets/js/steps-slider.js',
@@ -204,7 +195,6 @@ function enqueue_swiper_assets() {
         true
     );
 
-    // JS для слайдера сертификатов
     wp_enqueue_script(
         'certificates-slider',
         get_template_directory_uri() . '/assets/js/certificates-slider.js',
@@ -301,16 +291,12 @@ function custom_breadcrumbs() {
 
     echo '<nav class="breadcrumbs">';
     
-    // Ссылка на главную
     echo '<a href="' . home_url() . '">' . $home_title . '</a>';
 
-    // Если не на главной — строим цепочку
     if (!is_front_page()) {
         echo $separator;
 
         if (is_page()) {
-
-            // Родительские страницы
             if ($post->post_parent) {
                 $parents = array_reverse(get_post_ancestors($post->ID));
                 foreach ($parents as $parent_id) {
@@ -318,11 +304,9 @@ function custom_breadcrumbs() {
                 }
             }
 
-            // Текущая страница
             echo '<span>' . get_the_title() . '</span>';
         }
 
-        // Если это запись (post)
         elseif (is_single()) {
             $category = get_the_category();
             if (!empty($category)) {
@@ -331,7 +315,6 @@ function custom_breadcrumbs() {
             echo '<span>' . get_the_title() . '</span>';
         }
 
-        // Категория
         elseif (is_category()) {
             echo '<span>' . single_cat_title('', false) . '</span>';
         }

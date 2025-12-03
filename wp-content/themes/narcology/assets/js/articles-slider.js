@@ -1,4 +1,3 @@
-// Инициализация Swiper для слайдера статей
 window.addEventListener('DOMContentLoaded', () => {
     const articlesSwiperEl = document.querySelector('.articlesSwiper');
 
@@ -7,10 +6,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     let articlesSwiper = null;
-    let originalSlidesData = null; // Сохраняем оригинальные слайды
+    let originalSlidesData = null;
 
     function initArticlesSwiper() {
-        // Уничтожаем предыдущий экземпляр, если существует
         if (articlesSwiper) {
             articlesSwiper.destroy(true, true);
             articlesSwiper = null;
@@ -21,7 +19,6 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Сохраняем оригинальные слайды при первой инициализации
         if (!originalSlidesData) {
             const slides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
             originalSlidesData = slides.map((slide) => slide.outerHTML);
@@ -33,20 +30,16 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Определяем минимальное количество слайдов для loop в зависимости от размера экрана
-        let minSlidesForLoop = 5; // Для десктопа (4 видимых + 1 запасной)
+        let minSlidesForLoop = 5;
         if (window.innerWidth <= 768) {
-            minSlidesForLoop = 3; // Для мобильных (1 видимый + 2 запасных)
+            minSlidesForLoop = 3;
         } else if (window.innerWidth <= 1200) {
-            minSlidesForLoop = 4; // Для планшетов (2 видимых + 2 запасных)
+            minSlidesForLoop = 4;
         }
 
-        // Очищаем wrapper и добавляем слайды
         wrapper.innerHTML = '';
 
-        // Если слайдов недостаточно, дублируем их
         if (originalCount < minSlidesForLoop) {
-            // Дублируем слайды до достижения минимума
             const copiesNeeded = Math.ceil(minSlidesForLoop / originalCount);
             for (let i = 0; i < copiesNeeded; i++) {
                 originalSlidesData.forEach((slideHTML) => {
@@ -56,7 +49,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
             }
         } else {
-            // Если слайдов достаточно, просто добавляем оригинальные
             originalSlidesData.forEach((slideHTML) => {
                 const tempDiv = document.createElement('div');
                 tempDiv.innerHTML = slideHTML;
@@ -64,7 +56,6 @@ window.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Определяем количество видимых слайдов в зависимости от ширины экрана
         let slidesPerView = 4;
         let spaceBetween = 24;
         let centeredSlides = false;
@@ -75,15 +66,14 @@ window.addEventListener('DOMContentLoaded', () => {
             slidesPerView = 2;
         } else {
             slidesPerView = 1;
-            centeredSlides = true; // Центрируем на мобильных
+            centeredSlides = true;
         }
 
-        // Инициализируем Swiper
         articlesSwiper = new Swiper('.articlesSwiper', {
             slidesPerView: slidesPerView,
             spaceBetween: spaceBetween,
             centeredSlides: centeredSlides,
-            loop: true, // Включаем бесконечный цикл
+            loop: true,
             speed: 500,
             autoplay: {
                 delay: 2000,
@@ -129,7 +119,6 @@ window.addEventListener('DOMContentLoaded', () => {
         const prevBtns = document.querySelectorAll('.articles-swiper-button-prev');
         const nextBtns = document.querySelectorAll('.articles-swiper-button-next');
 
-        // При включенном loop кнопки всегда активны
         if (swiper.params.loop) {
             prevBtns.forEach((btn) => {
                 btn.disabled = false;
@@ -151,10 +140,8 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Инициализация при загрузке
     initArticlesSwiper();
 
-    // Переинициализация при изменении размера окна
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);

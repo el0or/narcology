@@ -1,4 +1,3 @@
-// Инициализация Swiper для слайдера сертификатов
 window.addEventListener('DOMContentLoaded', () => {
     const certificatesSwiperEl = document.querySelector('.certificatesSwiper');
 
@@ -7,10 +6,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     let certificatesSwiper = null;
-    let originalSlidesData = null; // Сохраняем оригинальные слайды
+    let originalSlidesData = null;
 
     function initCertificatesSwiper() {
-        // Уничтожаем предыдущий экземпляр, если существует
         if (certificatesSwiper) {
             certificatesSwiper.destroy(true, true);
             certificatesSwiper = null;
@@ -21,7 +19,6 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Сохраняем оригинальные слайды при первой инициализации
         if (!originalSlidesData) {
             const slides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
             originalSlidesData = slides.map((slide) => slide.outerHTML);
@@ -33,20 +30,16 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Определяем минимальное количество слайдов для loop в зависимости от размера экрана
-        let minSlidesForLoop = 5; // Для десктопа (4 видимых + 1 запасной)
+        let minSlidesForLoop = 5;
         if (window.innerWidth <= 768) {
-            minSlidesForLoop = 3; // Для мобильных (1 видимый + 2 запасных)
+            minSlidesForLoop = 3;
         } else if (window.innerWidth <= 992) {
-            minSlidesForLoop = 4; // Для планшетов (2 видимых + 2 запасных)
+            minSlidesForLoop = 4;
         }
 
-        // Очищаем wrapper и добавляем слайды
         wrapper.innerHTML = '';
 
-        // Если слайдов недостаточно, дублируем их
         if (originalCount < minSlidesForLoop) {
-            // Дублируем слайды до достижения минимума
             const copiesNeeded = Math.ceil(minSlidesForLoop / originalCount);
             for (let i = 0; i < copiesNeeded; i++) {
                 originalSlidesData.forEach((slideHTML) => {
@@ -56,7 +49,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
             }
         } else {
-            // Если слайдов достаточно, просто добавляем оригинальные
             originalSlidesData.forEach((slideHTML) => {
                 const tempDiv = document.createElement('div');
                 tempDiv.innerHTML = slideHTML;
@@ -64,7 +56,6 @@ window.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Определяем количество видимых слайдов в зависимости от ширины экрана
         let slidesPerView = 4;
         let spaceBetween = 30;
         let centeredSlides = false;
@@ -81,15 +72,14 @@ window.addEventListener('DOMContentLoaded', () => {
         } else {
             slidesPerView = 1;
             spaceBetween = 20;
-            centeredSlides = true; // Центрируем на мобильных
+            centeredSlides = true;
         }
 
-        // Инициализируем Swiper
         certificatesSwiper = new Swiper('.certificatesSwiper', {
             slidesPerView: slidesPerView,
             spaceBetween: spaceBetween,
             centeredSlides: centeredSlides,
-            loop: true, // Включаем бесконечный цикл
+            loop: true,
             speed: 500,
             grabCursor: true,
             breakpoints: {
@@ -121,10 +111,8 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Инициализация при загрузке
     initCertificatesSwiper();
 
-    // Переинициализация при изменении размера окна
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);

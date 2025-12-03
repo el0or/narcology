@@ -29,7 +29,6 @@
         }
     }
 
-    // Swiper стили
     .articlesSwiper {
         width: 100%;
         overflow: hidden;
@@ -190,7 +189,7 @@
         }
 
         .articlesSwiper {
-            overflow: hidden; // Изменено с visible на hidden, чтобы слайды не выходили за пределы
+            overflow: hidden;
         }
 
         &__control {
@@ -240,7 +239,7 @@
 
     .articlesSwiper {
         .swiper-slide {
-            width: 100% !important; // Изменено с auto на 100%, чтобы Swiper правильно рассчитывал ширину
+            width: 100% !important;
             max-width: 100%;
             box-sizing: border-box;
         }
@@ -266,7 +265,6 @@
     }
 }
 
-// Специальные стили для диапазона 481-600px для правильной работы слайдера
 @media (min-width: 481px) and (max-width: 600px) {
     .articles {
         .articlesSwiper {
