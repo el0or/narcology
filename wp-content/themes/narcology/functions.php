@@ -185,6 +185,15 @@ function enqueue_swiper_assets() {
         null,
         true
     );
+
+    // JS для слайдера статей
+    wp_enqueue_script(
+        'articles-slider',
+        get_template_directory_uri() . '/assets/js/articles-slider.js',
+        array('swiper-js'),
+        null,
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
 
