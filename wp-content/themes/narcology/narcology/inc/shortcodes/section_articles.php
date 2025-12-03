@@ -9,14 +9,24 @@ add_shortcode('screen_articles', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_articles_control', function ($atts, $content = null) {
-    $atts = shortcode_atts([
-        'direction' => 'prev' // prev или next
-    ], $atts, 'articles_control');
+    $atts = shortcode_atts(
+        [
+            'direction' => 'prev', // prev или next
+        ],
+        $atts,
+        'articles_control',
+    );
 
     $label = $atts['direction'] === 'prev' ? 'Назад' : 'Вперед';
     $symbol = $atts['direction'] === 'prev' ? '&lt;' : '&gt;';
 
-    return '<button class="articles__control articles__control--' . esc_attr($atts['direction']) . '" aria-label="' . esc_attr($label) . '"><span>' . $symbol . '</span></button>';
+    return '<button class="articles__control articles__control--' .
+        esc_attr($atts['direction']) .
+        '" aria-label="' .
+        esc_attr($label) .
+        '"><span>' .
+        $symbol .
+        '</span></button>';
 });
 
 add_shortcode('screen_articles_grid', function ($atts, $content = null) {
@@ -33,7 +43,9 @@ add_shortcode('screen_article_card', function ($atts, $content = null) {
 
 add_shortcode('screen_article_card_image', function ($atts, $content = null) {
     $atts = shortcode_atts(['tag' => ''], $atts, 'article_card_image');
-    return '<div class="article-card__image"><span class="article-card__tag">' . esc_html($atts['tag']) . '</span></div>';
+    return '<div class="article-card__image"><span class="article-card__tag">' .
+        esc_html($atts['tag']) .
+        '</span></div>';
 });
 
 add_shortcode('screen_article_card_body', function ($atts, $content = null) {
