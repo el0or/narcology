@@ -1,0 +1,109 @@
+@use 'variables' as var; 
+
+.we-offer {
+    padding-top: 100px;
+
+    .offer-cards-img {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        max-width: 1380px;
+        margin: 0 auto;
+        padding-top: 30px;
+        gap: 40px;
+
+        .offer-cards {
+
+            .offer-cards-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+
+                .offer-card {
+                    background-color: var.$white;
+                    padding: clamp(20px, 2vw, 40px) clamp(20px, 2.6vw, 52px);
+                    border-radius: 14px;
+                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+
+                    .offer-card-text {
+                        font-size: clamp(14px, 1.2vw, 18px);
+                        font-weight: 500;
+                        margin: 0;
+                        margin-top: 10px;
+                    }
+                }
+            }
+
+            .postscript {
+                font-size: clamp(13px, 1.1vw, 16px);
+                color: var.$grayBase;
+            }
+
+            .price-card {
+                border-radius: 14px;
+                border-left: 6px solid var.$yellowLight;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                background-color: var.$white;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                padding: clamp(20px, 2vw, 40px) clamp(20px, 2.6vw, 52px);
+
+                .price-card-text {
+                    .price-card-title {
+                        color: var.$purpleBase;
+                        font-size: clamp(14px, 2vw, 30px);
+                        margin: 0;
+                    }
+
+                    .price-card-desc {
+                        font-size: clamp(12px, 1.2vw, 18px);
+                        line-height: 1.4;
+                        max-width: 700px;
+                        margin: 18px 0px 0px;
+                    }
+                }
+
+                img {
+                    width: 50px;
+                    height: 50px;
+                    margin-top: auto;
+                }
+            }
+        }
+
+        img {
+            object-fit: cover;
+            border-radius: 20px;
+            
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .we-offer {
+        .offer-cards-img {
+            padding: 30px 16px 0px;
+            flex-direction: column-reverse;
+
+            img {
+                width: clamp(320px, 30vw, 452px);
+                height: clamp(480px, 50vh, 674px);
+                margin: auto;
+            }
+
+            .offer-cards {
+                .offer-cards-grid {
+                    grid-template-columns: repeat(1, 1fr);
+
+                    .offer-card {
+                        img {
+                            width: 50px;
+                            height: 50px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

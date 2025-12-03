@@ -38,18 +38,25 @@ add_shortcode('screen_banner_cards', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_banner_card', function ($atts, $content = null) {
-    $atts = shortcode_atts([
-        'img' => ''
-    ], $atts);
+    $parts = array_pad(explode('|', trim($content)), 2, '');
+    $text = trim($parts[0]);
+    $img = trim($parts[1]);
 
-    $text = esc_html(trim($content));
-    $img  = esc_url($atts['img']);
+    $text_html = '';
+    if (!empty($text)) {
+        $text_html = '<p>' . esc_html($text) . '</p>';
+    }
+
+    $img_html = '';
+    if (!empty($img)) {
+        $img_html = '<img src="' . esc_url($img) . '" alt="">';
+    }
 
     return '
         <div class="banner-card">
             <div class="text-icon">
-                <p>' . $text . '</p>
-                <img src="' . $img . '" alt="">
+                ' . $text_html . '
+                ' . $img_html . '
             </div>
         </div>
     ';

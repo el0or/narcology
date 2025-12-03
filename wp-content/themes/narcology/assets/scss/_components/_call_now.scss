@@ -1,0 +1,125 @@
+@use 'variables' as var; 
+
+.call_now {
+    position: relative;
+    text-align: center;
+
+ 
+    .call-banner {
+        padding-top: 100px;
+        margin: 0 auto;
+        text-align: center;
+
+        .img-banner {
+            width: 100%;
+            max-width: 1375px;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .call-banner-text {
+            position: absolute;
+            top: 20%;       
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+            color: var.$white;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+
+            .call-title {
+                font-size: 50px;
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-bottom: 20px;
+            }
+
+            .call-subtitle {
+                max-width: 850px;
+                font-size: 16px;
+                margin-bottom: 25px;
+                line-height: 1.4;
+                margin: 0 auto;
+            }
+
+            .call-number {
+                font-size: 40px;
+                font-weight: 700;
+                color: var.$yellowLight;
+                margin: 0;
+            }
+
+            .btn {
+                border: 0;
+                padding: 22px 50px;
+                font-weight: 500;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 16px;
+                background-color: var.$purpleBase;
+                color: var.$white;
+                text-transform: uppercase;
+                max-width: 370px;
+                margin: 0 auto;
+            }
+        }
+    }
+}
+
+@media (max-width:1400px) {
+    .call_now {
+        .call-banner {
+            padding: 100px 16px 0px;
+        }
+    }
+}
+
+@media (max-width:768px) {
+    .call_now {
+        .call-banner {
+            .call-banner-text {
+                .call-title-subtitle {
+                    .call-title {
+                        font-size: 28px;
+                        max-width: 400px;
+                        margin: 50px auto 20px;
+                    }   
+                }
+
+                .call-number {
+                    font-size: 24px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:420px) {
+    .call_now {
+        .call-banner {
+            padding: 100px 0px 0px;
+
+            .img-banner {
+                border-radius: 0px;
+            }
+            .call-banner-text {
+                .call-title-subtitle {
+                    .call-title {
+                        font-size: 28px;
+                        max-width: 400px;
+                        margin: 50px auto 20px;
+                    }   
+                }
+
+                .call-number {
+                    font-size: 24px;
+                }
+            }
+        }
+    }
+}

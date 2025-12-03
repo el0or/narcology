@@ -1,7 +1,6 @@
 (function () {
     console.log('narcology theme');
 
-    // Применяем стили для слайдера сертификатов на мобильных устройствах
     function initCertificatesSlider() {
         if (window.innerWidth <= 768) {
             const blockSertificates = document.querySelector('.sertificates .block-sertificates');
@@ -51,21 +50,18 @@
         }
     }
 
-    // Инициализация при загрузке
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initCertificatesSlider);
     } else {
         initCertificatesSlider();
     }
 
-    // Инициализация при изменении размера окна
     let resizeTimer;
     window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(initCertificatesSlider, 250);
     });
 
-    // Функциональность слайдера статей
     function initArticlesSlider() {
         const articlesGrid = document.querySelector('.articles__grid');
         const allPrevBtns = document.querySelectorAll('.articles__control--prev');
@@ -79,7 +75,6 @@
             const clientWidth = articlesGrid.clientWidth;
             const maxScroll = scrollWidth - clientWidth;
 
-            // Обновляем состояние всех кнопок
             allPrevBtns.forEach((btn) => {
                 btn.disabled = scrollLeft <= 0;
             });
@@ -92,7 +87,6 @@
             const cards = articlesGrid.querySelectorAll('.article-card');
             if (cards.length === 0) return;
 
-            // Вычисляем ширину одной карточки с учетом отступов
             const firstCard = cards[0];
             const cardRect = firstCard.getBoundingClientRect();
             const cardWidth = cardRect.width;
@@ -113,7 +107,6 @@
             }
         }
 
-        // Обработчики для всех кнопок
         allPrevBtns.forEach((btn) => {
             btn.addEventListener('click', () => scrollArticles('prev'));
         });
@@ -121,13 +114,10 @@
             btn.addEventListener('click', () => scrollArticles('next'));
         });
 
-        // Обновляем состояние кнопок при прокрутке
         articlesGrid.addEventListener('scroll', updateButtons);
 
-        // Инициализируем состояние кнопок
         updateButtons();
 
-        // Обновляем состояние кнопок при изменении размера окна
         let articlesResizeTimer;
         window.addEventListener('resize', function () {
             clearTimeout(articlesResizeTimer);
@@ -135,7 +125,6 @@
         });
     }
 
-    // Инициализация слайдера статей
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initArticlesSlider);
     } else {
