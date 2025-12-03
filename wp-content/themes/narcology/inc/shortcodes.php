@@ -9,7 +9,6 @@ if (!defined('ABSPATH')) {
  * Подробнее о шорткодах: https://wp-kama.ru/handbook/codex/shortcodes
  */
 
-// Подключаем файлы шорткодов из поддиректории
 require_once get_template_directory() . '/inc/shortcodes/general_shortcodes.php';
 require_once get_template_directory() . '/inc/shortcodes/section_banner.php';
 require_once get_template_directory() . '/inc/shortcodes/section_popular_services.php';
@@ -18,7 +17,14 @@ require_once get_template_directory() . '/inc/shortcodes/section_steps_help.php'
 require_once get_template_directory() . '/inc/shortcodes/section_guarantees.php';
 require_once get_template_directory() . '/inc/shortcodes/section_sertificates.php';
 require_once get_template_directory() . '/inc/shortcodes/section_services_price.php';
+require_once get_template_directory() . '/inc/shortcodes/section_cards.php';
 require_once get_template_directory() . '/inc/shortcodes/section_articles.php';
+require_once get_template_directory() . '/inc/shortcodes/section_form.php';
+require_once get_template_directory() . '/inc/shortcodes/alcogolizm_banner.php';
+require_once get_template_directory() . '/inc/shortcodes/reasons_alc.php';
+require_once get_template_directory() . '/inc/shortcodes/call_now.php';
+require_once get_template_directory() . '/inc/shortcodes/we_offer.php';
+require_once get_template_directory() . '/inc/shortcodes/addition.php';
 require_once get_template_directory() . '/inc/shortcodes/section_doctors_slider.php';
 require_once get_template_directory() . '/inc/shortcodes/section_form.php';
 
@@ -54,42 +60,33 @@ add_shortcode('narcology_form', function ($atts = [], $content = null) {
 add_filter(
     'the_content',
     function ($content) {
-        // Удаляем <p> вокруг button
         $content = preg_replace('/<p>\s*<button([^>]*)>/i', '<button$1>', $content);
         $content = preg_replace('/<\/button>\s*<\/p>/i', '</button>', $content);
 
-        // Удаляем <p> вокруг div
         $content = preg_replace('/<p>\s*<div([^>]*)>/i', '<div$1>', $content);
         $content = preg_replace('/<\/div>\s*<\/p>/i', '</div>', $content);
 
-        // Удаляем <p> вокруг section
         $content = preg_replace('/<p>\s*<section([^>]*)>/i', '<section$1>', $content);
         $content = preg_replace('/<\/section>\s*<\/p>/i', '</section>', $content);
 
-        // Удаляем <p> вокруг ul и ol
         $content = preg_replace('/<p>\s*<(ul|ol)([^>]*)>/i', '<$1$2>', $content);
         $content = preg_replace('/<\/(ul|ol)>\s*<\/p>/i', '</$1>', $content);
 
-        // Удаляем <br> теги, которые добавляет wpautop
-        // Удаляем <br> в начале и конце контента
         $content = preg_replace('/^(<br\s*\/?>)+/i', '', $content);
         $content = preg_replace('/(<br\s*\/?>)+$/i', '', $content);
 
-        // Удаляем <br> перед блочными элементами
         $content = preg_replace(
             '/(<br\s*\/?>\s*)+<(button|div|section|ul|ol|h[1-6])/i',
             '<$2',
             $content,
         );
 
-        // Удаляем <br> после закрывающих блочных элементов
         $content = preg_replace(
             '/<\/(button|div|section|ul|ol|h[1-6])>\s*(<br\s*\/?>)+/i',
             '</$1>',
             $content,
         );
 
-        // Удаляем <br> внутри списков (ul и ol) - между элементами li
         $content = preg_replace('/(<ul[^>]*>)\s*(<br\s*\/?>)+/i', '$1', $content);
         $content = preg_replace('/(<ol[^>]*>)\s*(<br\s*\/?>)+/i', '$1', $content);
         $content = preg_replace('/(<br\s*\/?>\s*)+<\/li>/i', '</li>', $content);

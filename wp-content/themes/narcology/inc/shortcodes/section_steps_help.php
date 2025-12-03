@@ -27,17 +27,28 @@ add_shortcode('screen_steps_list', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_step_card', function ($atts, $content = null) {
-    $atts = shortcode_atts([
-        'img' => ''
-    ], $atts);
+    $parts = array_pad(explode('|', trim($content)), 2, '');
+    $text = trim($parts[0]);
+    $img = trim($parts[1]);
 
-    $text = esc_html(trim($content));
-    $img  = esc_url($atts['img']);
+    $img_html = '';
+    if (!empty($img)) {
+        $img_html = '<img src="' . esc_url($img) . '" alt="">';
+    }
+
+    $text_html = '';
+    if (!empty($text)) {
+        $text_html = '<p>' . esc_html($text) . '</p>';
+    }
 
     return '
         <article class="step-card">
-            <img src="' . $img . '" alt="">
-            <p>' . $text . '</p>
+            ' .
+        $img_html .
+        '
+            ' .
+        $text_html .
+        '
         </article>
     ';
 });

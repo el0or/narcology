@@ -11,8 +11,9 @@
             letter-spacing: 1px;
             color: var.$text;
             font-weight: 500;
-            margin: 0px;
-            padding: 0px 0px;
+            margin: 0;
+            padding: 0 40px;
+            text-align: center;
         }
     }
 
@@ -89,140 +90,139 @@
     }
 
     @media (min-width: 769px) and (max-width: 1023px) {
-        .steps-help {
-            .steps-img {
-                flex-direction: column;
-                align-items: center;
-                gap: 30px;
+        .steps-img {
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
 
-                .steps {
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 16px;
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
 
-                    .step-card {
-                        max-width: 100%;
-                    }
+                .step-card {
+                    max-width: 100%;
                 }
+            }
 
-                .steps__image {
-                    img {
-                        width: 100%;
-                        max-width: 400px;
-                        height: auto;
-                    }
+            .steps__image {
+                img {
+                    width: 100%;
+                    max-width: 400px;
+                    height: auto;
                 }
             }
         }
     }
 
     @media (max-width: 768px) {
-        .steps-help {
-            padding: 0 15px;
+        padding: 0 15px;
 
-            .steps-help-title-subtitle {
-                padding: 0;
+        .steps-help-title-subtitle {
+            padding: 0;
 
-                .steps-help-subtitle {
-                    font-size: 16px;
-                    text-align: left;
-                    padding: 0;
+            .steps-help-subtitle {
+                font-size: 16px;
+                text-align: center;
+                padding: 0 20px;
+            }
+        }
+
+        .steps-img {
+            flex-direction: column;
+            padding-top: 30px;
+            padding-left: 0;
+            padding-right: 0;
+            max-width: 100%;
+            gap: 0;
+
+            .steps {
+                grid-template-columns: none;
+                gap: 0;
+                margin-bottom: 0;
+                overflow-x: auto;
+                display: flex;
+                flex-direction: row;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x mandatory;
+                width: 100%;
+                order: 1 !important;
+
+                .step-card {
+                    min-width: 100%;
+                    max-width: 100%;
+                    width: 100%;
+                    padding: 20px;
+                    max-height: none;
+                    flex-shrink: 0;
+                    scroll-snap-align: start;
+                    margin-right: 16px;
+
+                    img {
+                        width: 40px;
+                        height: 40px;
+                    }
+
+                    p {
+                        font-size: 16px;
+                    }
                 }
             }
 
-            .steps-img {
-                flex-direction: column;
-                padding-top: 30px;
-                padding-left: 0;
-                padding-right: 0;
-                max-width: 100%;
-                gap: 0;
+            .steps__image {
+                order: 2 !important;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 40px;
+                padding-top: 0;
 
-                .steps {
-                    grid-template-columns: none;
-                    gap: 0;
-                    margin-bottom: 0;
-                    overflow-x: auto;
-                    display: flex;
-                    flex-direction: row;
-                    padding-bottom: 10px;
-                    -webkit-overflow-scrolling: touch;
-                    scroll-snap-type: x mandatory;
+                img {
+                    display: block;
                     width: 100%;
-                    order: 1 !important;
-
-                    .step-card {
-                        min-width: 345px !important;
-                        max-width: 345px !important;
-                        width: 345px !important;
-                        padding: 20px;
-                        max-height: none;
-                        flex-shrink: 0 !important;
-                        scroll-snap-align: start !important;
-                        margin-right: 20px !important;
-
-                        img {
-                            width: 40px;
-                            height: 40px;
-                        }
-
-                        p {
-                            font-size: 16px;
-                        }
-                    }
-                }
-
-                .steps__image {
-                    order: 2 !important;
-                    width: 100%;
-                    display: flex;
-                    justify-content: center;
-                    margin-top: 40px;
-                    padding-top: 0;
-
-                    img {
-                        display: block;
-                        width: 100%;
-                        max-width: 345px;
-                        height: auto;
-                        object-fit: cover;
-                        border-radius: 20px;
-                    }
+                    max-width: 345px;
+                    height: auto;
+                    object-fit: cover;
+                    border-radius: 20px;
                 }
             }
         }
     }
 
     @media (max-width: 480px) {
-        .steps-help {
-            padding: 0 12px;
+        padding: 0 12px;
 
-            .steps-help-title-subtitle {
-                .steps-help-subtitle {
-                    font-size: 14px;
-                    padding: 0;
+        .steps-help-title-subtitle {
+            .steps-help-subtitle {
+                font-size: 14px;
+                text-align: center;
+                padding: 0 16px;
+            }
+        }
+
+        .steps-img {
+            padding-top: 20px;
+
+            .steps {
+                .step-card {
+                    min-width: 280px;
+                    max-width: 280px;
+                    padding: 16px;
+                    margin-right: 12px;
+
+                    img {
+                        width: 36px;
+                        height: 36px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                    }
                 }
             }
 
-            .steps-img {
-                padding-top: 20px;
-
-                .steps {
-                    .step-card {
-                        min-width: 300px;
-                        max-width: 300px;
-                        padding: 16px;
-                        margin-right: 16px;
-
-                        img {
-                            width: 36px;
-                            height: 36px;
-                        }
-
-                        p {
-                            font-size: 14px;
-                        }
-                    }
-                }
+            .steps__image {
+                margin-top: 50px;
             }
         }
     }

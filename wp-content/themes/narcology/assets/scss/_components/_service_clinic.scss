@@ -54,6 +54,34 @@
                         text-align: center;
                     }
 
+                    .service-card-list {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        text-align: left;
+
+                        li {
+                            color: var.$text;
+                            font-size: 16px;
+                            line-height: 1.6;
+                            padding-left: 25px;
+                            position: relative;
+                            margin-bottom: 10px;
+
+                            &::before {
+                                content: "•";
+                                position: absolute;
+                                left: 0;
+                                color: var.$purpleBase;
+                                font-weight: bold;
+                            }
+
+                            &:last-child {
+                                margin-bottom: 0;
+                            }
+                        }
+                    }
+
                     .pricing {
                         color: var.$text;
                         font-size: 18px;
@@ -159,7 +187,7 @@
         }
     }
 
-    @media (max-width: 915px) {
+    @media (min-width: 769px) and (max-width: 915px) {
         .services-section {
             .service-card-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -169,41 +197,37 @@
     }
 
     @media (max-width: 768px) {
-        .services-clinic {
-            .services-section {
-                padding: 60px 0 0 0;
+        .services-section {
+            padding: 60px 0 0 0;
 
-                .service-card-grid {
-                    grid-template-columns: 1fr;
-                    gap: 20px;
-                    padding: 0px 15px;
+            .service-card-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0px 15px;
 
-                    .service-card {
-                        max-width: 345px;
-                        width: 100%;
-                        margin: 0 auto;
+                .service-card {
+                    width: 100%;
 
-                        .card-header {
-                            padding: 24px 16px;
+                    .card-header {
+                        padding: 24px 16px;
 
-                            h2 {
-                                font-size: 18px;
-                            }
+                        h2 {
+                            font-size: 18px;
+                        }
+                    }
+
+                    .card-content {
+                        padding: 16px;
+
+                        .placeholder-text {
+                            font-size: 13px;
                         }
 
-                        .card-content {
-                            padding: 16px;
+                        .pricing {
+                            font-size: 16px;
 
-                            .placeholder-text {
-                                font-size: 13px;
-                            }
-
-                            .pricing {
-                                font-size: 16px;
-
-                                b {
-                                    font-size: 20px;
-                                }
+                            b {
+                                font-size: 20px;
                             }
                         }
                     }
@@ -213,43 +237,41 @@
     }
 
     @media (max-width: 480px) {
-        .services-clinic {
-            .services-section {
-                padding: 24px 0;
+        .services-section {
+            padding: 24px 0;
 
-                .service-card-grid {
-                    grid-template-columns: 1fr;
-                    gap: 16px;
-                    padding: 0px 10px;
+            .service-card-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 0px 10px;
 
-                    .service-card {
-                        .card-header {
-                            padding: 20px 12px;
+                .service-card {
+                    .card-header {
+                        padding: 20px 12px;
 
-                            h2 {
-                                font-size: 16px;
+                        h2 {
+                            font-size: 16px;
+                        }
+                    }
+
+                    .card-content {
+                        padding: 14px;
+
+                        .placeholder-text {
+                            font-size: 12px;
+                        }
+
+                        .pricing {
+                            font-size: 14px;
+
+                            b {
+                                font-size: 18px;
                             }
                         }
 
-                        .card-content {
-                            padding: 14px;
-
-                            .placeholder-text {
-                                font-size: 12px;
-                            }
-
-                            .pricing {
-                                font-size: 14px;
-
-                                b {
-                                    font-size: 18px;
-                                }
-                            }
-
-                            .learn-more-btn {
-                                font-size: 11px;
-                                padding: 12px 14px;
-                            }
+                        .learn-more-btn {
+                            font-size: 11px;
+                            padding: 12px 14px;
                         }
                     }
                 }
