@@ -224,7 +224,7 @@
     }
 
     @media (max-width: 768px) {
-        .popular-services {
+        & {
             padding: 0px 15px;
 
             .services-grid {
@@ -324,7 +324,7 @@
     }
 
     @media (max-width: 480px) {
-        .popular-services {
+        & {
             padding: 0px 15px;
 
             .services-grid {
