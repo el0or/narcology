@@ -194,6 +194,15 @@ function enqueue_swiper_assets() {
         null,
         true
     );
+
+    // JS для слайдера этапов
+    wp_enqueue_script(
+        'steps-slider',
+        get_template_directory_uri() . '/assets/js/steps-slider.js',
+        array('swiper-js'),
+        null,
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
 
