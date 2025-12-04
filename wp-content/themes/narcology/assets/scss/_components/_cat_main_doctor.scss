@@ -1,0 +1,138 @@
+@use 'variables' as var;
+
+.main-doctor {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 100px 15px 0;
+
+  .main-doctor-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .main-doctor-text {
+    .section-title-h2 {
+      text-align: left;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .main-doctor-p {
+      font-size: clamp(14px, 1.8vw, 26px);
+      color: var.$grayBase;
+      font-weight: 600;
+      max-width: 620px;
+      &:not(:last-of-type) {
+        margin-bottom: 10px;
+      }
+      &:last-of-type {
+        margin: 30px 0 20px;
+      }
+    }
+
+    .main-doctor-docs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 30px;
+
+      .doc-card {
+        img {
+            height: 200px;
+            border-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+      }
+    }
+
+    .main-doctor-info {
+      background: var.$purpleBase;
+      color: var.$white;
+      border-radius: 24px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .info-name {
+        font-weight: 700;
+        font-size: clamp(20px, 2.2vw, 36px);
+        letter-spacing: 0.05em;
+      }
+
+      .info-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        .tag {
+          border-radius: 999px;
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          padding: 8px 18px;
+          font-size: clamp(14px, 1.6vw, 24px);
+          font-weight: 600;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  .main-doctor-photo {
+    border-radius: 32px;
+    background: var.$white;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+    min-height: 380px;
+    border-left: 10px solid var.$yellowLight;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        width: 420px;
+        height: 600px;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .main-doctor-text {
+        .main-doctor-docs {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 960px) {
+    .main-doctor-content {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .main-doctor-photo {
+        img {
+            width: 200px;
+            height: 280px;
+        }
+    }
+  }
+
+  @media (max-width: 500px) {
+    .main-doctor-text {
+        .main-doctor-docs {
+            grid-template-columns: repeat(1, 1fr);
+
+            .doc-card {
+                display: flex;
+                justify-content: center;
+                
+                img {
+                    width: 240px;
+                    height: 340px;
+                }
+            }
+        }
+    }
+  }
+}
