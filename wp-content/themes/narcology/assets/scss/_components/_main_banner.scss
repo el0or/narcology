@@ -113,6 +113,17 @@
     }
 }
 
+@media (max-width: 992px) {
+    .banner-cards.width-100 .banner-card,
+    .banner-cards.width-50 .banner-card {
+        padding: 20px 30px;
+        margin-left: 0;
+        margin-right: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
 .container {
     .hero {
         @media (max-width: 1400px) {
@@ -271,9 +282,9 @@
             }
         }
 
-        @media (max-width: 992px) {
+        @media (max-width: 1200px) {
             .banner-cards .banner-card {
-                padding: 10px 80px;
+                padding: 10px 30px;
             }
 
             .banner-cards .banner-card p {
