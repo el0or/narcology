@@ -27,6 +27,7 @@
         padding-top: 30px;
         padding-bottom: 40px;
         margin: auto;
+        box-sizing: border-box;
 
         @media (max-width: 768px) {
             display: flex !important;
@@ -121,7 +122,9 @@
     @media (max-width: 1150px) {
         .treatment-card-grid {
             padding: 50px 16px 40px 16px;
-            max-width: 1000px;
+            max-width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
         }
     }
 
