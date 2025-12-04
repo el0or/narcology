@@ -153,7 +153,6 @@
 [/screen_steps_list]
 [screen_steps_media]/wp-content/themes/narcology/assets/images/header_icons/services-img.png[/screen_steps_media]
 [/screen_steps]
-
 [/screen_steps_help]
 [/screen]
 
