@@ -158,6 +158,14 @@
 [/screen]
 
 [doctors_slider]
+[doctor_slide]Денис Кузнецов|/wp-content/themes/narcology/assets/images/doctors/doctor1.png[/doctor_slide]
+[doctor_slide]Валерия Бодикова|/wp-content/themes/narcology/assets/images/doctors/doctor2.png[/doctor_slide]
+[doctor_slide]Галина Кузнецова|/wp-content/themes/narcology/assets/images/doctors/doctor3.png[/doctor_slide]
+[doctor_slide]Артём Петровский|/wp-content/themes/narcology/assets/images/doctors/doctor4.png[/doctor_slide]
+[doctor_slide]Евгений Гликин|/wp-content/themes/narcology/assets/images/doctors/doctor5.png[/doctor_slide]
+[doctor_slide]Трофимова Вероника|/wp-content/themes/narcology/assets/images/doctors/doctor6.png[/doctor_slide]
+[doctor_slide]Юрий Ульянов|/wp-content/themes/narcology/assets/images/doctors/doctor7.png[/doctor_slide]
+[/doctors_slider]
 
 [screen]
 [screen_title_bg]наши гарантии[/screen_title_bg]
