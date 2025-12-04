@@ -2245,8 +2245,8 @@
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
     font-size: 13px;
     padding: 16px 18px;
-    width: 100%;
-    max-width: 100%;
+    width: 50%;
+    max-width: 50%;
     box-sizing: border-box;
     position: absolute;
     bottom: 0;
