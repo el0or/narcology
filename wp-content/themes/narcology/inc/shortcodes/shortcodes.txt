@@ -101,7 +101,6 @@
 [/screen]
 
 
-
 [screen]
 [screen_title_bg]Особенности лечения[/screen_title_bg]
 [screen_treatment_features]
