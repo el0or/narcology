@@ -202,6 +202,14 @@ function enqueue_swiper_assets() {
         null,
         true
     );
+
+    wp_enqueue_script(
+        'certificates-lightbox',
+        get_template_directory_uri() . '/assets/js/certificates-lightbox.js',
+        array(),
+        null,
+        true
+    );
 }
 add_action('wp_enqueue_scripts', 'enqueue_swiper_assets');
 
