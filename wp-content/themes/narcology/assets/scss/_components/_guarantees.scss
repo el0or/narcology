@@ -254,6 +254,8 @@
                 position: relative !important;
                 max-width: 345px;
                 width: 100%;
+                max-height: none;
+                height: auto;
                 margin: -120px auto 0 auto !important;
                 grid-template-columns: 1fr 1fr !important;
                 grid-template-rows: 1fr 1fr !important;
