@@ -3101,7 +3101,7 @@ section.container_section:has(.doctors-cards) {
     height: 32px;
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 15px;
+    font-size: 13px;
     max-width: 100%;
     line-height: 1.5;
   }
@@ -3119,7 +3119,7 @@ section.container_section:has(.doctors-cards) {
     height: 28px;
   }
   .guarantees .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 
