@@ -201,6 +201,8 @@
     [screen_cf7]a9f6187|calculator form[/screen_cf7]
     [screen_cf_terms]Рассчитать|#|персональных данных[/screen_cf_terms]
 [/screen_cf]
+
+
 [screen]
 [screen_title_bg]все услуги клиники[/screen_title_bg]
 [screen_services_price]
