@@ -207,11 +207,12 @@
             .hero-title {
                 font-size: 22px;
                 top: 50px;
-                left: 50%;
-                transform: translateX(-50%);
-                padding: 0 35px;
-                max-width: 305px;
-                width: 100%;
+                left: 15px;
+                right: 15px;
+                transform: none;
+                padding: 0;
+                max-width: none;
+                width: auto;
                 line-height: 1.2;
             }
 
@@ -240,11 +241,12 @@
             .hero-title {
                 font-size: 22px;
                 top: 75px;
-                left: 50%;
-                transform: translateX(-50%);
-                padding: 0 35px;
-                max-width: 305px;
-                width: 100%;
+                left: 15px;
+                right: 15px;
+                transform: none;
+                padding: 0;
+                max-width: none;
+                width: auto;
                 line-height: 1.2;
             }
 
