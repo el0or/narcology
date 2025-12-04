@@ -9,7 +9,7 @@ add_shortcode('screen_banner', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_banner_background', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="main-banner"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
@@ -40,7 +40,7 @@ add_shortcode('screen_banner_cards', function ($atts, $content = null) {
 add_shortcode('screen_banner_card', function ($atts, $content = null) {
     $parts = array_pad(explode('|', trim($content)), 2, '');
     $text = trim($parts[0]);
-    $img = trim($parts[1]);
+    $img = home_url('/' . ltrim(trim($parts[1]), '/'));
 
     $text_html = '';
     if (!empty($text)) {

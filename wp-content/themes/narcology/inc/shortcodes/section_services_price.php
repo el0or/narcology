@@ -39,6 +39,6 @@ add_shortcode('screen_services_price_button', function ($atts, $content = null) 
 
 
 add_shortcode('screen_services_price_visual', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="service-price__visual"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });

@@ -25,7 +25,7 @@ add_shortcode('screen_treatment_features_card', function ($atts, $content = null
 });
 
 add_shortcode('screen_treatment_features_card_icon', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="treatment-card-icon"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 

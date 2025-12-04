@@ -9,7 +9,7 @@ add_shortcode('screen_sertificates', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_sertificates_item', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="swiper-slide"><div class="block-sertificates-item"><img decoding="async" src="' .
         esc_url($image_url) .
         '" alt=""></div></div>';
