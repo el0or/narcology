@@ -20,6 +20,6 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: "wp-content/themes/narcology/"  
-          server-dir: "/www/center-narcology.topland-rnd.ru/wp-content/themes/narcology/"
+          server-dir: "www/center-narcology.topland-rnd.ru/wp-content/themes/narcology/"
           protocol: "ftp"
           dry-run: false
