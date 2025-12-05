@@ -1683,7 +1683,7 @@
 }
 
 .popular-services {
-  padding: 0px 16px;
+  padding: 0;
 }
 .popular-services .services-grid {
   display: grid;
@@ -3823,7 +3823,7 @@ section.container_section:has(.doctors-cards) {
     padding: 12px;
   }
   .service-price__panel {
-    padding: 0 12px;
+    padding: 0;
     box-sizing: border-box;
     gap: 16px;
   }
