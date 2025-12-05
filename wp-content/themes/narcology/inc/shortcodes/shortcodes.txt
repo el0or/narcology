@@ -9,6 +9,7 @@
 [/screen_banner_cards]
 [/screen_banner]
 
+
 [screen]
 [screen_title]ПОПУЛЯРНЫЕ УСЛУГИ[/screen_title]
 [screen_popular_services]
