@@ -4,8 +4,17 @@ if (!defined('ABSPATH')) {
 }
 
 add_shortcode('screen_articles', function ($atts, $content = null) {
+    preg_match_all('/\[screen_articles_control\].*?\[\/screen_articles_control\]/', $content, $matches);
+    $mobile_controls_html = '';
+    if (!empty($matches[0])) {
+        foreach ($matches[0] as $control) {
+            $mobile_controls_html .= do_shortcode($control);
+        }
+    }
+    
     $content = do_shortcode($content);
-    return '<div class="articles"><div class="articles__wrapper">' . $content . '</div></div>';
+    
+    return '<div class="articles"><div class="articles__wrapper">' . $content . '<div class="articles__nav-container">' . $mobile_controls_html . '</div></div></div>';
 });
 
 add_shortcode('screen_articles_control', function ($atts, $content = null) {

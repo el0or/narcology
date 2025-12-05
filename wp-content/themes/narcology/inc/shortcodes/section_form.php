@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 add_shortcode('screen_cf', function ($atts, $content = null) {
     $content = do_shortcode($content);
 
-    return '<section class="section-form">
+    return '<section class="container_section"><section class="section-form">
         <div class="layout-shell">
             <div class="calculator" aria-labelledby="calculator-title">
                 ' .
@@ -14,7 +14,7 @@ add_shortcode('screen_cf', function ($atts, $content = null) {
         '
             </div>
         </div>
-    </section>';
+    </section></section>';
 });
 
 add_shortcode('screen_cf_background', function ($atts, $content = null) {

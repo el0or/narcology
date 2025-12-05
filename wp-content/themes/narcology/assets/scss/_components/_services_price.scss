@@ -114,10 +114,9 @@
 
 @media (max-width: 768px) {
     .service-price {
-        padding: 60px 15px 0 15px;
+        padding-top: 60px;
 
         &__panel {
-            padding: 0 15px;
             box-sizing: border-box;
             gap: 0;
             display: flex !important;
@@ -203,7 +202,7 @@
         padding: 12px;
 
         &__panel {
-            padding: 0 12px;
+            padding: 0;
             box-sizing: border-box;
             gap: 16px;
         }

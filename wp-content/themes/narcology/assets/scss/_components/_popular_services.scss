@@ -1,6 +1,6 @@
 @use 'variables' as var;
 .popular-services {
-    padding: 0px 16px;
+    padding: 0;
 
     .services-grid {
         display: grid;
@@ -225,7 +225,6 @@
 
     @media (max-width: 800px) {
         & {
-            padding: 0px 15px;
 
             .services-grid {
                 display: flex !important;
@@ -330,7 +329,6 @@
 
     @media (max-width: 480px) {
         & {
-            padding: 0px 15px;
 
             .services-grid {
                 gap: 30px;
