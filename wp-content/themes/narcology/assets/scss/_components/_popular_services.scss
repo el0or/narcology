@@ -9,7 +9,7 @@
         margin: 0 auto;
         max-width: 1375px;
 
-        @media (max-width: 768px) {
+        @media (max-width: 800px) {
             display: flex !important;
             flex-direction: column !important;
             gap: 30px !important;
@@ -177,7 +177,7 @@
         }
     }
 
-    @media (min-width: 769px) and (max-width: 1023px) {
+    @media (min-width: 801px) and (max-width: 1023px) {
         .popular-services {
             .services-grid {
                 grid-template-columns: 1fr;
@@ -223,7 +223,7 @@
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 800px) {
         & {
             padding: 0px 15px;
 
@@ -236,12 +236,17 @@
 
                 .grid-media {
                     width: 100%;
+                    max-width: 345px;
                     order: 1;
+                    margin: 0 auto;
+                    display: flex;
+                    justify-content: center;
 
                     img {
                         display: block;
                         width: 100%;
                         max-width: 100%;
+                        margin: 0 auto;
                         height: auto;
                         aspect-ratio: 563 / 535;
                         object-fit: cover;

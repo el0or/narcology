@@ -5,12 +5,12 @@ if (!defined('ABSPATH')) {
 
 add_shortcode('screen_sertificates', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="sertificates"><div class="block-sertificates">' . $content . '</div></div>';
+    return '<div class="sertificates"><div class="certificatesSwiper swiper"><div class="swiper-wrapper">' . $content . '</div></div></div>';
 });
 
 add_shortcode('screen_sertificates_item', function ($atts, $content = null) {
-    $image_url = trim($content);
-    return '<div class="block-sertificates-item"><img src="' .
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
+    return '<div class="swiper-slide"><div class="block-sertificates-item"><img decoding="async" src="' .
         esc_url($image_url) .
-        '" alt=""></div>';
+        '" alt=""></div></div>';
 });

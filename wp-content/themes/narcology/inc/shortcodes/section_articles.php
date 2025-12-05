@@ -16,9 +16,11 @@ add_shortcode('screen_articles_control', function ($atts, $content = null) {
 
     $label = $direction === 'prev' ? 'Назад' : 'Вперед';
     $symbol = $direction === 'prev' ? '&lt;' : '&gt;';
+    $swiperClass = $direction === 'prev' ? 'articles-swiper-button-prev' : 'articles-swiper-button-next';
 
     return '<button class="articles__control articles__control--' .
         esc_attr($direction) .
+        ' ' . esc_attr($swiperClass) .
         '" aria-label="' .
         esc_attr($label) .
         '"><span>' .
@@ -30,12 +32,12 @@ add_shortcode('screen_articles_grid', function ($atts, $content = null) {
     $content = do_shortcode($content);
     $content = preg_replace('/\s*<br\s*\/?>\s*/i', '', $content);
     $content = trim($content);
-    return '<div class="articles__grid">' . $content . '</div>';
+    return '<div class="swiper articlesSwiper"><div class="swiper-wrapper articles__grid">' . $content . '</div></div>';
 });
 
 add_shortcode('screen_article_card', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<article class="article-card">' . $content . '</article>';
+    return '<div class="swiper-slide"><article class="article-card">' . $content . '</article></div>';
 });
 
 add_shortcode('screen_article_card_image', function ($atts, $content = null) {

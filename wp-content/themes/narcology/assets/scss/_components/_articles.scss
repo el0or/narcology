@@ -29,10 +29,14 @@
         }
     }
 
-    &__grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px;
+    .articlesSwiper {
+        width: 100%;
+        overflow: hidden;
+
+        .swiper-wrapper {
+            display: flex;
+            align-items: stretch;
+        }
     }
 
     &__control {
@@ -52,6 +56,7 @@
         cursor: pointer;
         box-shadow: 0 18px 25px rgba(96, 77, 255, 0.35);
         transition: transform 0.2s ease;
+        z-index: 5;
 
         &:hover {
             transform: translateY(-50%) scale(1.05);
@@ -161,10 +166,6 @@
 
 @media (max-width: 1200px) {
     .articles {
-        &__grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
         &__control {
             display: none;
         }
@@ -188,15 +189,8 @@
             }
         }
 
-        &__grid {
-            grid-template-columns: 1fr;
-            gap: 0;
-            overflow-x: auto;
-            display: flex;
-            flex-direction: row;
-            padding-bottom: 10px;
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x mandatory;
+        .articlesSwiper {
+            overflow: hidden;
         }
 
         &__control {
@@ -244,12 +238,19 @@
         }
     }
 
+    .articlesSwiper {
+        .swiper-slide {
+            width: 100% !important;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
     .article-card {
-        min-width: 280px;
-        max-width: 280px;
-        flex-shrink: 0;
-        scroll-snap-align: start;
-        margin-right: 16px;
+        min-width: 100%;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
 
         &__body {
             padding: 32px 28px 36px;
@@ -265,16 +266,60 @@
     }
 }
 
-@media (max-width: 480px) {
+@media (min-width: 481px) and (max-width: 600px) {
     .articles {
-        padding: 30px 12px;
+        .articlesSwiper {
+            overflow: hidden;
 
-        &__grid {
-            gap: 16px;
+            .swiper-slide {
+                width: 100% !important;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
         }
     }
 
     .article-card {
+        min-width: 100%;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .articles {
+        padding: 30px 12px;
+        box-sizing: border-box;
+
+        &__wrapper {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .articlesSwiper {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+
+            .swiper-slide {
+                width: 100% !important;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    }
+
+    .article-card {
+        min-width: auto;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+
         &__body {
             padding: 20px 18px 24px;
         }

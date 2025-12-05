@@ -9,6 +9,7 @@
 [/screen_banner_cards]
 [/screen_banner]
 
+
 [screen]
 [screen_title]ПОПУЛЯРНЫЕ УСЛУГИ[/screen_title]
 [screen_popular_services]
@@ -101,7 +102,6 @@
 [/screen]
 
 
-
 [screen]
 [screen_title_bg]Особенности лечения[/screen_title_bg]
 [screen_treatment_features]
@@ -153,11 +153,18 @@
 [/screen_steps_list]
 [screen_steps_media]/wp-content/themes/narcology/assets/images/header_icons/services-img.png[/screen_steps_media]
 [/screen_steps]
-
 [/screen_steps_help]
 [/screen]
 
 [doctors_slider]
+[doctor_slide]Денис Кузнецов|/wp-content/themes/narcology/assets/images/doctors/doctor1.png[/doctor_slide]
+[doctor_slide]Валерия Бодикова|/wp-content/themes/narcology/assets/images/doctors/doctor2.png[/doctor_slide]
+[doctor_slide]Галина Кузнецова|/wp-content/themes/narcology/assets/images/doctors/doctor3.png[/doctor_slide]
+[doctor_slide]Артём Петровский|/wp-content/themes/narcology/assets/images/doctors/doctor4.png[/doctor_slide]
+[doctor_slide]Евгений Гликин|/wp-content/themes/narcology/assets/images/doctors/doctor5.png[/doctor_slide]
+[doctor_slide]Трофимова Вероника|/wp-content/themes/narcology/assets/images/doctors/doctor6.png[/doctor_slide]
+[doctor_slide]Юрий Ульянов|/wp-content/themes/narcology/assets/images/doctors/doctor7.png[/doctor_slide]
+[/doctors_slider]
 
 [screen]
 [screen_title_bg]наши гарантии[/screen_title_bg]
@@ -201,6 +208,8 @@
     [screen_cf7]a9f6187|calculator form[/screen_cf7]
     [screen_cf_terms]Рассчитать|#|персональных данных[/screen_cf_terms]
 [/screen_cf]
+
+
 [screen]
 [screen_title_bg]все услуги клиники[/screen_title_bg]
 [screen_services_price]

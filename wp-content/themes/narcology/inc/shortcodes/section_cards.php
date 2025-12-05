@@ -42,7 +42,7 @@ add_shortcode('screen_cards_card_description', function ($atts, $content = null)
 });
 
 add_shortcode('screen_cards_card_image', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="service-card-img"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 

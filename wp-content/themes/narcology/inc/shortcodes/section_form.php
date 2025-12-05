@@ -18,7 +18,7 @@ add_shortcode('screen_cf', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_cf_background', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     if (!empty($image_url)) {
         return '<style>.section-form { background-image: url(' . esc_url($image_url) . '); }</style>';
     }

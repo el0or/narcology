@@ -254,6 +254,8 @@
                 position: relative !important;
                 max-width: 345px;
                 width: 100%;
+                max-height: none;
+                height: auto;
                 margin: -120px auto 0 auto !important;
                 grid-template-columns: 1fr 1fr !important;
                 grid-template-rows: 1fr 1fr !important;
@@ -292,7 +294,7 @@
                     }
 
                     .guarantee-text {
-                        font-size: 15px;
+                        font-size: 13px;
                         max-width: 100%;
                         line-height: 1.5;
                     }
@@ -319,7 +321,7 @@
                         }
 
                         .guarantee-text {
-                            font-size: 14px;
+                            font-size: 12px;
                         }
                     }
                 }

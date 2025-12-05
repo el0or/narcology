@@ -91,6 +91,10 @@
                 display: flex;
                 gap: 120px;
 
+                .search {
+                    display: none;
+                }
+
                 .navbar {
                     display: flex;
                     gap: 16px;
@@ -106,8 +110,12 @@
                     a {
                         text-decoration: none;
                         color: var.$text;
-                        font-size: 20px;
+                        font-size: 16px;
                     }
+                }
+
+                .nav-mobile-extra {
+                    display: none;
                 }
             }
         }
@@ -323,7 +331,7 @@
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 836px) {
         .container {
             .topbar {
                 padding: 5px 16px;
@@ -433,15 +441,16 @@
                     top: 0;
                     left: 0;
                     width: 100%;
-                    height: 100%;
+                    height: 100vh;
                     max-height: 100vh;
+                    box-sizing: border-box;
                     background: var.$white;
                     flex-direction: column;
-                    gap: 30px;
-                    padding: 80px 0px 0px;
+                    gap: 20px;
+                    padding: 60px 0 20px;
                     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
                     z-index: 1000;
-                    overflow-y: hidden;
+                    overflow-y: auto;
 
                     transform: translateX(-100%);
                     transition: transform 0.3s ease;
@@ -456,6 +465,46 @@
                         padding-right: 20px;
                         padding-left: 20px;
                         box-sizing: border-box;
+
+                        .search {
+                            display: grid;
+                            grid-template-columns: 24px 1fr;
+                            align-items: center;
+                            gap: 8px;
+                            border: 1px solid var.$grayLight;
+                            background: none;
+                            border-radius: 6px;
+                            padding: 12px 16px;
+                            position: relative;
+                            margin: 0 0 10px 0;
+
+                            input {
+                                border: 0;
+                                outline: 0;
+                                background: transparent;
+                                font-size: 15px;
+                            }
+
+                            .search-suggestions {
+                                position: absolute;
+                                left: 0;
+                                right: 0;
+                                top: 100%;
+                                background: white;
+                                border-radius: 10px;
+                                margin-top: 5px;
+                                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                                list-style: none;
+                                padding: 10px 0;
+                                display: none;
+                                z-index: 20;
+                            }
+
+                            .search-icon {
+                                width: 20px;
+                                height: 20px;
+                            }
+                        }
 
                         ul {
                             display: flex;
@@ -551,7 +600,7 @@
         }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 836px) {
         .container {
             .topbar {
                 padding: 5px 16px;
@@ -761,6 +810,57 @@
                             }
                         }
                     }
+
+                    .nav-mobile-extra {
+                        margin-top: auto;
+                        padding: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+
+                        .contact {
+                            .phone-img {
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+
+                                .phone {
+                                    font-size: 18px;
+                                    font-weight: 700;
+                                }
+                            }
+
+                            .subnote {
+                                font-size: 14px;
+                                margin-top: 4px;
+                            }
+                        }
+
+                        .adress-img {
+                            display: flex;
+                            gap: 10px;
+                            align-items: flex-start;
+
+                            p {
+                                font-size: 14px;
+                                line-height: 1.3;
+                            }
+                        }
+
+                        .btn {
+                            border: 0;
+                            padding: 20px 50px;
+                            font-weight: 500;
+                            border-radius: 6px;
+                            cursor: pointer;
+                            font-size: 16px;
+                            background-color: var.$purpleBase;
+                            color: var.$white;
+                            text-transform: uppercase;
+                            align-self: stretch;
+                            width: 100%;
+                        }
+                    }
                 }
             }
 
@@ -798,7 +898,7 @@
                         gap: 16px;
 
                         a {
-                            font-size: 20px;
+                            font-size: 16px;
                         }
                     }
 
@@ -849,10 +949,74 @@
         }
     }
 }
-@media (max-width: 768px) {
+@media (min-width: 837px) {
+    .site-header {
+        .container {
+            .topbar {
+                .nav-social {
+                    .navbar {
+                        .menu-item-has-children {
+                            position: relative;
+
+                            > .sub-menu {
+                                position: absolute;
+                                top: 100%;
+                                left: 0;
+                                display: none;
+                                flex-direction: column;
+                                background: #fff;
+                                padding: 10px 0;
+                                margin: 0;
+                                list-style: none;
+                                min-width: 180px;
+                                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                                z-index: 100;
+                            }
+
+                            &:hover > .sub-menu {
+                                display: flex;
+                            }
+
+                            > a,
+                            > .menu-toggle {
+                                border: 0;
+                                background: transparent;
+                                padding: 0;
+                                cursor: pointer;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 4px;
+                            }
+
+                            > a,
+                            > .menu-toggle .menu-link {
+                                font-size: 16px;
+                            }
+                        }
+
+                        .sub-menu a {
+                            padding: 6px 14px;
+                            font-size: 14px;
+                            white-space: nowrap;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width: 836px) {
     body.menu-open {
         overflow: hidden;
         height: 100vh;
         overscroll-behavior: none;
+
+        .site-header .container .topbar .burger-menu {
+            position: fixed;
+            top: 10px;
+            right: 16px;
+            left: auto;
+            z-index: 1001;
+        }
     }
 }

@@ -9,7 +9,7 @@ add_shortcode('screen_popular_services', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_popular_services_media', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="grid-media"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
@@ -29,7 +29,7 @@ add_shortcode('screen_popular_services_block_header', function ($atts, $content 
 });
 
 add_shortcode('screen_popular_services_block_icon', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="header-block-icon"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
