@@ -1830,16 +1830,16 @@
   letter-spacing: 1px;
   color: #000000;
   font-weight: 500;
-  margin: 0 0 30px 0;
+  margin: 0 0 clamp(20px, 3vw, 30px) 0;
 }
 .treatment-features .treatment-card-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  max-width: 1110px;
+  max-width: min(1110px, 95vw);
   width: 100%;
-  gap: 40px;
-  padding-top: 30px;
-  padding-bottom: 40px;
+  gap: clamp(35px, 5vw, 55px);
+  padding-top: clamp(45px, 6vw, 60px);
+  padding-bottom: clamp(35px, 4.5vw, 50px);
   margin: auto;
   box-sizing: border-box;
 }
@@ -1856,8 +1856,8 @@
   align-items: center;
   text-align: center;
   position: relative;
-  border: 5px solid #FFE073;
-  border-radius: 12px;
+  border: clamp(3px, 0.5vw, 5px) solid #FFE073;
+  border-radius: clamp(10px, 1.2vw, 12px);
   box-sizing: border-box;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
@@ -1869,7 +1869,7 @@
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
   position: absolute;
-  top: -2.5px;
+  top: clamp(-3px, -0.3vw, -2.5px);
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 10;
@@ -1884,16 +1884,16 @@
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
   list-style: none;
   text-align: left;
-  margin-bottom: 60px;
+  margin-bottom: clamp(40px, 5vw, 60px);
   flex-grow: 1;
-  max-width: 370px;
+  max-width: min(370px, 100%);
   width: 100%;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
   color: #000000;
   font-size: clamp(16px, 1.6vw, 16px);
   line-height: 1.8;
-  padding-left: 30px;
+  padding-left: clamp(24px, 3vw, 30px);
   position: relative;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
@@ -1902,8 +1902,8 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
+  width: clamp(6px, 0.8vw, 8px);
+  height: clamp(6px, 0.8vw, 8px);
   background-color: #5B4CD8;
   border-radius: 50%;
 }
@@ -1911,7 +1911,7 @@
   padding: clamp(18px, 2.2vw, 22px) clamp(24px, 3vw, 30px);
   background-color: #5B4CD8;
   border: none;
-  border-radius: 8px;
+  border-radius: clamp(6px, 0.8vw, 8px);
   color: white;
   font-size: clamp(16px, 1.6vw, 16px);
   font-weight: 600;
@@ -1942,8 +1942,8 @@
     display: flex !important;
     flex-direction: column !important;
     grid-template-columns: none !important;
-    gap: 100px;
-    padding: 30px 0 40px 0;
+    gap: clamp(120px, 18vw, 160px);
+    padding: clamp(40px, 5vw, 50px) 0 clamp(40px, 5vw, 50px) 0;
     max-width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
@@ -1952,15 +1952,15 @@
     max-width: 100%;
     width: 100%;
     margin: 0 auto;
-    padding: 60px 20px 55px 20px;
+    padding: clamp(70px, 10vw, 90px) clamp(16px, 2vw, 20px) clamp(45px, 6vw, 60px) clamp(16px, 2vw, 20px);
     box-sizing: border-box;
     overflow: visible;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
-    top: -2.5px;
+    top: clamp(-3px, -0.3vw, -2.5px);
     left: 50%;
     transform: translate(-50%, -50%);
-    max-width: 120px;
+    max-width: min(120px, 25vw);
     width: auto;
     height: auto;
     display: flex;
@@ -1975,24 +1975,24 @@
     height: auto;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
-    margin-top: 20px;
+    margin-top: clamp(25px, 3.5vw, 35px);
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
     max-width: 100%;
-    margin: 0 auto 50px auto;
+    margin: 0 auto clamp(35px, 4.5vw, 50px) auto;
     padding-left: 0;
     width: 100%;
     box-sizing: border-box;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
     line-height: 1.5;
-    padding-left: 26px;
+    padding-left: clamp(22px, 2.8vw, 26px);
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
-    width: 6px;
-    height: 6px;
+    width: clamp(5px, 0.7vw, 6px);
+    height: clamp(5px, 0.7vw, 6px);
     left: 0;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
