@@ -2896,39 +2896,39 @@ section.container_section:has(.doctors-cards) {
 }
 
 .service-price {
-  padding-top: 50px;
+  padding-top: clamp(30px, 4vw, 50px);
 }
 .service-price__panel {
-  padding-top: 50px;
+  padding-top: clamp(30px, 4vw, 50px);
   width: 100%;
-  max-width: 1380px;
-  border-radius: 32px;
+  max-width: min(1380px, 95vw);
+  border-radius: clamp(24px, 3vw, 32px);
   display: grid;
   grid-template-columns: 2.3fr 1fr;
   justify-content: space-between;
-  gap: 40px;
+  gap: clamp(25px, 3.5vw, 40px);
   margin: auto;
 }
 .service-price__price-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(14px, 1.8vw, 18px);
 }
 .service-price__item {
   background: white;
-  border-radius: 24px;
-  padding: 20px 28px;
+  border-radius: clamp(20px, 2.5vw, 24px);
+  padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
   box-shadow: 0 18px 30px rgba(21, 39, 88, 0.07);
-  border-left: 6px solid #FFE073;
+  border-left: clamp(4px, 0.6vw, 6px) solid #FFE073;
 }
 .service-price__info {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(18px, 2.5vw, 24px);
   flex: 1;
 }
 .service-price__title {
@@ -2947,11 +2947,11 @@ section.container_section:has(.doctors-cards) {
   white-space: nowrap;
 }
 .service-price__cta {
-  margin-top: 12px;
+  margin-top: clamp(10px, 1.2vw, 12px);
   align-self: flex-start;
   border: none;
-  border-radius: 14px;
-  padding: 20.5px 30px;
+  border-radius: clamp(12px, 1.5vw, 14px);
+  padding: clamp(18px, 2vw, 20.5px) clamp(24px, 3vw, 30px);
   background: #5B4CD8;
   color: white;
   font-size: clamp(16px, 1.6vw, 16px);
@@ -2970,12 +2970,12 @@ section.container_section:has(.doctors-cards) {
   width: clamp(280px, 32vw, 410px);
   height: clamp(346px, 40vw, 508px);
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: clamp(16px, 2.5vw, 20px);
 }
 
 @media (max-width: 768px) {
   .service-price {
-    padding-top: 60px;
+    padding-top: clamp(40px, 6vw, 60px);
     padding-left: 0;
     padding-right: 0;
   }
@@ -2987,7 +2987,7 @@ section.container_section:has(.doctors-cards) {
     padding: 0;
   }
   .service-price__price-list {
-    gap: 18px;
+    gap: clamp(14px, 1.8vw, 18px);
     margin-top: 0;
     order: 1;
     display: flex;
@@ -2996,16 +2996,16 @@ section.container_section:has(.doctors-cards) {
   .service-price__item {
     flex-direction: column !important;
     align-items: flex-start !important;
-    padding: 20px 28px;
-    border-radius: 24px;
-    border-left: 6px solid #FFE073;
-    gap: 12px !important;
+    padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
+    border-radius: clamp(20px, 2.5vw, 24px);
+    border-left: clamp(4px, 0.6vw, 6px) solid #FFE073;
+    gap: clamp(10px, 1.2vw, 12px) !important;
   }
   .service-price__info {
     width: 100%;
     flex-direction: row;
     align-items: center;
-    gap: 12px;
+    gap: clamp(10px, 1.2vw, 12px);
   }
   .service-price__line {
     display: none !important;
@@ -3019,7 +3019,7 @@ section.container_section:has(.doctors-cards) {
     max-width: 100%;
     text-align: center;
     padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
-    margin-top: 20px;
+    margin-top: clamp(15px, 2vw, 20px);
     margin-bottom: 0;
   }
   .service-price__visual {
@@ -3029,7 +3029,7 @@ section.container_section:has(.doctors-cards) {
     right: auto !important;
     order: 2;
     width: 100%;
-    margin-top: 20px;
+    margin-top: clamp(15px, 2vw, 20px);
     display: flex;
     justify-content: flex-start;
   }
@@ -3038,7 +3038,7 @@ section.container_section:has(.doctors-cards) {
     max-width: 100%;
     height: auto;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: clamp(16px, 2.5vw, 20px);
     display: block;
   }
 }
