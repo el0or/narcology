@@ -105,11 +105,11 @@
         position: absolute;
         left: 24px;
         bottom: -18px;
-        padding: 8px 18px;
+        padding: clamp(6px, 0.8vw, 8px) clamp(14px, 1.8vw, 18px);
         background: var.$yellowLight;
         border-radius: 999px;
         text-transform: uppercase;
-        font-size: 14px;
+        font-size: clamp(12px, 1.4vw, 14px);
         font-weight: 600;
         letter-spacing: 0.04em;
         color: var.$text;
@@ -128,13 +128,13 @@
     }
 
     &__title {
-        font-size: 22px;
+        font-size: clamp(18px, 2.2vw, 22px);
         font-weight: 600;
         margin: 0;
     }
 
     &__excerpt {
-        font-size: 16px;
+        font-size: clamp(14px, 1.6vw, 16px);
         line-height: 1.5;
         color: var.$grayBase;
         margin: 0;
@@ -147,7 +147,7 @@
         background: transparent;
         color: var.$purpleBase;
         font-weight: 600;
-        padding: 14px 22px;
+        padding: clamp(12px, 1.4vw, 14px) clamp(18px, 2.2vw, 22px);
         text-transform: uppercase;
         letter-spacing: 0.04em;
         cursor: pointer;
@@ -185,7 +185,7 @@
             padding: 0;
 
             h1 {
-                font-size: 30px;
+                font-size: clamp(24px, 3vw, 30px);
             }
         }
 
@@ -231,7 +231,7 @@
 
                 span {
                     transform: none;
-                    font-size: 20px;
+                    font-size: clamp(18px, 2vw, 20px);
                     color: #fff;
                 }
             }
@@ -257,11 +257,11 @@
         }
 
         &__title {
-            font-size: 22px;
+            font-size: clamp(18px, 2.2vw, 22px);
         }
 
         &__excerpt {
-            font-size: 16px;
+            font-size: clamp(14px, 1.6vw, 16px);
         }
     }
 }
@@ -325,16 +325,16 @@
         }
 
         &__title {
-            font-size: 18px;
+            font-size: clamp(16px, 1.8vw, 18px);
         }
 
         &__excerpt {
-            font-size: 14px;
+            font-size: clamp(12px, 1.4vw, 14px);
         }
 
         &__cta {
-            font-size: 13px;
-            padding: 12px 18px;
+            font-size: clamp(11px, 1.3vw, 13px);
+            padding: clamp(10px, 1.2vw, 12px) clamp(16px, 1.8vw, 18px);
         }
     }
 }

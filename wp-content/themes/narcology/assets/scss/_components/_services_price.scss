@@ -41,7 +41,7 @@
     }
 
     &__title {
-        font-size: 20px;
+        font-size: clamp(16px, 2vw, 20px);
         font-weight: 600;
     }
 
@@ -52,7 +52,7 @@
     }
 
     &__price {
-        font-size: 18px;
+        font-size: clamp(16px, 1.8vw, 18px);
         font-weight: 600;
         color: var.$grayBase;
         white-space: nowrap;
@@ -66,7 +66,7 @@
         padding: 20.5px 30px;
         background: var.$purpleBase;
         color: var.$white;
-        font-size: 16px;
+        font-size: clamp(14px, 1.6vw, 16px);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.02em;
@@ -157,19 +157,19 @@
         }
 
         &__title {
-            font-size: 20px;
+            font-size: clamp(16px, 2vw, 20px);
         }
 
         &__price {
-            font-size: 18px;
+            font-size: clamp(16px, 1.8vw, 18px);
         }
 
         &__cta {
             width: 100%;
             max-width: 100%;
             text-align: center;
-            font-size: 15px;
-            padding: 20.5px 30px;
+            font-size: clamp(14px, 1.5vw, 15px);
+            padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
             margin-top: 20px;
             margin-bottom: 0;
         }
@@ -212,16 +212,16 @@
         }
 
         &__title {
-            font-size: 16px;
+            font-size: clamp(14px, 1.6vw, 16px);
         }
 
         &__price {
-            font-size: 14px;
+            font-size: clamp(12px, 1.4vw, 14px);
         }
 
         &__cta {
-            font-size: 13px;
-            padding: 16px 20px;
+            font-size: clamp(11px, 1.3vw, 13px);
+            padding: clamp(14px, 1.6vw, 16px) clamp(18px, 2vw, 20px);
         }
     }
 }

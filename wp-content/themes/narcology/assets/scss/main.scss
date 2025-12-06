@@ -63,7 +63,7 @@ section.container_section {
 }
 
 .section-title-h2 {
-    font-size: 40px;
+    font-size: clamp(28px, 4vw, 40px);
     font-weight: 700;
     margin: 0;
     text-transform: uppercase;
@@ -79,7 +79,7 @@ section.container_section {
 }
 
 .breadcrumbs {
-    font-size: 16px;
+    font-size: clamp(14px, 1.5vw, 16px);
     margin: 20px 0 25px;
     color: #777;
     margin: 0 auto;
@@ -109,7 +109,7 @@ section.container_section {
     }
 
     .section-title-h2 {
-        font-size: 28px;
+        font-size: clamp(24px, 4.5vw, 32px);
     }
 }
 
@@ -128,7 +128,7 @@ section.container_section {
     }
 
     .section-title-h2 {
-        font-size: 30px;
+        font-size: clamp(24px, 5vw, 30px);
         text-align: center;
     }
 

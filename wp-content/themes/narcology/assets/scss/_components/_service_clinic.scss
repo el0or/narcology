@@ -49,7 +49,7 @@
 
                     .placeholder-text {
                         color: var.$text;
-                        font-size: 16px;
+                        font-size: clamp(14px, 1.6vw, 16px);
                         margin: 0;
                         text-align: center;
                     }
@@ -62,7 +62,7 @@
 
                         li {
                             color: var.$text;
-                            font-size: 16px;
+                            font-size: clamp(14px, 1.6vw, 16px);
                             line-height: 1.6;
                             padding-left: 25px;
                             position: relative;
@@ -84,12 +84,12 @@
 
                     .pricing {
                         color: var.$text;
-                        font-size: 18px;
+                        font-size: clamp(16px, 1.8vw, 18px);
                         text-align: center;
                         margin: 0px;
                         
                         b {
-                            font-size: 23px;
+                            font-size: clamp(20px, 2.3vw, 23px);
                         }
                     }
 
@@ -108,21 +108,21 @@
                             flex-shrink: 0;
                         }
 
-                        .video-link {
+                            .video-link {
                             color: var.$grayLight;
                             text-decoration: underline;
-                            font-size: 14px;
+                            font-size: clamp(12px, 1.4vw, 14px);
                         }
                     }
 
                     .learn-more-btn {
                         margin-top: auto;
-                        padding: 17px 22px;
+                        padding: clamp(14px, 1.7vw, 17px) clamp(18px, 2.2vw, 22px);
                         background-color: var.$white;
                         border: 2px solid var.$purpleBase;
                         border-radius: 4px;
                         color: var.$purpleBase;
-                        font-size: 14px;
+                        font-size: clamp(12px, 1.4vw, 14px);
                         font-weight: 600;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
@@ -151,19 +151,19 @@
                 .service-card {
                     .card-header {
                         h2 {
-                            font-size: 20px;
+                            font-size: clamp(18px, 2vw, 20px);
                             margin: 5px 0px;
                         }
                     }
 
                     .placeholder-text {
                         margin: 5px 0px;
-                        font-size: 14px;
+                        font-size: clamp(12px, 1.4vw, 14px);
                     }
 
                     .card-content {
                         .pricing {
-                            font-size: 18px;
+                            font-size: clamp(16px, 1.8vw, 18px);
                         }
 
                         .video-section {
@@ -173,13 +173,13 @@
                             }
 
                             .video-link {
-                                font-size: 13px;
+                                font-size: clamp(11px, 1.3vw, 13px);
                             }
                         }
 
                         .learn-more-btn {
-                            font-size: 12px;
-                            padding: 14px 16px;
+                            font-size: clamp(11px, 1.2vw, 12px);
+                            padding: clamp(12px, 1.4vw, 14px) clamp(14px, 1.6vw, 16px);
                         }
                     }
                 }
@@ -212,7 +212,7 @@
                         padding: 24px 16px;
 
                         h2 {
-                            font-size: 18px;
+                            font-size: clamp(16px, 1.8vw, 18px);
                         }
                     }
 
@@ -220,14 +220,14 @@
                         padding: 16px;
 
                         .placeholder-text {
-                            font-size: 13px;
+                            font-size: clamp(12px, 1.3vw, 13px);
                         }
 
                         .pricing {
-                            font-size: 16px;
+                            font-size: clamp(14px, 1.6vw, 16px);
 
                             b {
-                                font-size: 20px;
+                                font-size: clamp(18px, 2vw, 20px);
                             }
                         }
                     }
@@ -250,7 +250,7 @@
                         padding: 20px 12px;
 
                         h2 {
-                            font-size: 16px;
+                            font-size: clamp(14px, 1.6vw, 16px);
                         }
                     }
 
@@ -258,20 +258,20 @@
                         padding: 14px;
 
                         .placeholder-text {
-                            font-size: 12px;
+                            font-size: clamp(11px, 1.2vw, 12px);
                         }
 
                         .pricing {
-                            font-size: 14px;
+                            font-size: clamp(12px, 1.4vw, 14px);
 
                             b {
-                                font-size: 18px;
+                                font-size: clamp(16px, 1.8vw, 18px);
                             }
                         }
 
                         .learn-more-btn {
-                            font-size: 11px;
-                            padding: 12px 14px;
+                            font-size: clamp(10px, 1.1vw, 11px);
+                            padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.4vw, 14px);
                         }
                     }
                 }

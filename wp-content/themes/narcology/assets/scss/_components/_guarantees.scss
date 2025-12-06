@@ -71,7 +71,7 @@
 
                 .guarantee-text {
                     color: var.$text;
-                    font-size: 18px;
+                    font-size: clamp(14px, 1.8vw, 18px);
                     line-height: 1.5;
                     font-weight: 500;
                     max-width: 300px;
@@ -94,7 +94,7 @@
 
                 .guarantee-quadrant {
                     .guarantee-text {
-                        font-size: 16px;
+                        font-size: clamp(14px, 1.6vw, 16px);
                     }
                 }
             }
@@ -130,7 +130,7 @@
                     }
 
                     .guarantee-text {
-                        font-size: 16px;
+                        font-size: clamp(14px, 1.6vw, 16px);
                     }
                 }
             }
@@ -168,7 +168,7 @@
                     }
 
                     .guarantee-text {
-                        font-size: 14px;
+                        font-size: clamp(12px, 1.4vw, 14px);
                     }
                 }
             }
@@ -206,7 +206,7 @@
                     }
 
                     .guarantee-text {
-                        font-size: 13px;
+                        font-size: clamp(11px, 1.3vw, 13px);
                     }
                 }
             }
@@ -292,7 +292,7 @@
                     }
 
                     .guarantee-text {
-                        font-size: 13px;
+                        font-size: clamp(11px, 1.3vw, 13px);
                         max-width: 100%;
                         line-height: 1.5;
                     }
@@ -319,7 +319,7 @@
                         }
 
                         .guarantee-text {
-                            font-size: 12px;
+                            font-size: clamp(11px, 1.2vw, 12px);
                         }
                     }
                 }
