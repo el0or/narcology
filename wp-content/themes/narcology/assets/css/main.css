@@ -1457,7 +1457,7 @@
   }
   .container .hero .main-banner img {
     width: 100%;
-    height: clamp(300px, 60vw, 465px);
+    height: 500px;
     object-fit: cover;
     display: block;
     border-radius: 0;
