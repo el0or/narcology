@@ -5,13 +5,13 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    padding-left: 20px;
-    padding-right: 20px;
-    max-width: 1380px;
+    padding-top: clamp(30px, 4vw, 50px);
+    padding-bottom: clamp(30px, 4vw, 50px);
+    padding-left: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
+    max-width: min(1380px, 95vw);
     margin: auto;
-    border-radius: 20px;
+    border-radius: clamp(16px, 2.5vw, 20px);
 
     .layout-shell {
         width: 100%;
@@ -212,18 +212,18 @@
     }
 
     @media (max-width: 768px) {
-        padding-top: 32px;
-        padding-bottom: 32px;
-        padding-left: 15px;
-        padding-right: 15px;
+        padding-top: clamp(24px, 4vw, 32px);
+        padding-bottom: clamp(24px, 4vw, 32px);
+        padding-left: clamp(12px, 2vw, 15px);
+        padding-right: clamp(12px, 2vw, 15px);
         background-position: right;
         background-size: cover;
 
         .layout-shell {
             .calculator {
-                padding: 32px 24px;
-                gap: 20px;
-                border-radius: 16px;
+                padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+                gap: clamp(15px, 2.5vw, 20px);
+                border-radius: clamp(12px, 2vw, 16px);
 
                 .calculator__subtitle {
                     max-width: 320px;

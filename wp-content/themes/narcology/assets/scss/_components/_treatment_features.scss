@@ -29,12 +29,6 @@
         margin: auto;
         box-sizing: border-box;
 
-        @media (max-width: 768px) {
-            display: flex !important;
-            flex-direction: column !important;
-            grid-template-columns: none !important;
-        }
-
         .treatment-card {
             display: flex;
             flex-direction: column;

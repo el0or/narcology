@@ -119,7 +119,7 @@
 @media (max-width: 768px) {
     .banner-cards.width-100 .banner-card,
     .banner-cards.width-50 .banner-card {
-        padding: 20px 30px;
+        padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 30px);
         margin-left: 0;
         margin-right: 0;
         max-width: 100%;
