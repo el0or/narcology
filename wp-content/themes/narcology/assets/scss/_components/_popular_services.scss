@@ -9,7 +9,6 @@
         margin: 0 auto;
         max-width: 1375px;
 
-
         .grid-media {
             position: relative;
 
@@ -110,7 +109,7 @@
                     height: auto;
                     aspect-ratio: 563 / 535;
                     object-fit: cover;
-                    border-radius: 0;
+                    border-radius: 20px !important;
                 }
             }
 
