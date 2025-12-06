@@ -119,21 +119,6 @@
         }
     }
 
-    @media (max-width: 1150px) {
-        .treatment-card-grid {
-            padding: 50px 16px 40px 16px;
-            max-width: 100%;
-            margin: 0 auto;
-            box-sizing: border-box;
-        }
-    }
-
-    @media (max-width: 1024px) {
-        .treatment-card-grid {
-            max-width: 800px;
-        }
-    }
-
     @media (max-width: 768px) {
         box-sizing: border-box;
         overflow-x: hidden;
@@ -215,85 +200,6 @@
                     padding: clamp(14px, 1.6vw, 16px) clamp(16px, 1.8vw, 18px);
                     width: 50%;
                     max-width: 50%;
-                    box-sizing: border-box;
-                    position: absolute;
-                    bottom: 0;
-                    left: 50%;
-                    transform: translate(-50%, 50%);
-                    z-index: 10;
-                }
-            }
-        }
-    }
-
-    @media (max-width: 480px) {
-        padding: 0 12px;
-        box-sizing: border-box;
-        overflow-x: hidden;
-        overflow-y: hidden;
-
-        .treatment-title-subtitle {
-            padding: 0;
-
-            .treatment-subtitle {
-            }
-        }
-
-        .treatment-card-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 90px;
-            padding: 16px 0 40px 0;
-            box-sizing: border-box;
-
-            .treatment-card {
-                padding: 45px 12px 70px 12px;
-                box-sizing: border-box;
-                overflow: visible;
-
-                .treatment-card-icon {
-                    top: -2.5px;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    max-width: 80px;
-                    width: auto;
-                    height: auto;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    z-index: 10;
-
-                    img {
-                        display: block;
-                        margin: 0 auto;
-                        max-width: 100%;
-                        height: auto;
-                    }
-                }
-
-                .treatment-card-title {
-                    margin-top: 12px;
-                }
-
-                .treatment-card-list {
-                    margin-bottom: 40px;
-
-                    li {
-                        padding-left: 20px;
-                        word-wrap: break-word;
-                        overflow-wrap: break-word;
-                    }
-
-                    li::before {
-                        width: 5px;
-                        height: 5px;
-                    }
-                }
-
-                .treatment-card-btn {
-                    padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.4vw, 14px);
-                    width: 100%;
-                    max-width: calc(100% - 24px);
                     box-sizing: border-box;
                     position: absolute;
                     bottom: 0;

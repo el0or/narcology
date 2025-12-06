@@ -116,7 +116,7 @@
     }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
     .banner-cards.width-100 .banner-card,
     .banner-cards.width-50 .banner-card {
         padding: 20px 30px;
@@ -125,83 +125,16 @@
         max-width: 100%;
         width: 100%;
     }
-}
 
-.container {
-    .hero {
-        @media (max-width: 1400px) {
-            .hero-title {
-                top: 18%;
-            }
-
-            .hero-btn {
-                top: 55%;
-                padding: clamp(20px, 2.5vw, 25px) clamp(40px, 5vw, 50px);
-            }
-
-            .banner-cards {
-                .banner-card {
-                    padding: 10px 130px;
-                }
-            }
-
-            .main-banner {
-                padding: 50px 16px 0px 16px;
-            }
-        }
-
-        @media (max-width: 1200px) {
-            .hero-title {
-                max-width: 800px;
-            }
-
-            .hero-btn {
-                padding: clamp(18px, 2.2vw, 22px) clamp(35px, 4.5vw, 45px);
-                top: 52%;
-            }
-        }
-
-        @media (max-width: 992px) {
-            .hero-title {
-                top: 16%;
-            }
-
-            .hero-btn {
-                top: 48%;
-                padding: clamp(18px, 2vw, 20px) clamp(35px, 4vw, 40px);
-            }
-        }
-
-        @media (min-width: 769px) and (max-width: 1023px) {
-            .hero-title {
-                top: 15%;
-            }
-
-            .hero-btn {
-                top: 50%;
-                padding: clamp(18px, 2vw, 20px) clamp(35px, 4vw, 40px);
-            }
-
-            .banner-cards {
-                gap: 20px;
-                margin-top: -20px;
-                padding-left: 20px;
-                padding-right: 20px;
-
-                .banner-card {
-                    padding: 15px 30px;
-                }
-            }
-        }
-
-        @media (max-width: 768px) {
+    .container {
+        .hero {
             .main-banner {
                 padding: 0 !important;
                 margin: 0;
 
                 img {
                     width: 100%;
-                    height: 465px;
+                    height: clamp(300px, 60vw, 465px);
                     object-fit: cover;
                     display: block;
                     border-radius: 0;
@@ -228,51 +161,7 @@
                 width: 290px;
                 max-width: calc(100% - 70px);
             }
-        }
 
-        @media (max-width: 480px) {
-            .main-banner {
-                padding: 0 0 0 0;
-
-                img {
-                    height: 465px;
-                    border-radius: 0;
-                }
-            }
-
-            .hero-title {
-                top: 75px;
-                left: 15px;
-                right: 15px;
-                transform: none;
-                padding: 0;
-                max-width: none;
-                width: auto;
-                line-height: 1.2;
-            }
-
-            .hero-btn {
-                top: 335px;
-                left: 50%;
-                transform: translateX(-50%);
-                padding: clamp(18px, 2.25vw, 22.5px) 0;
-                width: 290px;
-                max-width: calc(100% - 70px);
-            }
-        }
-
-        @media (max-width: 1200px) {
-            .banner-cards {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .banner-cards .banner-card {
-                padding: 10px 30px;
-            }
-        }
-
-        @media (max-width: 768px) {
             .banner-cards {
                 flex-direction: column;
                 align-items: stretch;
@@ -284,83 +173,37 @@
                 position: relative;
                 top: -40px;
                 z-index: 10;
-            }
 
-            .banner-cards .banner-card {
-                width: 100%;
-                max-width: 100%;
-                padding: 20px 30px;
-                border-radius: 14px;
-                margin: 0;
-                box-sizing: border-box;
-                box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
-            }
+                .banner-card {
+                    width: 100%;
+                    max-width: 100%;
+                    padding: 20px 30px;
+                    border-radius: 14px;
+                    margin: 0;
+                    box-sizing: border-box;
+                    box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
 
-            .banner-cards .banner-card .text-icon {
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                gap: 10px;
-            }
+                    .text-icon {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 10px;
 
-            .banner-cards .banner-card .text-icon p {
-                font-weight: 700;
-                flex: 1 0 0;
-                margin: 0;
-                color: #1e1e1e;
-            }
+                        p {
+                            font-weight: 700;
+                            flex: 1 0 0;
+                            margin: 0;
+                            color: #1e1e1e;
+                        }
 
-            .banner-cards .banner-card .text-icon img {
-                width: 40px;
-                height: 40px;
-                flex-shrink: 0;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .banner-cards {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                margin-top: 0;
-                padding: 0 15px;
-                max-width: 100%;
-                box-sizing: border-box;
-                position: relative;
-                top: -60px;
-                z-index: 10;
-            }
-
-            .banner-cards .banner-card {
-                width: 100%;
-                max-width: 100%;
-                padding: 20px 30px;
-                border-radius: 14px;
-                margin: 0;
-                box-sizing: border-box;
-                box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
-            }
-
-            .banner-cards .banner-card .text-icon {
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .banner-cards .banner-card .text-icon p {
-                font-weight: 700;
-                flex: 1 0 0;
-                margin: 0;
-                color: #1e1e1e;
-            }
-
-            .banner-cards .banner-card .text-icon img {
-                width: 40px;
-                height: 40px;
-                flex-shrink: 0;
+                        img {
+                            width: 40px;
+                            height: 40px;
+                            flex-shrink: 0;
+                        }
+                    }
+                }
             }
         }
     }

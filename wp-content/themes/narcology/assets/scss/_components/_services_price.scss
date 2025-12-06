@@ -84,30 +84,10 @@
 
     &__visual {
         img {
-            height: 508px;
-            width: 410px;
+            width: clamp(280px, 32vw, 410px);
+            height: clamp(346px, 40vw, 508px);
             object-fit: cover;
             border-radius: 20px;
-        }
-    }
-}
-
-@media (max-width: 1024px) {
-    .service-price {
-        padding: 24px;
-
-        &__panel {
-            grid-template-columns: 1fr;
-        }
-
-        &__visual {
-            min-height: 400px;
-            display: flex;
-            justify-content: center;
-        }
-
-        &__cta {
-            align-self: center;
         }
     }
 }
@@ -184,26 +164,6 @@
                 border-radius: 20px;
                 display: block;
             }
-        }
-    }
-}
-
-@media (max-width: 480px) {
-    .service-price {
-        padding: 12px;
-
-        &__panel {
-            padding: 0;
-            box-sizing: border-box;
-            gap: 16px;
-        }
-
-        &__item {
-            padding: 12px 16px;
-        }
-
-        &__cta {
-            padding: clamp(14px, 1.6vw, 16px) clamp(18px, 2vw, 20px);
         }
     }
 }

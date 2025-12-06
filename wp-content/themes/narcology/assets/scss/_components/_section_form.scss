@@ -211,89 +211,34 @@
         }
     }
 
-    @media (max-width: 1024px) {
-        padding-top: 40px;
-        padding-bottom: 40px;
-        padding-left: 20px;
-        padding-right: 20px;
-
-        .layout-shell {
-            .calculator {
-                padding: 40px;
-                gap: 24px;
-
-                .calculator-form {
-                    gap: 16px;
-                }
-            }
-        }
-    }
-
     @media (max-width: 768px) {
         padding-top: 32px;
         padding-bottom: 32px;
         padding-left: 15px;
         padding-right: 15px;
         background-position: right;
+        background-size: cover;
 
         .layout-shell {
             .calculator {
                 padding: 32px 24px;
                 gap: 20px;
+                border-radius: 16px;
 
                 .calculator__subtitle {
                     max-width: 320px;
+                    letter-spacing: 1px;
                 }
 
                 .calculator-form {
                     flex-direction: column;
                     align-items: stretch;
+                    gap: 12px;
 
                     .wpcf7,
                     form {
                         flex-direction: column;
                         align-items: stretch;
-                    }
-
-                    .form-field {
-                        width: 100%;
-                        max-width: 100%;
-                        min-height: 56px;
-                    }
-
-                    .calculator-form__submit {
-                        width: 100%;
-                        min-height: 56px;
-                        padding: 0 24px;
-                    }
-                }
-            }
-        }
-    }
-
-    @media (max-width: 480px) {
-        padding-top: 24px;
-        padding-bottom: 24px;
-        padding-left: 12px;
-        padding-right: 12px;
-        background-size: cover;
-        background-position: center;
-
-        .layout-shell {
-            .calculator {
-                padding: 24px 18px;
-                border-radius: 16px;
-                gap: 16px;
-
-                .calculator__subtitle {
-                    letter-spacing: 1px;
-                }
-
-                .calculator-form {
-                    gap: 12px;
-
-                    .wpcf7,
-                    form {
                         gap: 12px;
                     }
 
@@ -302,15 +247,13 @@
                         max-width: 100%;
                         min-height: 52px;
                         padding: 0 16px;
-
                     }
 
                     .calculator-form__submit {
+                        width: 100%;
                         min-height: 52px;
+                        padding: 0 24px;
                     }
-                }
-
-                .calculator__terms {
                 }
             }
         }
