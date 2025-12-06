@@ -10,11 +10,11 @@
         flex-direction: column;
 
         .treatment-subtitle {
-            font-size: clamp(16px, 2vw, 20px);
+            font-size: clamp(18px, 2vw, 20px);
             letter-spacing: 1px;
             color: var.$text;
             font-weight: 500;
-            margin: 0 0 20px 0;
+            margin: 0 0 30px 0;
         }
     }
 
@@ -46,7 +46,7 @@
             box-sizing: border-box;
 
             .treatment-card-title {
-                font-size: clamp(18px, 3.2vw, 32px);
+                font-size: clamp(16px, 3.2vw, 32px);
                 color: var.$text;
                 text-transform: uppercase;
                 font-weight: 700;
@@ -79,7 +79,7 @@
 
                 li {
                     color: var.$text;
-                    font-size: clamp(14px, 1.6vw, 16px);
+                    font-size: clamp(16px, 1.6vw, 16px);
                     line-height: 1.8;
                     padding-left: 30px;
                     position: relative;
@@ -104,7 +104,7 @@
                 border: none;
                 border-radius: 8px;
                 color: var.$white;
-                font-size: clamp(14px, 1.6vw, 16px);
+                font-size: clamp(16px, 1.6vw, 16px);
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
@@ -129,31 +129,8 @@
     }
 
     @media (max-width: 1024px) {
-        .treatment-title-subtitle {
-            .treatment-subtitle {
-                font-size: clamp(16px, 2vw, 20px);
-            }
-        }
-
         .treatment-card-grid {
             max-width: 800px;
-
-            .treatment-card {
-                .treatment-card-title {
-                    font-size: clamp(18px, 2vw, 20px);
-                }
-
-                .treatment-card-list {
-                    li {
-                        font-size: clamp(12px, 1.4vw, 14px);
-                    }
-                }
-
-                .treatment-card-btn {
-                    font-size: clamp(12px, 1.4vw, 14px);
-                    padding: clamp(16px, 1.8vw, 18px) clamp(18px, 2vw, 20px);
-                }
-            }
         }
     }
 
@@ -166,7 +143,6 @@
             padding: 0;
 
             .treatment-subtitle {
-                font-size: clamp(14px, 1.6vw, 16px);
                 padding: 0;
                 text-align: center;
             }
@@ -211,7 +187,6 @@
                 }
 
                 .treatment-card-title {
-                    font-size: clamp(16px, 1.8vw, 18px);
                     margin-top: 20px;
                 }
 
@@ -223,7 +198,6 @@
                     box-sizing: border-box;
 
                     li {
-                        font-size: clamp(12px, 1.4vw, 14px);
                         line-height: 1.5;
                         padding-left: 26px;
                         word-wrap: break-word;
@@ -238,7 +212,6 @@
                 }
 
                 .treatment-card-btn {
-                    font-size: clamp(11px, 1.3vw, 13px);
                     padding: clamp(14px, 1.6vw, 16px) clamp(16px, 1.8vw, 18px);
                     width: 50%;
                     max-width: 50%;
@@ -263,7 +236,6 @@
             padding: 0;
 
             .treatment-subtitle {
-                font-size: clamp(11px, 1.3vw, 13px);
             }
         }
 
@@ -300,7 +272,6 @@
                 }
 
                 .treatment-card-title {
-                    font-size: clamp(12px, 1.4vw, 14px);
                     margin-top: 12px;
                 }
 
@@ -308,7 +279,6 @@
                     margin-bottom: 40px;
 
                     li {
-                        font-size: clamp(11px, 1.2vw, 12px);
                         padding-left: 20px;
                         word-wrap: break-word;
                         overflow-wrap: break-word;
@@ -321,7 +291,6 @@
                 }
 
                 .treatment-card-btn {
-                    font-size: clamp(10px, 1.1vw, 11px);
                     padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.4vw, 14px);
                     width: 100%;
                     max-width: calc(100% - 24px);

@@ -17,7 +17,7 @@
 
     .hero-title {
         position: absolute;
-        font-size: clamp(22px, 6vw, 64px);
+        font-size: clamp(20px, 4vw, 64px);
         text-align: center;
         top: 10%;
         left: 50%;
@@ -31,7 +31,7 @@
 
     .hero-btn {
         position: absolute;
-        font-size: clamp(15px, 2vw, 20px);
+        font-size: clamp(16px, 2vw, 20px);
         padding: clamp(22px, 3vw, 30px) clamp(40px, 6vw, 60px);
         border-radius: 10px;
         background-color: var.$purpleBase;
@@ -131,13 +131,11 @@
     .hero {
         @media (max-width: 1400px) {
             .hero-title {
-                font-size: clamp(28px, 4vw, 40px);
                 top: 18%;
             }
 
             .hero-btn {
                 top: 55%;
-                font-size: clamp(16px, 1.8vw, 18px);
                 padding: clamp(20px, 2.5vw, 25px) clamp(40px, 5vw, 50px);
             }
 
@@ -154,12 +152,10 @@
 
         @media (max-width: 1200px) {
             .hero-title {
-                font-size: clamp(26px, 3.5vw, 34px);
                 max-width: 800px;
             }
 
             .hero-btn {
-                font-size: clamp(16px, 1.8vw, 18px);
                 padding: clamp(18px, 2.2vw, 22px) clamp(35px, 4.5vw, 45px);
                 top: 52%;
             }
@@ -167,27 +163,23 @@
 
         @media (max-width: 992px) {
             .hero-title {
-                font-size: clamp(24px, 3.5vw, 34px);
                 top: 16%;
             }
 
             .hero-btn {
                 top: 48%;
                 padding: clamp(18px, 2vw, 20px) clamp(35px, 4vw, 40px);
-                font-size: clamp(14px, 1.6vw, 16px);
             }
         }
 
         @media (min-width: 769px) and (max-width: 1023px) {
             .hero-title {
-                font-size: clamp(24px, 3.5vw, 34px);
                 top: 15%;
             }
 
             .hero-btn {
                 top: 50%;
                 padding: clamp(18px, 2vw, 20px) clamp(35px, 4vw, 40px);
-                font-size: clamp(14px, 1.6vw, 16px);
             }
 
             .banner-cards {
@@ -198,10 +190,6 @@
 
                 .banner-card {
                     padding: 15px 30px;
-
-                    p {
-                        font-size: clamp(16px, 1.8vw, 18px);
-                    }
                 }
             }
         }
@@ -221,7 +209,6 @@
             }
 
             .hero-title {
-                font-size: clamp(20px, 4.5vw, 22px);
                 top: 50px;
                 left: 15px;
                 right: 15px;
@@ -238,7 +225,6 @@
                 left: 50%;
                 transform: translateX(-50%);
                 padding: clamp(18px, 2.25vw, 22.5px) 0;
-                font-size: clamp(14px, 3vw, 15px);
                 width: 290px;
                 max-width: calc(100% - 70px);
             }
@@ -255,7 +241,6 @@
             }
 
             .hero-title {
-                font-size: clamp(20px, 4.5vw, 22px);
                 top: 75px;
                 left: 15px;
                 right: 15px;
@@ -271,7 +256,6 @@
                 left: 50%;
                 transform: translateX(-50%);
                 padding: clamp(18px, 2.25vw, 22.5px) 0;
-                font-size: clamp(14px, 3vw, 15px);
                 width: 290px;
                 max-width: calc(100% - 70px);
             }
@@ -284,21 +268,7 @@
             }
 
             .banner-cards .banner-card {
-                padding: 10px 120px;
-            }
-
-            .banner-cards .banner-card p {
-                font-size: clamp(16px, 1.8vw, 18px);
-            }
-        }
-
-        @media (max-width: 1200px) {
-            .banner-cards .banner-card {
                 padding: 10px 30px;
-            }
-
-            .banner-cards .banner-card p {
-                font-size: clamp(14px, 1.6vw, 16px);
             }
         }
 
@@ -335,7 +305,6 @@
             }
 
             .banner-cards .banner-card .text-icon p {
-                font-size: 18px;
                 font-weight: 700;
                 flex: 1 0 0;
                 margin: 0;
@@ -382,7 +351,6 @@
             }
 
             .banner-cards .banner-card .text-icon p {
-                font-size: 18px;
                 font-weight: 700;
                 flex: 1 0 0;
                 margin: 0;

@@ -42,7 +42,7 @@
 
             .calculator__subtitle {
                 margin: 0 auto;
-                font-size: clamp(14px, 1.8vw, 18px);
+                font-size: clamp(16px, 1.8vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -178,7 +178,7 @@
 
             .calculator__terms {
                 margin: 0;
-                font-size: clamp(14px, 1.6vw, 16px);
+                font-size: clamp(16px, 1.6vw, 16px);
                 color: var.$text;
                 line-height: 1.6;
                 letter-spacing: 1.5px;
@@ -233,7 +233,6 @@
                 gap: 20px;
 
                 .calculator__subtitle {
-                    font-size: clamp(14px, 1.6vw, 16px);
                     max-width: 320px;
                 }
 
@@ -256,7 +255,6 @@
                     .calculator-form__submit {
                         width: 100%;
                         min-height: 56px;
-                        font-size: clamp(14px, 1.6vw, 16px);
                         padding: 0 24px;
                     }
                 }
@@ -283,7 +281,6 @@
                 }
 
                 .calculator__subtitle {
-                    font-size: clamp(12px, 1.4vw, 14px);
                     letter-spacing: 1px;
                 }
 
@@ -309,12 +306,10 @@
 
                     .calculator-form__submit {
                         min-height: 52px;
-                        font-size: clamp(14px, 1.6vw, 16px);
                     }
                 }
 
                 .calculator__terms {
-                    font-size: clamp(12px, 1.4vw, 14px);
                 }
             }
         }

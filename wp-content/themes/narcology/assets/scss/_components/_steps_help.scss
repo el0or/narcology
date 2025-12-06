@@ -94,7 +94,7 @@
                 }
 
                 p {
-                    font-size: clamp(14px, 1.6vw, 16px);
+                    font-size: clamp(16px, 1.6vw, 16px);
                     color: var.$text;
                     line-height: 1.5;
                     margin: 0;
@@ -175,7 +175,7 @@
                 }
 
                 p {
-                    font-size: clamp(14px, 1.6vw, 16px);
+                    font-size: clamp(16px, 1.6vw, 16px);
                     color: var.$text;
                     line-height: 1.5;
                     margin: 0;
@@ -234,7 +234,6 @@
             padding: 0;
 
             .steps-help-subtitle {
-                font-size: clamp(14px, 1.6vw, 16px);
                 text-align: center;
                 padding: 0 20px;
             }
@@ -332,7 +331,6 @@
                     }
 
                     p {
-                        font-size: clamp(14px, 1.6vw, 16px);
                     }
                 }
             }
@@ -376,7 +374,7 @@
 
                     span {
                         transform: none;
-                        font-size: clamp(18px, 2vw, 20px);
+                        font-size: clamp(16px, 2vw, 20px);
                         color: #fff;
                     }
                 }
@@ -415,7 +413,6 @@
 
         .steps-help-title-subtitle {
             .steps-help-subtitle {
-                font-size: clamp(12px, 1.4vw, 14px);
                 text-align: center;
                 padding: 0 16px;
             }
@@ -447,7 +444,6 @@
                     }
 
                     p {
-                        font-size: clamp(12px, 1.4vw, 14px);
                     }
                 }
             }

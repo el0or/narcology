@@ -40,10 +40,10 @@
         flex: 1;
     }
 
-    &__title {
-        font-size: clamp(16px, 2vw, 20px);
-        font-weight: 600;
-    }
+        &__title {
+            font-size: clamp(16px, 2vw, 20px);
+            font-weight: 600;
+        }
 
     &__line {
         flex: 1;
@@ -51,36 +51,36 @@
         background: var.$grayLightest;
     }
 
-    &__price {
-        font-size: clamp(16px, 1.8vw, 18px);
-        font-weight: 600;
-        color: var.$grayBase;
-        white-space: nowrap;
-    }
-
-    &__cta {
-        margin-top: 12px;
-        align-self: flex-start;
-        border: none;
-        border-radius: 14px;
-        padding: 20.5px 30px;
-        background: var.$purpleBase;
-        color: var.$white;
-        font-size: clamp(14px, 1.6vw, 16px);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.02em;
-        cursor: pointer;
-        transition:
-            transform 0.2s ease,
-            box-shadow 0.2s ease;
-        box-shadow: 0 16px 30px rgba(86, 68, 246, 0.25);
-
-        &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+        &__price {
+            font-size: clamp(16px, 1.8vw, 18px);
+            font-weight: 600;
+            color: var.$grayBase;
+            white-space: nowrap;
         }
-    }
+
+        &__cta {
+            margin-top: 12px;
+            align-self: flex-start;
+            border: none;
+            border-radius: 14px;
+            padding: 20.5px 30px;
+            background: var.$purpleBase;
+            color: var.$white;
+            font-size: clamp(16px, 1.6vw, 16px);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+            box-shadow: 0 16px 30px rgba(86, 68, 246, 0.25);
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+            }
+        }
 
     &__visual {
         img {
@@ -157,18 +157,15 @@
         }
 
         &__title {
-            font-size: clamp(16px, 2vw, 20px);
         }
 
         &__price {
-            font-size: clamp(16px, 1.8vw, 18px);
         }
 
         &__cta {
             width: 100%;
             max-width: 100%;
             text-align: center;
-            font-size: clamp(14px, 1.5vw, 15px);
             padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
             margin-top: 20px;
             margin-bottom: 0;
@@ -212,15 +209,12 @@
         }
 
         &__title {
-            font-size: clamp(14px, 1.6vw, 16px);
         }
 
         &__price {
-            font-size: clamp(12px, 1.4vw, 14px);
         }
 
         &__cta {
-            font-size: clamp(11px, 1.3vw, 13px);
             padding: clamp(14px, 1.6vw, 16px) clamp(18px, 2vw, 20px);
         }
     }

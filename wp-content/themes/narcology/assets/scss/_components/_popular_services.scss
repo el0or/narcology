@@ -39,6 +39,10 @@
                     flex-direction: row;
                     align-items: center;
                     gap: 20px;
+
+                    .header-block-title {
+                        font-size: clamp(20px, 2.2vw, 24px);
+                    }
                 }
 
                 .divider {
@@ -48,7 +52,7 @@
                 }
 
                 .group-title {
-                    font-size: clamp(16px, 2vw, 20px);
+                    font-size: clamp(18px, 2vw, 20px);
                 }
 
                 .list {
@@ -58,12 +62,12 @@
                     display: grid;
                     gap: 16px;
 
-                        .list__row {
+                    .list__row {
                         display: grid;
                         grid-template-columns: auto 1fr auto;
                         align-items: center;
                         gap: 12px;
-                        font-size: clamp(14px, 1.8vw, 18px);
+                        font-size: clamp(16px, 1.8vw, 18px);
 
                         .list__name {
                             white-space: nowrap;
@@ -105,26 +109,10 @@
                                 height: 44px;
                             }
                         }
-
-                        .header-block-title {
-                            font-size: clamp(16px, 2vw, 20px);
-                        }
                     }
 
                     .group-title {
-                        font-size: clamp(14px, 1.8vw, 18px);
                         margin: 5px 0px;
-                    }
-
-                    .list {
-                        .list__row {
-                            .list__name {
-                                font-size: clamp(14px, 1.6vw, 16px);
-                            }
-                            .list__price {
-                                font-size: clamp(14px, 1.6vw, 16px);
-                            }
-                        }
                     }
                 }
             }
@@ -151,26 +139,10 @@
                                 height: 44px;
                             }
                         }
-
-                        .header-block-title {
-                            font-size: clamp(16px, 1.8vw, 18px);
-                        }
                     }
 
                     .group-title {
-                        font-size: clamp(14px, 1.6vw, 16px);
                         margin: 5px 0px;
-                    }
-
-                    .list {
-                        .list__row {
-                            .list__name {
-                                font-size: clamp(13px, 1.5vw, 15px);
-                            }
-                            .list__price {
-                                font-size: clamp(13px, 1.5vw, 15px);
-                            }
-                        }
                     }
                 }
             }
@@ -191,41 +163,12 @@
                         height: auto;
                     }
                 }
-
-                .blocks-info {
-                    .block-info {
-                        .header-block {
-                        .header-block-title {
-                            font-size: clamp(16px, 1.8vw, 18px);
-                        }
-                    }
-
-                    .group-title {
-                        font-size: clamp(14px, 1.8vw, 18px);
-                    }
-
-                    .list {
-                        .list__row {
-                            font-size: clamp(14px, 1.6vw, 16px);
-
-                            .list__name {
-                                font-size: clamp(13px, 1.5vw, 15px);
-                            }
-
-                            .list__price {
-                                font-size: clamp(13px, 1.5vw, 15px);
-                            }
-                        }
-                    }
-                    }
-                }
             }
         }
     }
 
     @media (max-width: 800px) {
         & {
-
             .services-grid {
                 display: flex !important;
                 flex-direction: column !important;
@@ -279,7 +222,6 @@
                             }
 
                             .header-block-title {
-                                font-size: clamp(18px, 2vw, 20px);
                                 font-weight: 700;
                                 flex: 1;
                             }
@@ -290,7 +232,6 @@
                         }
 
                         .group-title {
-                            font-size: clamp(16px, 1.8vw, 18px);
                             font-weight: 700;
                             margin-bottom: 15px;
                             line-height: 1.3;
@@ -300,12 +241,10 @@
                             gap: 15px;
 
                             .list__row {
-                                font-size: clamp(14px, 1.6vw, 16px);
                                 gap: 10px;
                                 align-items: center;
 
                                 .list__name {
-                                    font-size: clamp(14px, 1.6vw, 16px);
                                     white-space: normal;
                                 }
 
@@ -316,7 +255,6 @@
                                 }
 
                                 .list__price {
-                                    font-size: clamp(14px, 1.6vw, 16px);
                                     white-space: nowrap;
                                 }
                             }
@@ -329,7 +267,6 @@
 
     @media (max-width: 480px) {
         & {
-
             .services-grid {
                 gap: 30px;
 
@@ -341,14 +278,9 @@
                             gap: 14px;
                             margin-bottom: 15px;
                             padding-bottom: 15px;
-
-                            .header-block-title {
-                                font-size: clamp(18px, 2vw, 20px);
-                            }
                         }
 
                         .group-title {
-                            font-size: clamp(16px, 1.8vw, 18px);
                             margin-bottom: 15px;
                         }
 
@@ -356,16 +288,7 @@
                             gap: 15px;
 
                             .list__row {
-                                font-size: clamp(14px, 1.6vw, 16px);
                                 gap: 10px;
-
-                                .list__name {
-                                    font-size: clamp(14px, 1.6vw, 16px);
-                                }
-
-                                .list__price {
-                                    font-size: clamp(14px, 1.6vw, 16px);
-                                }
                             }
                         }
                     }
