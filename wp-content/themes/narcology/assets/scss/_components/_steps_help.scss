@@ -329,17 +329,17 @@
                 order: 2 !important;
                 width: 100%;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
                 margin-top: 40px;
                 padding-top: 0;
 
                 img {
                     display: block;
                     width: 100%;
-                    max-width: 345px;
+                    max-width: 100%;
                     height: auto;
                     object-fit: cover;
-                    border-radius: 20px;
+                    border-radius: 0;
                 }
             }
         }

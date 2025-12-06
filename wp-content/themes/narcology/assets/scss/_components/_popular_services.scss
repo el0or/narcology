@@ -84,6 +84,9 @@
     }
 
     @media (max-width: 768px) {
+        padding-left: 0;
+        padding-right: 0;
+
         .services-grid {
             display: flex !important;
             flex-direction: column !important;
@@ -93,21 +96,21 @@
 
             .grid-media {
                 width: 100%;
-                max-width: 345px;
+                max-width: 100%;
                 order: 1;
-                margin: 0 auto;
+                margin: 0;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
 
                 img {
                     display: block;
                     width: 100%;
                     max-width: 100%;
-                    margin: 0 auto;
+                    margin: 0;
                     height: auto;
                     aspect-ratio: 563 / 535;
                     object-fit: cover;
-                    border-radius: 20px;
+                    border-radius: 0;
                 }
             }
 
