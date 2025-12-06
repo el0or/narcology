@@ -98,6 +98,7 @@
                     border: 1px solid var.$grayBase;
                     max-width: 240px;
                     min-height: 64px;
+                    box-sizing: border-box;
                     transition:
                         border-color 0.3s ease,
                         box-shadow 0.3s ease,
@@ -109,8 +110,10 @@
                         align-items: center;
                         flex: 1 1 auto;
                         width: 100%;
+                        min-width: 0;
                         margin: 0;
                         padding: 0;
+                        box-sizing: border-box;
                     }
 
                     .form-field__icon {
@@ -140,8 +143,10 @@
                         color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
                         width: 100%;
+                        min-width: 0;
                         margin: 0;
                         padding: 0;
+                        box-sizing: border-box;
 
                         &::placeholder {
                             color: var.$grayLight;
