@@ -95,12 +95,15 @@
 @media (max-width: 768px) {
     .service-price {
         padding-top: 60px;
+        padding-left: 0;
+        padding-right: 0;
 
         &__panel {
             box-sizing: border-box;
             gap: 0;
             display: flex !important;
             flex-direction: column !important;
+            padding: 0;
         }
 
         &__price-list {
@@ -154,11 +157,11 @@
             width: 100%;
             margin-top: 20px;
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
 
             img {
                 width: 100%;
-                max-width: 345px;
+                max-width: 100%;
                 height: auto;
                 object-fit: cover;
                 border-radius: 20px;

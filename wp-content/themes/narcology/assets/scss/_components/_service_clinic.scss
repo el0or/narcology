@@ -11,7 +11,7 @@
             grid-template-columns: repeat(4, 1fr);
             gap: clamp(20px, 2.5vw, 30px);
             margin: 0 auto;
-            padding: 0 clamp(15px, 2vw, 20px);
+            padding: 0;
 
             .service-card {
                 background-color: var.$white;
@@ -150,7 +150,7 @@
             .service-card-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
-                padding: 0px 15px;
+                padding: 0;
 
                 .service-card {
                     width: 100%;
