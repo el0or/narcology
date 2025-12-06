@@ -5,13 +5,13 @@
     text-align: center;
 
     .main-banner {
-        padding-top: 50px;
+        padding-top: clamp(30px, 4vw, 50px);
         margin: 0 auto;
         text-align: center;
 
         img {
             width: 100%;
-            max-width: 1375px;
+            max-width: min(1375px, 95vw);
         }
     }
 
@@ -47,24 +47,24 @@
     position: relative;
     display: flex;
     flex-direction: row;
-    gap: 25px;
+    gap: clamp(15px, 2vw, 25px);
     justify-content: center;
     z-index: 10;
-    margin-top: -30px;
-    max-width: 1375px;
+    margin-top: clamp(-40px, -2.5vw, -30px);
+    max-width: min(1375px, 95vw);
     margin-left: auto;
     margin-right: auto;
     width: 100%;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
     box-sizing: border-box;
 
     .banner-card {
-        max-width: 370px;
+        max-width: min(370px, 100%);
         width: 100%;
-        padding: 20px 40px;
+        padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
         background-color: var.$white;
-        border-radius: 10px;
+        border-radius: clamp(8px, 1vw, 10px);
         box-sizing: border-box;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 
@@ -90,23 +90,23 @@
 .banner-cards.width-100 .banner-card {
     width: 100%;
     max-width: 100%;
-    padding: 10px 170px;
+    padding: clamp(10px, 1.2vw, 12px) clamp(80px, 12vw, 170px);
     box-sizing: border-box;
-    margin-left: 10px;
-    margin-right: 10px;
+    margin-left: clamp(8px, 1vw, 10px);
+    margin-right: clamp(8px, 1vw, 10px);
 }
 
 .banner-cards.width-50 {
-    gap: 25px;
+    gap: clamp(15px, 2vw, 25px);
 }
 
 .banner-cards.width-50 .banner-card {
-    width: calc(50% - 12.5px);
-    max-width: calc(50% - 12.5px);
-    padding: 10px 50px;
+    width: calc(50% - clamp(7.5px, 1vw, 12.5px));
+    max-width: calc(50% - clamp(7.5px, 1vw, 12.5px));
+    padding: clamp(10px, 1.2vw, 12px) clamp(30px, 4vw, 50px);
     box-sizing: border-box;
-    margin-left: 10px;
-    margin-right: 10px;
+    margin-left: clamp(8px, 1vw, 10px);
+    margin-right: clamp(8px, 1vw, 10px);
 
     p {
         font-size: clamp(16px, 2vw, 20px);
@@ -134,7 +134,7 @@
 
                 img {
                     width: 100%;
-                    height: 500px;
+                    height: clamp(400px, 65vh, 500px);
                     object-fit: cover;
                     display: block;
                     border-radius: 0;
@@ -142,9 +142,9 @@
             }
 
             .hero-title {
-                top: 50px;
-                left: 15px;
-                right: 15px;
+                top: clamp(30px, 4vw, 50px);
+                left: clamp(12px, 2vw, 15px);
+                right: clamp(12px, 2vw, 15px);
                 transform: none;
                 padding: 0;
                 max-width: none;
@@ -153,13 +153,13 @@
             }
 
             .hero-btn {
-                margin: 50px 0 0;
-                top: 200px;
+                margin: clamp(30px, 4vw, 50px) 0 0;
+                top: clamp(150px, 20vw, 200px);
                 left: 50%;
                 transform: translateX(-50%);
                 padding: clamp(18px, 2.25vw, 22.5px) 0;
-                width: 290px;
-                max-width: calc(100% - 70px);
+                width: min(290px, calc(100% - clamp(40px, 5vw, 70px)));
+                max-width: calc(100% - clamp(40px, 5vw, 70px));
             }
 
             .banner-cards {
@@ -167,18 +167,18 @@
                 align-items: stretch;
                 gap: 0;
                 margin-top: 0;
-                padding: 0 15px;
+                padding: 0 clamp(12px, 2vw, 15px);
                 max-width: 100%;
                 box-sizing: border-box;
                 position: relative;
-                top: -40px;
+                top: clamp(-50px, -3vw, -40px);
                 z-index: 10;
 
                 .banner-card {
                     width: 100%;
                     max-width: 100%;
-                    padding: 20px 30px;
-                    border-radius: 14px;
+                    padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 30px);
+                    border-radius: clamp(12px, 1.5vw, 14px);
                     margin: 0;
                     box-sizing: border-box;
                     box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
@@ -188,7 +188,7 @@
                         flex-direction: row;
                         justify-content: space-between;
                         align-items: center;
-                        gap: 10px;
+                        gap: clamp(8px, 1.2vw, 10px);
 
                         p {
                             font-weight: 700;
@@ -198,8 +198,8 @@
                         }
 
                         img {
-                            width: 40px;
-                            height: 40px;
+                            width: clamp(32px, 4vw, 40px);
+                            height: clamp(32px, 4vw, 40px);
                             flex-shrink: 0;
                         }
                     }
