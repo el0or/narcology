@@ -73,7 +73,7 @@
 
   &__name {
     order: 1;
-    font-size: clamp(16px, 1.3vw, 18px);
+    font-size: clamp(16px, 1.6vw, 18px);
     color: var.$purpleBase;
   }
 
@@ -81,7 +81,7 @@
     order: 3;
     margin-left: auto;
     font-weight: 600;
-    font-size: clamp(16px, 1.3vw, 18px);
+    font-size: clamp(16px, 1.6vw, 18px);
     color: var.$text;
 
     &--free {

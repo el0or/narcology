@@ -1,6 +1,6 @@
 # Справочник стандартных Clamp значений
 
-Стандартные `clamp()` значения для адаптивной верстки. 
+Стандартные `clamp()` значения для адаптивной верстки. Все значения унифицированы и проверены на дублирования.
 
 ---
 
@@ -16,37 +16,46 @@ font-size: clamp(27px, 2.3vw, 40px);
 font-size: clamp(24px, 2.2vw, 28px);
 
 /* Заголовок карточки (средний) */
-font-size: clamp(20px, 2.2vw, 24px);
+font-size: clamp(20px, 2.5vw, 24px);
 
 /* Заголовок карточки (малый) */
 font-size: clamp(16px, 2.2vw, 22px);
 
 /* Заголовок баннера */
 font-size: clamp(20px, 4vw, 64px);
+
+/* Заголовок в меню */
+font-size: clamp(24px, 2.8vw, 32px);
 ```
 
 ### Основной текст
 
 ```css
-/* Базовый текст */
-font-size: clamp(16px, 1.6vw, 16px);
+/* Базовый текст (стандарт) */
+font-size: clamp(16px, 1.6vw, 18px);
 
-/* Малый текст */
-font-size: clamp(14px, 1.5vw, 15px);
+/* Базовый текст (для заголовков/подзаголовков) */
+font-size: clamp(16px, 2vw, 20px);
+
+/* Малый текст (стандарт) */
+font-size: clamp(14px, 1.6vw, 16px);
+
+/* Малый текст (специальный) */
+font-size: clamp(14px, 1.7vw, 20px);
 
 /* Очень малый текст */
 font-size: clamp(12px, 1.4vw, 14px);
 
-/* Текст кнопки */
-font-size: clamp(16px, 1.6vw, 16px);
-font-size: clamp(16px, 1.4vw, 16px); /* Альтернативный */
+/* Минимальный текст */
+font-size: clamp(10px, 1.1vw, 12px);
+font-size: clamp(13px, 1.4vw, 14px);
 ```
 
 ### Цены
 
 ```css
 /* Базовая цена */
-font-size: clamp(16px, 1.8vw, 18px);
+font-size: clamp(16px, 1.6vw, 18px);
 
 /* Большая цена (выделенная) */
 font-size: clamp(18px, 2.3vw, 23px);
@@ -66,15 +75,21 @@ padding: clamp(16px, 2vw, 20px);
 padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
 
 /* Padding заголовка карточки */
-padding: clamp(24px, 2.5vw, 31px) clamp(16px, 2vw, 20px);
+padding: clamp(24px, 3vw, 30px) clamp(16px, 2vw, 20px);
 
 /* Padding карточки (мобильный) */
 padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 30px);
+
+/* Padding карточки статьи */
+padding: clamp(24px, 3vw, 30px) clamp(22px, 2.8vw, 28px) clamp(28px, 3.5vw, 36px);
 ```
 
 ### Секции
 
 ```css
+/* Padding секции (основной, для section.container_section) */
+padding-top: clamp(60px, 6.25vw, 100px);
+
 /* Padding секции (вертикальный) */
 padding-top: clamp(24px, 3vw, 40px);
 padding-bottom: clamp(24px, 3vw, 40px);
@@ -86,6 +101,10 @@ padding-bottom: clamp(30px, 4vw, 50px);
 /* Padding секции (горизонтальный) */
 padding-left: clamp(15px, 2vw, 20px);
 padding-right: clamp(15px, 2vw, 20px);
+
+/* Padding секции (мобильный) */
+padding-top: clamp(24px, 4vw, 32px);
+padding-bottom: clamp(24px, 4vw, 32px);
 ```
 
 ### Кнопки
@@ -99,6 +118,7 @@ padding: clamp(14px, 1.7vw, 17px) clamp(18px, 2.2vw, 22px);
 
 /* Padding кнопки (большой) */
 padding: clamp(18px, 2.2vw, 22px) clamp(24px, 3vw, 30px);
+padding: clamp(18px, 2vw, 20.5px) clamp(24px, 3vw, 30px);
 
 /* Padding кнопки баннера */
 padding: clamp(22px, 3vw, 30px) clamp(40px, 6vw, 60px);
@@ -112,14 +132,20 @@ padding: clamp(22px, 3vw, 30px) clamp(40px, 6vw, 60px);
 /* Малый gap */
 gap: clamp(12px, 1.5vw, 16px);
 
-/* Базовый gap */
+/* Базовый gap (стандарт) */
 gap: clamp(15px, 2vw, 20px);
 
 /* Средний gap */
 gap: clamp(20px, 2.5vw, 30px);
 
+/* Gap для карточек */
+gap: clamp(24px, 3vw, 30px);
+
 /* Большой gap */
 gap: clamp(35px, 5vw, 55px);
+
+/* Очень большой gap */
+gap: clamp(120px, 18vw, 160px);
 ```
 
 ---
@@ -131,12 +157,13 @@ gap: clamp(35px, 5vw, 55px);
 border-radius: clamp(3px, 0.4vw, 4px);
 
 /* Базовый радиус */
+border-radius: clamp(5px, 0.6vw, 6px);
 border-radius: clamp(6px, 0.8vw, 8px);
 
 /* Средний радиус */
 border-radius: clamp(10px, 1.2vw, 12px);
 
-/* Радиус карточки */
+/* Радиус карточки (стандарт) */
 border-radius: clamp(12px, 1.5vw, 14px);
 
 /* Большой радиус */
@@ -144,6 +171,8 @@ border-radius: clamp(16px, 2.5vw, 20px);
 
 /* Очень большой радиус */
 border-radius: clamp(20px, 2.5vw, 24px);
+border-radius: clamp(24px, 3vw, 28px);
+border-radius: clamp(24px, 3vw, 30px);
 ```
 
 ---
@@ -156,18 +185,33 @@ border-radius: clamp(20px, 2.5vw, 24px);
 /* Малая иконка */
 width: clamp(24px, 3vw, 32px);
 height: clamp(24px, 3vw, 32px);
+width: clamp(24px, 4vw, 32px);
+height: clamp(24px, 4vw, 32px);
 
-/* Базовая иконка */
+/* Базовая иконка (стандарт) */
 width: clamp(32px, 4vw, 40px);
 height: clamp(32px, 4vw, 40px);
 
 /* Средняя иконка */
 width: clamp(40px, 4vw, 50px);
 height: clamp(40px, 4vw, 50px);
+width: clamp(40px, 5vw, 50px);
+height: clamp(40px, 5vw, 50px);
 
 /* Большая иконка */
 width: clamp(40px, 6vw, 80px);
 height: clamp(40px, 6vw, 80px);
+```
+
+### Размеры изображений
+
+```css
+/* Высота изображения карточки */
+height: clamp(160px, 20vw, 200px);
+
+/* Размеры изображения прайса */
+width: clamp(280px, 32vw, 410px);
+height: clamp(346px, 40vw, 508px);
 ```
 
 ---
@@ -177,12 +221,18 @@ height: clamp(40px, 6vw, 80px);
 ```css
 /* Малый margin */
 margin: clamp(8px, 1vw, 10px);
+margin-bottom: clamp(8px, 1vw, 10px);
 
 /* Базовый margin */
 margin: clamp(15px, 2vw, 20px);
+margin-top: clamp(15px, 2vw, 20px);
+
+/* Средний margin */
+margin: clamp(20px, 3vw, 30px);
+margin-top: clamp(20px, 3vw, 30px);
 
 /* Большой margin */
-margin: clamp(20px, 3vw, 30px);
+margin-bottom: clamp(40px, 5vw, 60px);
 
 /* Отрицательный margin (для наложения) */
 margin-top: clamp(-40px, -2.5vw, -30px);
@@ -274,7 +324,7 @@ width: clamp(40px, 6vw, 80px);
 height: clamp(40px, 6vw, 80px);
 
 /* Текст гарантии */
-font-size: clamp(14px, 1.8vw, 18px);
+font-size: clamp(14px, 1.6vw, 16px);
 ```
 
 ### Прайс услуг
@@ -285,6 +335,7 @@ padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
 
 /* Border radius */
 border-radius: clamp(20px, 2.5vw, 24px);
+border-radius: clamp(24px, 3vw, 30px);
 
 /* Border left */
 border-left: clamp(4px, 0.6vw, 6px) solid;
@@ -294,7 +345,7 @@ border-left: clamp(4px, 0.6vw, 6px) solid;
 
 ```css
 /* Padding карточки статьи */
-padding: clamp(24px, 3vw, 32px) clamp(22px, 2.8vw, 28px) clamp(28px, 3.5vw, 36px);
+padding: clamp(24px, 3vw, 30px) clamp(22px, 2.8vw, 28px) clamp(28px, 3.5vw, 36px);
 
 /* Высота изображения */
 height: clamp(160px, 20vw, 200px);
@@ -333,8 +384,11 @@ height: clamp(32px, 4vw, 40px);
 
 - Карточки: `padding: clamp(16px, 2vw, 20px)`
 - Заголовки секций: `font-size: clamp(27px, 2.3vw, 40px)`
+- Базовый текст: `font-size: clamp(16px, 1.6vw, 18px)`
+- Малый текст: `font-size: clamp(14px, 1.6vw, 16px)`
 - Gap между элементами: `gap: clamp(15px, 2vw, 20px)`
 - Border-radius карточек: `border-radius: clamp(12px, 1.5vw, 14px)`
+- Иконки: `width: clamp(32px, 4vw, 40px); height: clamp(32px, 4vw, 40px)`
 
 Если нужно уникальное значение, создай clamp с похожей логикой (min, vw, max) и добавь в этот справочник.
 
@@ -350,9 +404,10 @@ height: clamp(32px, 4vw, 40px);
 
 - Заголовок секции: `clamp(27px, 2.3vw, 40px)`
 - Заголовок карточки: `clamp(24px, 2.2vw, 28px)`
-- Базовый текст: `clamp(16px, 1.6vw, 16px)`
+- Базовый текст: `clamp(16px, 1.6vw, 18px)`
+- Малый текст: `clamp(14px, 1.6vw, 16px)`
 - Padding карточки: `clamp(16px, 2vw, 20px)`
-- Padding секции: `clamp(24px, 3vw, 40px)`
+- Padding секции: `clamp(24px, 3vw, 40px)` или `clamp(60px, 6.25vw, 100px)` для container_section
 - Gap базовый: `clamp(15px, 2vw, 20px)`
 - Border radius карточки: `clamp(12px, 1.5vw, 14px)`
 - Иконка базовая: `clamp(32px, 4vw, 40px)`

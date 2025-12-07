@@ -47,7 +47,7 @@
     position: relative;
     display: flex;
     flex-direction: row;
-    gap: clamp(15px, 2vw, 25px);
+    gap: clamp(15px, 2vw, 20px);
     justify-content: center;
     z-index: 10;
     margin-top: clamp(-40px, -2.5vw, -30px);
@@ -97,7 +97,7 @@
 }
 
 .banner-cards.width-50 {
-    gap: clamp(15px, 2vw, 25px);
+    gap: clamp(15px, 2vw, 20px);
 }
 
 .banner-cards.width-50 .banner-card {

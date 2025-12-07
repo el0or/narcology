@@ -46,7 +46,7 @@
 
             .calculator__subtitle {
                 margin: 0 auto;
-                font-size: clamp(16px, 1.8vw, 18px);
+                font-size: clamp(16px, 1.6vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -157,7 +157,7 @@
                     border-radius: 4px;
                     padding: 0 clamp(28px, 6vw, 46px);
                     font-weight: 600;
-                    font-size: clamp(16px, 1.8vw, 18px);
+                    font-size: clamp(16px, 1.6vw, 18px);
                     letter-spacing: 0.015em;
                     background-color: var.$purpleBase;
                     color: var.$white;

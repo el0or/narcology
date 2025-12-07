@@ -197,7 +197,7 @@
                     border: 0;
                     outline: 0;
                     background: transparent;
-                    font-size: clamp(14px, 1.5vw, 15px);
+                    font-size: clamp(14px, 1.6vw, 16px);
                 }
 
                 .search-suggestions {
@@ -217,7 +217,7 @@
                     li {
                         padding: clamp(8px, 1vw, 10px) clamp(12px, 1.5vw, 15px);
                         cursor: pointer;
-                        font-size: clamp(14px, 1.5vw, 15px);
+                        font-size: clamp(14px, 1.6vw, 16px);
 
                         &:hover {
                             background: #f1f1f1;
@@ -247,7 +247,7 @@
             a {
                 color: var.$text;
                 text-decoration: none;
-                font-size: clamp(16px, 1.8vw, 18px);
+                font-size: clamp(16px, 1.6vw, 18px);
                 text-transform: uppercase;
                 font-weight: 700;
             }
@@ -310,7 +310,7 @@
 
                     .phone-img {
                         .phone {
-                            font-size: clamp(14px, 1.6vw, 18px);
+                            font-size: clamp(14px, 1.6vw, 16px);
                         }
                     }
 
@@ -490,7 +490,7 @@
                                 border: 0;
                                 outline: 0;
                                 background: transparent;
-                                font-size: clamp(14px, 1.5vw, 15px);
+                                font-size: clamp(14px, 1.6vw, 16px);
                             }
 
                             .search-suggestions {
@@ -528,7 +528,7 @@
                         }
 
                         a {
-                            font-size: clamp(16px, 1.8vw, 18px);
+                            font-size: clamp(16px, 1.6vw, 18px);
                             padding: clamp(8px, 1vw, 10px) 0;
                             border-bottom: 1px solid rgba(0, 0, 0, 0.1);
                             display: block;
@@ -543,7 +543,7 @@
                                 background: none;
                                 border: none;
                                 padding: clamp(8px, 1vw, 10px) 0;
-                                font-size: clamp(16px, 1.8vw, 18px);
+                                font-size: clamp(16px, 1.6vw, 18px);
                                 color: var.$text;
                                 cursor: pointer;
                                 text-align: left;
@@ -610,7 +610,7 @@
                                 gap: clamp(6px, 0.8vw, 8px);
 
                                 .phone {
-                                    font-size: clamp(16px, 1.8vw, 18px);
+                                    font-size: clamp(16px, 1.6vw, 18px);
                                     font-weight: 700;
                                 }
                             }
