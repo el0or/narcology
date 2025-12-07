@@ -80,6 +80,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     menuToggles.forEach((toggle) => {
         const handleToggle = function (e) {
+            if (window.innerWidth >= 769) {
+                return;
+            }
             e.preventDefault();
             e.stopPropagation();
             toggleSubmenu(toggle);
@@ -93,6 +96,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (menuLink) {
             const handleLink = function (e) {
+                if (window.innerWidth >= 769) {
+                    return;
+                }
                 e.preventDefault();
                 e.stopPropagation();
                 toggleSubmenu(toggle);
@@ -103,6 +109,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (menuArrow) {
             const handleArrow = function (e) {
+                if (window.innerWidth >= 769) {
+                    return;
+                }
                 e.preventDefault();
                 e.stopPropagation();
                 toggleSubmenu(toggle);
