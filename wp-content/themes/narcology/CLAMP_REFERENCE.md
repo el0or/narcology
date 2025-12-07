@@ -1,6 +1,6 @@
 # Справочник стандартных Clamp значений
 
-Стандартные `clamp()` значения для адаптивной верстки. Все значения унифицированы и проверены на дублирования.
+Стандартные `clamp()` значения для адаптивной верстки. 
 
 ---
 
@@ -16,7 +16,7 @@ font-size: clamp(27px, 2.3vw, 40px);
 font-size: clamp(24px, 2.2vw, 28px);
 
 /* Заголовок карточки (средний) */
-font-size: clamp(20px, 2.5vw, 24px);
+font-size: clamp(20px, 2.2vw, 24px);
 
 /* Заголовок карточки (малый) */
 font-size: clamp(16px, 2.2vw, 22px);
@@ -37,13 +37,16 @@ font-size: clamp(16px, 1.6vw, 18px);
 /* Базовый текст (для заголовков/подзаголовков) */
 font-size: clamp(16px, 2vw, 20px);
 
+/* Подзаголовок (стандарт) */
+font-size: clamp(18px, 2vw, 20px);
+
 /* Малый текст (стандарт) */
 font-size: clamp(14px, 1.6vw, 16px);
 
 /* Малый текст (специальный) */
 font-size: clamp(14px, 1.7vw, 20px);
 
-/* Очень малый текст */
+/* Очень малый текст (стандарт) */
 font-size: clamp(12px, 1.4vw, 14px);
 
 /* Минимальный текст */
@@ -171,7 +174,6 @@ border-radius: clamp(16px, 2.5vw, 20px);
 
 /* Очень большой радиус */
 border-radius: clamp(20px, 2.5vw, 24px);
-border-radius: clamp(24px, 3vw, 28px);
 border-radius: clamp(24px, 3vw, 30px);
 ```
 
@@ -182,9 +184,7 @@ border-radius: clamp(24px, 3vw, 30px);
 ### Размеры иконок
 
 ```css
-/* Малая иконка */
-width: clamp(24px, 3vw, 32px);
-height: clamp(24px, 3vw, 32px);
+/* Малая иконка (стандарт) */
 width: clamp(24px, 4vw, 32px);
 height: clamp(24px, 4vw, 32px);
 
@@ -192,9 +192,7 @@ height: clamp(24px, 4vw, 32px);
 width: clamp(32px, 4vw, 40px);
 height: clamp(32px, 4vw, 40px);
 
-/* Средняя иконка */
-width: clamp(40px, 4vw, 50px);
-height: clamp(40px, 4vw, 50px);
+/* Средняя иконка (стандарт) */
 width: clamp(40px, 5vw, 50px);
 height: clamp(40px, 5vw, 50px);
 
@@ -380,7 +378,7 @@ height: clamp(32px, 4vw, 40px);
 
 ## Рекомендации
 
-Для новых компонентов используйте стандартные значения из этого справочника:
+Для новых компонентов используй стандартные значения из этого справочника:
 
 - Карточки: `padding: clamp(16px, 2vw, 20px)`
 - Заголовки секций: `font-size: clamp(27px, 2.3vw, 40px)`
@@ -403,7 +401,7 @@ height: clamp(32px, 4vw, 40px);
 ## Быстрый поиск
 
 - Заголовок секции: `clamp(27px, 2.3vw, 40px)`
-- Заголовок карточки: `clamp(24px, 2.2vw, 28px)`
+- Заголовок карточки: `clamp(24px, 2.2vw, 28px)` или `clamp(20px, 2.2vw, 24px)`
 - Базовый текст: `clamp(16px, 1.6vw, 18px)`
 - Малый текст: `clamp(14px, 1.6vw, 16px)`
 - Padding карточки: `clamp(16px, 2vw, 20px)`

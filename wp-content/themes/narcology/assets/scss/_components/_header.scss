@@ -56,13 +56,15 @@
 
                 &.active {
                     span:nth-child(1) {
-                        transform: rotate(45deg) translate(clamp(7px, 0.8vw, 8px), clamp(7px, 0.8vw, 8px));
+                        transform: rotate(45deg)
+                            translate(clamp(7px, 0.8vw, 8px), clamp(7px, 0.8vw, 8px));
                     }
                     span:nth-child(2) {
                         opacity: 0;
                     }
                     span:nth-child(3) {
-                        transform: rotate(-45deg) translate(clamp(7px, 0.8vw, 8px), clamp(-7px, -0.8vw, -8px));
+                        transform: rotate(-45deg)
+                            translate(clamp(7px, 0.8vw, 8px), clamp(-7px, -0.8vw, -8px));
                     }
                 }
             }
@@ -146,7 +148,7 @@
             box-sizing: border-box;
 
             .logo {
-                font-size: clamp(28px, 3.5vw, 40px);
+                font-size: clamp(28px, 4vw, 40px);
                 font-weight: 700;
             }
 
@@ -190,7 +192,8 @@
                 border: 1px solid var.$grayLight;
                 background: none;
                 border-radius: clamp(5px, 0.6vw, 6px);
-                padding: clamp(16px, 2vw, 20px) clamp(50px, 6vw, 60px) clamp(16px, 2vw, 20px) clamp(16px, 2vw, 20px);
+                padding: clamp(16px, 2vw, 20px) clamp(50px, 6vw, 60px) clamp(16px, 2vw, 20px)
+                    clamp(16px, 2vw, 20px);
                 position: relative;
 
                 input {
@@ -296,7 +299,8 @@
                     flex: 1 1 auto;
                     min-width: 0;
                     max-width: 100%;
-                    padding: clamp(12px, 1.4vw, 16px) clamp(35px, 4.5vw, 50px) clamp(12px, 1.4vw, 16px) clamp(12px, 1.4vw, 16px);
+                    padding: clamp(12px, 1.5vw, 16px) clamp(35px, 4.5vw, 50px)
+                        clamp(12px, 1.5vw, 16px) clamp(12px, 1.5vw, 16px);
 
                     input {
                         font-size: clamp(13px, 1.4vw, 14px);
@@ -322,8 +326,8 @@
                 .btn {
                     flex-shrink: 0;
                     white-space: nowrap;
-                    padding: clamp(12px, 1.4vw, 16px) clamp(24px, 2.8vw, 32px);
-                    font-size: clamp(12px, 1.3vw, 14px);
+                    padding: clamp(12px, 1.5vw, 16px) clamp(24px, 2.8vw, 32px);
+                    font-size: clamp(12px, 1.4vw, 14px);
                 }
             }
 
@@ -364,7 +368,7 @@
                     flex-shrink: 0;
 
                     .logo {
-                        font-size: clamp(20px, 2.5vw, 24px);
+                        font-size: clamp(20px, 2.2vw, 24px);
                         font-weight: 700;
                     }
                 }
