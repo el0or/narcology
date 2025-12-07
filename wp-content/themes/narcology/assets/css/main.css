@@ -5,13 +5,13 @@
   box-sizing: border-box;
 }
 .site-header .container .topbar {
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 20px;
-  font-size: 20px;
+  padding: clamp(4px, 0.5vw, 5px) clamp(15px, 2vw, 20px);
+  font-size: clamp(16px, 2vw, 20px);
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -19,7 +19,7 @@
 .site-header .container .topbar .adress-img {
   display: flex;
   flex-direction: row;
-  gap: 15px;
+  gap: clamp(12px, 1.5vw, 15px);
 }
 .site-header .container .topbar .mobile-logo {
   display: none;
@@ -31,8 +31,8 @@
   display: none;
   flex-direction: column;
   justify-content: space-around;
-  width: 30px;
-  height: 30px;
+  width: clamp(26px, 3vw, 30px);
+  height: clamp(26px, 3vw, 30px);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -49,13 +49,13 @@
   transform-origin: center;
 }
 .site-header .container .topbar .burger-menu.active span:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
+  transform: rotate(45deg) translate(clamp(7px, 0.8vw, 8px), clamp(7px, 0.8vw, 8px));
 }
 .site-header .container .topbar .burger-menu.active span:nth-child(2) {
   opacity: 0;
 }
 .site-header .container .topbar .burger-menu.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(8px, -8px);
+  transform: rotate(-45deg) translate(clamp(7px, 0.8vw, 8px), clamp(-7px, -0.8vw, -8px));
 }
 .site-header .container .topbar .menu-overlay {
   display: none;
@@ -77,18 +77,18 @@
 }
 .site-header .container .topbar .nav-social {
   display: flex;
-  gap: 120px;
+  gap: clamp(40px, 10vw, 120px);
 }
 .site-header .container .topbar .nav-social .search {
   display: none;
 }
 .site-header .container .topbar .nav-social .navbar {
   display: flex;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
 }
 .site-header .container .topbar .nav-social .navbar ul {
   display: flex;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -96,7 +96,7 @@
 .site-header .container .topbar .nav-social .navbar a {
   text-decoration: none;
   color: #000000;
-  font-size: 16px;
+  font-size: clamp(14px, 1.6vw, 16px);
 }
 .site-header .container .topbar .nav-social .nav-mobile-extra {
   display: none;
@@ -107,68 +107,75 @@
   left: 50%;
   bottom: 0;
   width: 99vw;
-  height: 5px;
+  height: clamp(4px, 0.5vw, 5px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
   transform: translateX(-50%);
   pointer-events: none;
 }
 .site-header .container .middlebar {
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(15px, 2vw, 20px);
   align-items: center;
-  padding: 16px 20px;
+  padding: clamp(12px, 1.5vw, 16px) clamp(15px, 2vw, 20px);
   width: 100%;
   box-sizing: border-box;
 }
 .site-header .container .middlebar .logo {
-  font-size: 40px;
+  font-size: clamp(28px, 4vw, 40px);
   font-weight: 700;
+}
+.site-header .container .middlebar .contact {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .site-header .container .middlebar .contact .phone-img {
   display: flex;
   flex-direction: row;
-  gap: 5px;
+  gap: clamp(4px, 0.5vw, 5px);
 }
 .site-header .container .middlebar .contact .phone-img .phone {
-  font-size: 20px;
+  font-size: clamp(18px, 2vw, 20px);
   font-weight: 700;
+  white-space: nowrap;
 }
 .site-header .container .middlebar .contact .subnote {
   color: #000000;
-  font-size: 14px;
-  margin-top: 4px;
-  padding-left: 23px;
+  font-size: clamp(12px, 1.4vw, 14px);
+  margin-top: clamp(3px, 0.4vw, 4px);
+  padding-left: clamp(18px, 2.3vw, 23px);
 }
 .site-header .container .middlebar .btn {
   border: 0;
-  padding: 20px 50px;
+  padding: clamp(16px, 2vw, 20px) clamp(40px, 5vw, 50px);
   font-weight: 500;
-  border-radius: 6px;
+  border-radius: clamp(5px, 0.6vw, 6px);
   cursor: pointer;
-  font-size: 16px;
+  font-size: clamp(14px, 1.6vw, 16px);
   background-color: #5B4CD8;
   color: white;
   text-transform: uppercase;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .site-header .container .middlebar .search {
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: clamp(20px, 2.5vw, 24px) 1fr;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 0.8vw, 8px);
   border: 1px solid #B4B4B4;
   background: none;
-  border-radius: 6px;
-  padding: 20px 60px 20px 20px;
+  border-radius: clamp(5px, 0.6vw, 6px);
+  padding: clamp(16px, 2vw, 20px) clamp(50px, 6vw, 60px) clamp(16px, 2vw, 20px) clamp(16px, 2vw, 20px);
   position: relative;
 }
 .site-header .container .middlebar .search input {
   border: 0;
   outline: 0;
   background: transparent;
-  font-size: 15px;
+  font-size: clamp(14px, 1.6vw, 16px);
 }
 .site-header .container .middlebar .search .search-suggestions {
   position: absolute;
@@ -176,34 +183,34 @@
   right: 0;
   top: 100%;
   background: white;
-  border-radius: 10px;
-  margin-top: 5px;
+  border-radius: clamp(8px, 1vw, 10px);
+  margin-top: clamp(4px, 0.5vw, 5px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   list-style: none;
-  padding: 10px 0;
+  padding: clamp(8px, 1vw, 10px) 0;
   display: none;
   z-index: 20;
 }
 .site-header .container .middlebar .search .search-suggestions li {
-  padding: 10px 15px;
+  padding: clamp(8px, 1vw, 10px) clamp(12px, 1.5vw, 15px);
   cursor: pointer;
-  font-size: 15px;
+  font-size: clamp(14px, 1.6vw, 16px);
 }
 .site-header .container .middlebar .search .search-suggestions li:hover {
   background: #f1f1f1;
 }
 .site-header .container .middlebar .search .search-icon {
-  width: 20px;
-  height: 20px;
+  width: clamp(18px, 2vw, 20px);
+  height: clamp(18px, 2vw, 20px);
 }
 .site-header .container .mainnav {
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   margin: 0 auto;
   background: #FFE073;
   color: #000000;
   display: flex;
-  gap: 36px;
-  padding: 20px 20px;
+  gap: clamp(20px, 3vw, 36px);
+  padding: clamp(16px, 2vw, 20px);
   justify-content: space-around;
   width: 100%;
   box-sizing: border-box;
@@ -211,68 +218,78 @@
 .site-header .container .mainnav a {
   color: #000000;
   text-decoration: none;
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 18px);
   text-transform: uppercase;
   font-weight: 700;
 }
-@media (min-width: 769px) and (max-width: 1023px) {
+@media (min-width: 769px) and (max-width: 1200px) {
   .site-header .container .topbar {
-    padding: 5px 16px;
-    font-size: 16px;
+    padding: clamp(4px, 0.5vw, 5px) clamp(12px, 1.5vw, 16px);
+    font-size: clamp(14px, 1.6vw, 16px);
   }
   .site-header .container .topbar .adress-img p {
-    font-size: 14px;
+    font-size: clamp(12px, 1.4vw, 14px);
   }
   .site-header .container .topbar .nav-social {
-    gap: 40px;
+    gap: clamp(30px, 4vw, 40px);
   }
   .site-header .container .topbar .nav-social .navbar ul {
-    gap: 12px;
+    gap: clamp(10px, 1.2vw, 12px);
   }
   .site-header .container .topbar .nav-social .navbar a {
-    font-size: 16px;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
   .site-header .container .middlebar {
-    padding: 12px 16px;
-    gap: 12px;
-    flex-wrap: wrap;
+    padding: clamp(10px, 1.2vw, 12px) clamp(10px, 1.2vw, 16px);
+    gap: clamp(8px, 1vw, 12px);
+    flex-wrap: nowrap;
   }
   .site-header .container .middlebar .logo {
-    font-size: 32px;
+    font-size: clamp(24px, 2.8vw, 32px);
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .site-header .container .middlebar .search {
-    flex: 1;
-    min-width: 200px;
-    padding: 16px 50px 16px 16px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(12px, 1.5vw, 16px) clamp(35px, 4.5vw, 50px) clamp(12px, 1.5vw, 16px) clamp(12px, 1.5vw, 16px);
   }
   .site-header .container .middlebar .search input {
-    font-size: 14px;
+    font-size: clamp(13px, 1.4vw, 14px);
+    min-width: 0;
+  }
+  .site-header .container .middlebar .contact {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .site-header .container .middlebar .contact .phone-img .phone {
-    font-size: 18px;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
   .site-header .container .middlebar .contact .subnote {
-    font-size: 12px;
+    font-size: clamp(10px, 1.1vw, 12px);
   }
   .site-header .container .middlebar .btn {
-    padding: 16px 32px;
-    font-size: 14px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: clamp(12px, 1.5vw, 16px) clamp(24px, 2.8vw, 32px);
+    font-size: clamp(12px, 1.4vw, 14px);
   }
   .site-header .container .mainnav {
-    gap: 20px;
-    padding: 12px 16px;
+    gap: clamp(15px, 2vw, 20px);
+    padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.5vw, 16px);
     flex-wrap: wrap;
   }
   .site-header .container .mainnav a {
-    font-size: 16px;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
 }
-@media (max-width: 836px) {
+@media (max-width: 768px) {
   .site-header .container .topbar {
-    padding: 5px 16px;
-    font-size: 16px;
+    padding: clamp(4px, 0.5vw, 5px) clamp(12px, 1.5vw, 16px);
+    font-size: clamp(14px, 1.6vw, 16px);
     flex-wrap: nowrap;
-    gap: 10px;
+    gap: clamp(8px, 1vw, 10px);
     justify-content: space-between;
     align-items: center;
   }
@@ -289,7 +306,7 @@
     flex-shrink: 0;
   }
   .site-header .container .topbar .mobile-logo .logo {
-    font-size: 24px;
+    font-size: clamp(20px, 2.2vw, 24px);
     font-weight: 700;
   }
   .site-header .container .topbar .mobile-phone-icon {
@@ -300,21 +317,21 @@
     text-decoration: none;
     flex-shrink: 0;
     margin-left: auto;
-    margin-right: 10px;
+    margin-right: clamp(8px, 1vw, 10px);
   }
   .site-header .container .topbar .mobile-phone-icon svg {
-    width: 50px;
-    height: 50px;
+    width: clamp(40px, 5vw, 50px);
+    height: clamp(40px, 5vw, 50px);
     display: block;
   }
   .site-header .container .topbar .burger-menu {
     display: flex;
     order: 4;
     background-color: #FFE073;
-    border-radius: 6px;
-    padding: 8px;
-    width: 46px;
-    height: 46px;
+    border-radius: clamp(5px, 0.6vw, 6px);
+    padding: clamp(6px, 0.8vw, 8px);
+    width: clamp(40px, 4.6vw, 46px);
+    height: clamp(40px, 4.6vw, 46px);
     justify-content: center;
     align-items: center;
     position: relative;
@@ -322,7 +339,7 @@
   }
   .site-header .container .topbar .burger-menu span {
     position: absolute;
-    width: 20px;
+    width: clamp(18px, 2vw, 20px);
     height: 3px;
     background-color: #000000;
     border-radius: 3px;
@@ -330,14 +347,14 @@
     transform-origin: center;
   }
   .site-header .container .topbar .burger-menu span:nth-child(1) {
-    top: 13px;
+    top: clamp(11px, 1.3vw, 13px);
   }
   .site-header .container .topbar .burger-menu span:nth-child(2) {
     top: 50%;
     margin-top: -1.5px;
   }
   .site-header .container .topbar .burger-menu span:nth-child(3) {
-    bottom: 13px;
+    bottom: clamp(11px, 1.3vw, 13px);
   }
   .site-header .container .topbar .burger-menu.active span:nth-child(1) {
     transform: rotate(45deg);
@@ -366,8 +383,8 @@
     box-sizing: border-box;
     background: white;
     flex-direction: column;
-    gap: 20px;
-    padding: 60px 0 20px;
+    gap: clamp(20px, 3vw, 30px);
+    padding: clamp(60px, 8vw, 80px) 0 clamp(15px, 2vw, 20px) 0;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     z-index: 1000;
     overflow-y: auto;
@@ -379,28 +396,28 @@
   }
   .site-header .container .topbar .nav-social .navbar {
     flex-direction: column;
-    gap: 20px;
-    padding-right: 20px;
-    padding-left: 20px;
+    gap: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
+    padding-left: clamp(15px, 2vw, 20px);
     box-sizing: border-box;
   }
   .site-header .container .topbar .nav-social .navbar .search {
     display: grid;
-    grid-template-columns: 24px 1fr;
+    grid-template-columns: clamp(20px, 2.5vw, 24px) 1fr;
     align-items: center;
-    gap: 8px;
+    gap: clamp(6px, 0.8vw, 8px);
     border: 1px solid #B4B4B4;
     background: none;
-    border-radius: 6px;
-    padding: 12px 16px;
+    border-radius: clamp(5px, 0.6vw, 6px);
+    padding: clamp(10px, 1.2vw, 12px) clamp(14px, 1.6vw, 16px);
     position: relative;
-    margin: 0 0 10px 0;
+    margin: 0 0 clamp(8px, 1vw, 10px) 0;
   }
   .site-header .container .topbar .nav-social .navbar .search input {
     border: 0;
     outline: 0;
     background: transparent;
-    font-size: 15px;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
   .site-header .container .topbar .nav-social .navbar .search .search-suggestions {
     position: absolute;
@@ -408,17 +425,17 @@
     right: 0;
     top: 100%;
     background: white;
-    border-radius: 10px;
-    margin-top: 5px;
+    border-radius: clamp(8px, 1vw, 10px);
+    margin-top: clamp(4px, 0.5vw, 5px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     list-style: none;
-    padding: 10px 0;
+    padding: clamp(8px, 1vw, 10px) 0;
     display: none;
     z-index: 20;
   }
   .site-header .container .topbar .nav-social .navbar .search .search-icon {
-    width: 20px;
-    height: 20px;
+    width: clamp(18px, 2vw, 20px);
+    height: clamp(18px, 2vw, 20px);
   }
   .site-header .container .topbar .nav-social .navbar ul {
     display: flex;
@@ -432,8 +449,8 @@
     width: 100%;
   }
   .site-header .container .topbar .nav-social .navbar a {
-    font-size: 18px;
-    padding: 10px 0;
+    font-size: clamp(16px, 1.6vw, 18px);
+    padding: clamp(8px, 1vw, 10px) 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     display: block;
   }
@@ -444,8 +461,8 @@
     align-items: center;
     background: none;
     border: none;
-    padding: 10px 0;
-    font-size: 18px;
+    padding: clamp(8px, 1vw, 10px) 0;
+    font-size: clamp(16px, 1.6vw, 18px);
     color: #000000;
     cursor: pointer;
     text-align: left;
@@ -456,8 +473,8 @@
   }
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle .menu-arrow {
     transition: transform 0.3s ease;
-    font-size: 12px;
-    margin-left: 10px;
+    font-size: clamp(11px, 1.2vw, 12px);
+    margin-left: clamp(8px, 1vw, 10px);
   }
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle.active .menu-arrow {
     transform: rotate(180deg);
@@ -466,7 +483,7 @@
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease;
-    padding-left: 20px;
+    padding-left: clamp(15px, 2vw, 20px);
     list-style: none;
     margin: 0;
   }
@@ -477,234 +494,50 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children .sub-menu li a {
-    padding: 8px 0;
-    font-size: 16px;
+    padding: clamp(6px, 0.8vw, 8px) 0;
+    font-size: clamp(14px, 1.6vw, 16px);
     color: #414141;
   }
   .site-header .container .topbar .nav-social .socials {
     justify-content: center;
-    gap: 20px;
-  }
-  .site-header .container .middlebar {
-    display: none;
-  }
-  .site-header .container .mainnav {
-    display: none;
-  }
-}
-@media (max-width: 836px) {
-  .site-header .container .topbar {
-    padding: 5px 16px;
-    font-size: 16px;
-    flex-wrap: nowrap;
-    gap: 10px;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .site-header .container .topbar .adress-img {
-    display: none;
-  }
-  .site-header .container .topbar .nav-social {
-    order: 2;
-  }
-  .site-header .container .topbar .mobile-logo {
-    display: flex;
-    order: 1;
-    align-items: center;
-    flex-shrink: 0;
-  }
-  .site-header .container .topbar .mobile-logo .logo {
-    font-size: 24px;
-    font-weight: 700;
-  }
-  .site-header .container .topbar .mobile-phone-icon {
-    display: flex;
-    order: 3;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    flex-shrink: 0;
-    margin-left: auto;
-    margin-right: 10px;
-  }
-  .site-header .container .topbar .mobile-phone-icon svg {
-    width: 50px;
-    height: 50px;
-    display: block;
-  }
-  .site-header .container .topbar .burger-menu {
-    display: flex;
-    order: 4;
-    background-color: #FFE073;
-    border-radius: 6px;
-    padding: 8px;
-    width: 46px;
-    height: 46px;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .site-header .container .topbar .burger-menu span {
-    position: absolute;
-    width: 20px;
-    height: 3px;
-    background-color: #000000;
-    border-radius: 3px;
-    transition: all 0.3s ease;
-    transform-origin: center;
-  }
-  .site-header .container .topbar .burger-menu span:nth-child(1) {
-    top: 13px;
-  }
-  .site-header .container .topbar .burger-menu span:nth-child(2) {
-    top: 50%;
-    margin-top: -1.5px;
-  }
-  .site-header .container .topbar .burger-menu span:nth-child(3) {
-    bottom: 13px;
-  }
-  .site-header .container .topbar .burger-menu.active span:nth-child(1) {
-    transform: rotate(45deg);
-    top: 50%;
-    margin-top: -1.5px;
-  }
-  .site-header .container .topbar .burger-menu.active span:nth-child(2) {
-    opacity: 0;
-  }
-  .site-header .container .topbar .burger-menu.active span:nth-child(3) {
-    transform: rotate(-45deg);
-    top: 50%;
-    bottom: auto;
-    margin-top: -1.5px;
-  }
-  .site-header .container .topbar .menu-overlay {
-    display: block;
-  }
-  .site-header .container .topbar .nav-social {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    max-height: 100vh;
-    background: white;
-    flex-direction: column;
-    gap: 30px;
-    padding: 80px 0px 0px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    overflow-y: hidden;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-  }
-  .site-header .container .topbar .nav-social.active {
-    transform: translateX(0);
-  }
-  .site-header .container .topbar .nav-social .navbar {
-    flex-direction: column;
-    gap: 20px;
-    padding-right: 20px;
-    padding-left: 20px;
-    box-sizing: border-box;
-  }
-  .site-header .container .topbar .nav-social .navbar ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .site-header .container .topbar .nav-social .navbar li {
-    width: 100%;
-  }
-  .site-header .container .topbar .nav-social .navbar a {
-    font-size: 18px;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    display: block;
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: none;
-    border: none;
-    padding: 10px 0;
-    font-size: 18px;
-    color: #000000;
-    cursor: pointer;
-    text-align: left;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle .menu-link {
-    flex: 1;
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle .menu-arrow {
-    transition: transform 0.3s ease;
-    font-size: 12px;
-    margin-left: 10px;
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .menu-toggle.active .menu-arrow {
-    transform: rotate(180deg);
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .sub-menu {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    padding-left: 20px;
-    list-style: none;
-    margin: 0;
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .sub-menu.active {
-    max-height: 1000px;
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .sub-menu li {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  }
-  .site-header .container .topbar .nav-social .navbar .menu-item-has-children .sub-menu li a {
-    padding: 8px 0;
-    font-size: 16px;
-    color: #414141;
+    gap: clamp(15px, 2vw, 20px);
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra {
     margin-top: auto;
-    padding: 20px;
+    padding: clamp(15px, 2vw, 20px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: clamp(12px, 1.5vw, 16px);
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .contact .phone-img {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: clamp(6px, 0.8vw, 8px);
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .contact .phone-img .phone {
-    font-size: 18px;
+    font-size: clamp(16px, 1.6vw, 18px);
     font-weight: 700;
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .contact .subnote {
-    font-size: 14px;
-    margin-top: 4px;
+    font-size: clamp(12px, 1.4vw, 14px);
+    margin-top: clamp(3px, 0.4vw, 4px);
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .adress-img {
     display: flex;
-    gap: 10px;
+    gap: clamp(8px, 1vw, 10px);
     align-items: flex-start;
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .adress-img p {
-    font-size: 14px;
+    font-size: clamp(12px, 1.4vw, 14px);
     line-height: 1.3;
   }
   .site-header .container .topbar .nav-social .nav-mobile-extra .btn {
     border: 0;
-    padding: 20px 50px;
+    padding: clamp(16px, 2vw, 20px) clamp(40px, 5vw, 50px);
     font-weight: 500;
-    border-radius: 6px;
+    border-radius: clamp(5px, 0.6vw, 6px);
     cursor: pointer;
-    font-size: 16px;
+    font-size: clamp(14px, 1.6vw, 16px);
     background-color: #5B4CD8;
     color: white;
     text-transform: uppercase;
@@ -718,55 +551,8 @@
     display: none;
   }
 }
-@media (max-width: 480px) {
-  .site-header .container .topbar {
-    padding: 5px 12px;
-  }
-  .site-header .container .middlebar .logo {
-    font-size: 24px;
-  }
-}
-@media (min-width: 1024px) {
-  .site-header .container .topbar .nav-social {
-    gap: 120px;
-  }
-  .site-header .container .topbar .nav-social .navbar {
-    gap: 16px;
-  }
-  .site-header .container .topbar .nav-social .navbar a {
-    font-size: 16px;
-  }
-  .site-header .container .topbar .nav-social .socials {
-    gap: 24px;
-  }
-  .site-header .container .middlebar .logo {
-    font-size: 40px;
-  }
-  .site-header .container .middlebar .contact .phone {
-    font-size: 20px;
-  }
-  .site-header .container .middlebar .contact .subnote {
-    font-size: 14px;
-  }
-  .site-header .container .middlebar .cta-search {
-    gap: 16px;
-  }
-  .site-header .container .middlebar .cta-search .btn {
-    padding: 20px 50px;
-    font-size: 16px;
-  }
-  .site-header .container .middlebar .cta-search .search {
-    padding: 20px 12px;
-  }
-  .site-header .container .middlebar .cta-search .search input {
-    font-size: 15px;
-  }
-  .site-header .container .mainnav a {
-    font-size: 18px;
-  }
-}
 
-@media (min-width: 837px) {
+@media (min-width: 769px) {
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children {
     position: relative;
   }
@@ -777,10 +563,10 @@
     display: none;
     flex-direction: column;
     background: #fff;
-    padding: 10px 0;
+    padding: clamp(8px, 1vw, 10px) 0;
     margin: 0;
     list-style: none;
-    min-width: 180px;
+    min-width: clamp(160px, 18vw, 180px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     z-index: 100;
   }
@@ -795,19 +581,19 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: clamp(3px, 0.4vw, 4px);
   }
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children > a,
   .site-header .container .topbar .nav-social .navbar .menu-item-has-children > .menu-toggle .menu-link {
-    font-size: 16px;
+    font-size: clamp(14px, 1.6vw, 16px);
   }
   .site-header .container .topbar .nav-social .navbar .sub-menu a {
-    padding: 6px 14px;
-    font-size: 14px;
+    padding: clamp(5px, 0.6vw, 6px) clamp(12px, 1.4vw, 14px);
+    font-size: clamp(13px, 1.4vw, 14px);
     white-space: nowrap;
   }
 }
-@media (max-width: 836px) {
+@media (max-width: 768px) {
   body.menu-open {
     overflow: hidden;
     height: 100vh;
@@ -815,8 +601,8 @@
   }
   body.menu-open .site-header .container .topbar .burger-menu {
     position: fixed;
-    top: 10px;
-    right: 16px;
+    top: clamp(8px, 1vw, 10px);
+    right: clamp(12px, 1.5vw, 16px);
     left: auto;
     z-index: 1001;
   }
@@ -1338,17 +1124,17 @@
   text-align: center;
 }
 .hero .main-banner {
-  padding-top: 50px;
+  padding-top: clamp(30px, 4vw, 50px);
   margin: 0 auto;
   text-align: center;
 }
 .hero .main-banner img {
   width: 100%;
-  max-width: 1375px;
+  max-width: min(1375px, 95vw);
 }
 .hero .hero-title {
   position: absolute;
-  font-size: 64px;
+  font-size: clamp(20px, 4vw, 64px);
   text-align: center;
   top: 10%;
   left: 50%;
@@ -1361,8 +1147,8 @@
 }
 .hero .hero-btn {
   position: absolute;
-  font-size: 20px;
-  padding: 30px 60px;
+  font-size: clamp(16px, 2vw, 20px);
+  padding: clamp(22px, 3vw, 30px) clamp(40px, 6vw, 60px);
   border-radius: 10px;
   background-color: #5B4CD8;
   border: none;
@@ -1377,24 +1163,24 @@
   position: relative;
   display: flex;
   flex-direction: row;
-  gap: 25px;
+  gap: clamp(15px, 2vw, 20px);
   justify-content: center;
   z-index: 10;
-  margin-top: -30px;
-  max-width: 1375px;
+  margin-top: clamp(-40px, -2.5vw, -30px);
+  max-width: min(1375px, 95vw);
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: clamp(15px, 2vw, 20px);
+  padding-right: clamp(15px, 2vw, 20px);
   box-sizing: border-box;
 }
 .banner-cards .banner-card {
-  max-width: 370px;
+  max-width: min(370px, 100%);
   width: 100%;
-  padding: 20px 40px;
+  padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
   background-color: white;
-  border-radius: 10px;
+  border-radius: clamp(8px, 1vw, 10px);
   box-sizing: border-box;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
@@ -1404,7 +1190,7 @@
   justify-content: space-between;
 }
 .banner-cards .banner-card .text-icon p {
-  font-size: 20px;
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 700;
   padding: 0px 0px;
   color: #000000;
@@ -1417,120 +1203,55 @@
 .banner-cards.width-100 .banner-card {
   width: 100%;
   max-width: 100%;
-  padding: 10px 170px;
+  padding: clamp(10px, 1.2vw, 12px) clamp(80px, 12vw, 170px);
   box-sizing: border-box;
-  margin-left: 10px;
-  margin-right: 10px;
+  margin-left: clamp(8px, 1vw, 10px);
+  margin-right: clamp(8px, 1vw, 10px);
 }
 
 .banner-cards.width-50 {
-  gap: 25px;
+  gap: clamp(15px, 2vw, 20px);
 }
 
 .banner-cards.width-50 .banner-card {
-  width: calc(50% - 12.5px);
-  max-width: calc(50% - 12.5px);
-  padding: 10px 50px;
+  width: calc(50% - clamp(7.5px, 1vw, 12.5px));
+  max-width: calc(50% - clamp(7.5px, 1vw, 12.5px));
+  padding: clamp(10px, 1.2vw, 12px) clamp(30px, 4vw, 50px);
   box-sizing: border-box;
-  margin-left: 10px;
-  margin-right: 10px;
+  margin-left: clamp(8px, 1vw, 10px);
+  margin-right: clamp(8px, 1vw, 10px);
 }
 .banner-cards.width-50 .banner-card p {
-  font-size: 20px;
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 450;
   padding: 0px 0px;
   color: white;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 768px) {
   .banner-cards.width-100 .banner-card,
   .banner-cards.width-50 .banner-card {
-    padding: 20px 30px;
+    padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 30px);
     margin-left: 0;
     margin-right: 0;
     max-width: 100%;
     width: 100%;
   }
-}
-@media (max-width: 1400px) {
-  .container .hero .hero-title {
-    font-size: 40px;
-    top: 18%;
-  }
-  .container .hero .hero-btn {
-    top: 55%;
-    font-size: 18px;
-    padding: 25px 50px;
-  }
-  .container .hero .banner-cards .banner-card {
-    padding: 10px 130px;
-  }
-  .container .hero .main-banner {
-    padding: 50px 16px 0px 16px;
-  }
-}
-@media (max-width: 1200px) {
-  .container .hero .hero-title {
-    font-size: 34px;
-    max-width: 800px;
-  }
-  .container .hero .hero-btn {
-    font-size: 18px;
-    padding: 22px 45px;
-    top: 52%;
-  }
-}
-@media (max-width: 992px) {
-  .container .hero .hero-title {
-    font-size: 34px;
-    top: 16%;
-  }
-  .container .hero .hero-btn {
-    top: 48%;
-    padding: 20px 40px;
-    font-size: 16px;
-  }
-}
-@media (min-width: 769px) and (max-width: 1023px) {
-  .container .hero .hero-title {
-    font-size: 34px;
-    top: 15%;
-  }
-  .container .hero .hero-btn {
-    top: 50%;
-    padding: 20px 40px;
-    font-size: 16px;
-  }
-  .container .hero .banner-cards {
-    gap: 20px;
-    margin-top: -20px;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .container .hero .banner-cards .banner-card {
-    padding: 15px 30px;
-  }
-  .container .hero .banner-cards .banner-card p {
-    font-size: 18px;
-  }
-}
-@media (max-width: 768px) {
   .container .hero .main-banner {
     padding: 0 !important;
     margin: 0;
   }
   .container .hero .main-banner img {
     width: 100%;
-    height: 465px;
+    height: clamp(400px, 65vh, 500px);
     object-fit: cover;
     display: block;
     border-radius: 0;
   }
   .container .hero .hero-title {
-    font-size: 22px;
-    top: 50px;
-    left: 15px;
-    right: 15px;
+    top: clamp(30px, 4vw, 50px);
+    left: clamp(12px, 2vw, 15px);
+    right: clamp(12px, 2vw, 15px);
     transform: none;
     padding: 0;
     max-width: none;
@@ -1538,83 +1259,31 @@
     line-height: 1.2;
   }
   .container .hero .hero-btn {
-    margin: 50px 0 0;
-    top: 200px;
+    margin: clamp(30px, 4vw, 50px) 0 0;
+    top: clamp(150px, 20vw, 200px);
     left: 50%;
     transform: translateX(-50%);
-    padding: 22.5px 0;
-    font-size: 15px;
-    width: 290px;
-    max-width: calc(100% - 70px);
+    padding: clamp(18px, 2.25vw, 22.5px) 0;
+    width: min(290px, 100% - clamp(40px, 5vw, 70px));
+    max-width: calc(100% - clamp(40px, 5vw, 70px));
   }
-}
-@media (max-width: 480px) {
-  .container .hero .main-banner {
-    padding: 0 0 0 0;
-  }
-  .container .hero .main-banner img {
-    height: 465px;
-    border-radius: 0;
-  }
-  .container .hero .hero-title {
-    font-size: 22px;
-    top: 75px;
-    left: 15px;
-    right: 15px;
-    transform: none;
-    padding: 0;
-    max-width: none;
-    width: auto;
-    line-height: 1.2;
-  }
-  .container .hero .hero-btn {
-    top: 335px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 22.5px 0;
-    font-size: 15px;
-    width: 290px;
-    max-width: calc(100% - 70px);
-  }
-}
-@media (max-width: 1200px) {
-  .container .hero .banner-cards {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .container .hero .banner-cards .banner-card {
-    padding: 10px 120px;
-  }
-  .container .hero .banner-cards .banner-card p {
-    font-size: 18px;
-  }
-}
-@media (max-width: 1200px) {
-  .container .hero .banner-cards .banner-card {
-    padding: 10px 30px;
-  }
-  .container .hero .banner-cards .banner-card p {
-    font-size: 16px;
-  }
-}
-@media (max-width: 768px) {
   .container .hero .banner-cards {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     margin-top: 0;
-    padding: 0 15px;
+    padding: 0 clamp(12px, 2vw, 15px);
     max-width: 100%;
     box-sizing: border-box;
     position: relative;
-    top: -40px;
+    top: clamp(-50px, -3vw, -40px);
     z-index: 10;
   }
   .container .hero .banner-cards .banner-card {
     width: 100%;
     max-width: 100%;
-    padding: 20px 30px;
-    border-radius: 14px;
+    padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 30px);
+    border-radius: clamp(12px, 1.5vw, 14px);
     margin: 0;
     box-sizing: border-box;
     box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
@@ -1624,64 +1293,20 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: clamp(8px, 1.2vw, 10px);
   }
   .container .hero .banner-cards .banner-card .text-icon p {
-    font-size: 18px;
     font-weight: 700;
     flex: 1 0 0;
     margin: 0;
     color: #1e1e1e;
   }
   .container .hero .banner-cards .banner-card .text-icon img {
-    width: 40px;
-    height: 40px;
+    width: clamp(32px, 4vw, 40px);
+    height: clamp(32px, 4vw, 40px);
     flex-shrink: 0;
   }
 }
-@media (max-width: 480px) {
-  .container .hero .banner-cards {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    margin-top: 0;
-    padding: 0 15px;
-    max-width: 100%;
-    box-sizing: border-box;
-    position: relative;
-    top: -60px;
-    z-index: 10;
-  }
-  .container .hero .banner-cards .banner-card {
-    width: 100%;
-    max-width: 100%;
-    padding: 20px 30px;
-    border-radius: 14px;
-    margin: 0;
-    box-sizing: border-box;
-    box-shadow: 0px 2px 20px rgba(42, 41, 44, 0.1);
-  }
-  .container .hero .banner-cards .banner-card .text-icon {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .container .hero .banner-cards .banner-card .text-icon p {
-    font-size: 18px;
-    font-weight: 700;
-    flex: 1 0 0;
-    margin: 0;
-    color: #1e1e1e;
-  }
-  .container .hero .banner-cards .banner-card .text-icon img {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-  }
-}
-
 .popular-services {
   padding: 0;
 }
@@ -1690,58 +1315,53 @@
   grid-template-columns: 1.05fr 1fr;
   align-items: start;
   margin: 0 auto;
-  max-width: 1375px;
-}
-@media (max-width: 800px) {
-  .popular-services .services-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 30px !important;
-    grid-template-columns: none !important;
-  }
+  max-width: min(1375px, 95vw);
 }
 .popular-services .services-grid .grid-media {
   position: relative;
 }
 .popular-services .services-grid .grid-media img {
   display: block;
-  max-width: 535px;
+  max-width: clamp(280px, 45vw, 535px);
   width: 100%;
   height: auto;
-  border-radius: 24px;
+  border-radius: clamp(18px, 2.5vw, 24px);
 }
 .popular-services .services-grid .blocks-info {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: clamp(15px, 2vw, 20px);
 }
 .popular-services .services-grid .blocks-info .block-info .header-block {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
+  gap: clamp(14px, 2vw, 20px);
+}
+.popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
+  font-size: clamp(20px, 2.2vw, 24px);
 }
 .popular-services .services-grid .blocks-info .block-info .divider {
   border: 0;
   border-top: 1px solid;
-  margin: 16px 0 20px 0;
+  margin: clamp(12px, 1.5vw, 16px) 0 clamp(15px, 2vw, 20px) 0;
 }
 .popular-services .services-grid .blocks-info .block-info .group-title {
-  font-size: 20px;
+  font-size: clamp(18px, 2vw, 20px);
 }
 .popular-services .services-grid .blocks-info .block-info .list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
 }
 .popular-services .services-grid .blocks-info .block-info .list .list__row {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 12px;
-  font-size: 18px;
+  gap: clamp(10px, 1.2vw, 12px);
+  font-size: clamp(16px, 1.6vw, 18px);
 }
 .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
   white-space: nowrap;
@@ -1755,118 +1375,40 @@
   white-space: nowrap;
   font-weight: 700;
 }
-@media (max-width: 1200px) {
-  .popular-services .services-grid .grid-media {
-    max-width: 430px;
-    height: 100%;
+@media (max-width: 768px) {
+  .popular-services {
+    padding-left: 0;
+    padding-right: 0;
   }
-  .popular-services .services-grid .grid-media img {
-    height: 440px;
-    width: 420px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block .header-block-icon img {
-    width: 44px;
-    height: 44px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
-    font-size: 20px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .group-title {
-    font-size: 18px;
-    margin: 5px 0px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
-    font-size: 16px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__price {
-    font-size: 16px;
-  }
-}
-@media (max-width: 1024px) {
-  .popular-services .services-grid .grid-media {
-    max-width: 430px;
-    height: 100%;
-  }
-  .popular-services .services-grid .grid-media img {
-    height: 400px;
-    width: 360px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block .header-block-icon img {
-    width: 44px;
-    height: 44px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
-    font-size: 18px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .group-title {
-    font-size: 16px;
-    margin: 5px 0px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
-    font-size: 15px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__price {
-    font-size: 15px;
-  }
-}
-@media (min-width: 801px) and (max-width: 1023px) {
-  .popular-services .popular-services .services-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .popular-services .popular-services .services-grid .grid-media {
-    max-width: 100%;
-  }
-  .popular-services .popular-services .services-grid .grid-media img {
-    max-width: 100%;
-    height: auto;
-  }
-  .popular-services .popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
-    font-size: 18px;
-  }
-  .popular-services .popular-services .services-grid .blocks-info .block-info .group-title {
-    font-size: 18px;
-  }
-  .popular-services .popular-services .services-grid .blocks-info .block-info .list .list__row {
-    font-size: 16px;
-  }
-  .popular-services .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
-    font-size: 15px;
-  }
-  .popular-services .popular-services .services-grid .blocks-info .block-info .list .list__row .list__price {
-    font-size: 15px;
-  }
-}
-@media (max-width: 800px) {
   .popular-services .services-grid {
     display: flex !important;
     flex-direction: column !important;
-    gap: 30px !important;
+    gap: clamp(20px, 3vw, 30px) !important;
     align-items: stretch;
     grid-template-columns: none !important;
   }
   .popular-services .services-grid .grid-media {
     width: 100%;
-    max-width: 345px;
+    max-width: 100%;
     order: 1;
-    margin: 0 auto;
+    margin: 0;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
   }
   .popular-services .services-grid .grid-media img {
     display: block;
     width: 100%;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 0;
     height: auto;
     aspect-ratio: 563/535;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: clamp(16px, 2.5vw, 20px) !important;
   }
   .popular-services .services-grid .blocks-info {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: clamp(20px, 3vw, 30px);
     order: 2;
     width: 100%;
   }
@@ -1876,17 +1418,16 @@
   .popular-services .services-grid .blocks-info .block-info .header-block {
     flex-direction: row;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 15px;
-    padding-bottom: 15px;
+    gap: clamp(10px, 1.5vw, 14px);
+    margin-bottom: clamp(12px, 1.8vw, 15px);
+    padding-bottom: clamp(12px, 1.8vw, 15px);
     border-bottom: 1px solid #B4B4B4;
   }
   .popular-services .services-grid .blocks-info .block-info .header-block .header-block-icon img {
-    width: 40px;
-    height: 40px;
+    width: clamp(32px, 4vw, 40px);
+    height: clamp(32px, 4vw, 40px);
   }
   .popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
-    font-size: 20px;
     font-weight: 700;
     flex: 1;
   }
@@ -1894,21 +1435,18 @@
     display: none;
   }
   .popular-services .services-grid .blocks-info .block-info .group-title {
-    font-size: 18px;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: clamp(12px, 1.8vw, 15px);
     line-height: 1.3;
   }
   .popular-services .services-grid .blocks-info .block-info .list {
-    gap: 15px;
+    gap: clamp(12px, 1.8vw, 15px);
   }
   .popular-services .services-grid .blocks-info .block-info .list .list__row {
-    font-size: 16px;
-    gap: 10px;
+    gap: clamp(8px, 1.2vw, 10px);
     align-items: center;
   }
   .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
-    font-size: 16px;
     white-space: normal;
   }
   .popular-services .services-grid .blocks-info .block-info .list .list__row .list__dots {
@@ -1917,59 +1455,26 @@
     background: #B4B4B4;
   }
   .popular-services .services-grid .blocks-info .block-info .list .list__row .list__price {
-    font-size: 16px;
     white-space: nowrap;
-  }
-}
-@media (max-width: 480px) {
-  .popular-services .services-grid {
-    gap: 30px;
-  }
-  .popular-services .services-grid .blocks-info {
-    gap: 30px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block {
-    gap: 14px;
-    margin-bottom: 15px;
-    padding-bottom: 15px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .header-block .header-block-title {
-    font-size: 20px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .group-title {
-    font-size: 18px;
-    margin-bottom: 15px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list {
-    gap: 15px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row {
-    font-size: 16px;
-    gap: 10px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__name {
-    font-size: 16px;
-  }
-  .popular-services .services-grid .blocks-info .block-info .list .list__row .list__price {
-    font-size: 16px;
   }
 }
 
 .services-clinic .services-section {
-  padding: 40px 0;
-  gap: 25px;
+  padding: clamp(24px, 3vw, 40px) 0;
+  gap: clamp(15px, 2vw, 20px);
   width: 100%;
 }
 .services-clinic .services-section .service-card-grid {
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  gap: clamp(20px, 2.5vw, 30px);
   margin: 0 auto;
+  padding: 0;
 }
 .services-clinic .services-section .service-card-grid .service-card {
   background-color: white;
-  border-radius: 14px;
+  border-radius: clamp(12px, 1.5vw, 14px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1978,26 +1483,27 @@
 }
 .services-clinic .services-section .service-card-grid .service-card .card-header {
   background-color: #5B4CD8;
-  padding: 31px 20px;
+  padding: clamp(24px, 3vw, 30px) clamp(16px, 2vw, 20px);
   text-align: center;
   color: white;
 }
 .services-clinic .services-section .service-card-grid .service-card .card-header h2 {
   margin: 0;
+  font-size: clamp(24px, 2.2vw, 28px);
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content {
-  padding: 20px;
+  padding: clamp(16px, 2vw, 20px);
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  gap: 20px;
+  gap: clamp(15px, 2vw, 20px);
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .service-card-img img {
   width: 100%;
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .placeholder-text {
   color: #000000;
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   margin: 0;
   text-align: center;
 }
@@ -2009,11 +1515,11 @@
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .service-card-list li {
   color: #000000;
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.6;
-  padding-left: 25px;
+  padding-left: clamp(20px, 2.5vw, 25px);
   position: relative;
-  margin-bottom: 10px;
+  margin-bottom: clamp(8px, 1vw, 10px);
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .service-card-list li::before {
   content: "•";
@@ -2027,40 +1533,40 @@
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .pricing {
   color: #000000;
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 18px);
   text-align: center;
   margin: 0px;
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .pricing b {
-  font-size: 23px;
+  font-size: clamp(18px, 2.3vw, 23px);
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .video-section {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(8px, 1vw, 10px);
   margin: 0;
   justify-content: center;
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .video-section .video-placeholder {
-  width: 50px;
-  height: 50px;
+  width: clamp(40px, 5vw, 50px);
+  height: clamp(40px, 5vw, 50px);
   background-color: #B4B4B4;
-  border-radius: 4px;
+  border-radius: clamp(3px, 0.4vw, 4px);
   flex-shrink: 0;
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .video-section .video-link {
   color: #B4B4B4;
   text-decoration: underline;
-  font-size: 14px;
+  font-size: clamp(16px, 1.6vw, 18px);
 }
 .services-clinic .services-section .service-card-grid .service-card .card-content .learn-more-btn {
   margin-top: auto;
-  padding: 17px 22px;
+  padding: clamp(14px, 1.7vw, 17px) clamp(18px, 2.2vw, 22px);
   background-color: white;
-  border: 2px solid #5B4CD8;
-  border-radius: 4px;
+  border: clamp(1.5px, 0.2vw, 2px) solid #5B4CD8;
+  border-radius: clamp(3px, 0.4vw, 4px);
   color: #5B4CD8;
-  font-size: 14px;
+  font-size: clamp(16px, 1.6vw, 18px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -2068,104 +1574,31 @@
   transition: all 0.3s ease;
   width: 100%;
 }
-@media (max-width: 1400px) {
+@media (max-width: 1200px) {
   .services-clinic .services-section .service-card-grid {
-    padding: 0px 16px;
-  }
-}
-@media (max-width: 1120px) {
-  .services-clinic .services-section .service-card-grid {
-    gap: 15px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-header h2 {
-    font-size: 20px;
-    margin: 5px 0px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .placeholder-text {
-    margin: 5px 0px;
-    font-size: 14px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .pricing {
-    font-size: 18px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .video-section .video-placeholder {
-    width: 40px;
-    height: 40px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .video-section .video-link {
-    font-size: 13px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .learn-more-btn {
-    font-size: 12px;
-    padding: 14px 16px;
-  }
-}
-@media (min-width: 769px) and (max-width: 915px) {
-  .services-clinic .services-section .service-card-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 768px) {
   .services-clinic .services-section {
-    padding: 60px 0 0 0;
+    padding: clamp(40px, 6vw, 60px) 0 0 0;
   }
   .services-clinic .services-section .service-card-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 0px 15px;
+    gap: clamp(15px, 2vw, 20px);
+    padding: 0;
   }
   .services-clinic .services-section .service-card-grid .service-card {
     width: 100%;
   }
   .services-clinic .services-section .service-card-grid .service-card .card-header {
-    padding: 24px 16px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-header h2 {
-    font-size: 18px;
+    padding: clamp(20px, 2.5vw, 24px) clamp(14px, 1.8vw, 16px);
   }
   .services-clinic .services-section .service-card-grid .service-card .card-content {
-    padding: 16px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .placeholder-text {
-    font-size: 13px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .pricing {
-    font-size: 16px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .pricing b {
-    font-size: 20px;
-  }
-}
-@media (max-width: 480px) {
-  .services-clinic .services-section {
-    padding: 24px 0;
-  }
-  .services-clinic .services-section .service-card-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 0px 10px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-header {
-    padding: 20px 12px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-header h2 {
-    font-size: 16px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content {
-    padding: 14px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .placeholder-text {
-    font-size: 12px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .pricing {
-    font-size: 14px;
-  }
-  .services-clinic .services-section .service-card-grid .service-card .card-content .pricing b {
-    font-size: 18px;
+    padding: clamp(14px, 1.8vw, 16px);
   }
   .services-clinic .services-section .service-card-grid .service-card .card-content .learn-more-btn {
-    font-size: 11px;
-    padding: 12px 14px;
+    padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.4vw, 14px);
   }
 }
 
@@ -2179,29 +1612,22 @@
   flex-direction: column;
 }
 .treatment-features .treatment-title-subtitle .treatment-subtitle {
-  font-size: 20px;
+  font-size: clamp(18px, 2vw, 20px);
   letter-spacing: 1px;
   color: #000000;
   font-weight: 500;
-  margin: 0 0 20px 0;
+  margin: 0 0 clamp(20px, 3vw, 30px) 0;
 }
 .treatment-features .treatment-card-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  max-width: 1110px;
+  max-width: min(1110px, 95vw);
   width: 100%;
-  gap: 40px;
-  padding-top: 30px;
-  padding-bottom: 40px;
+  gap: clamp(35px, 5vw, 55px);
+  padding-top: clamp(45px, 6vw, 60px);
+  padding-bottom: clamp(35px, 4.5vw, 50px);
   margin: auto;
   box-sizing: border-box;
-}
-@media (max-width: 768px) {
-  .treatment-features .treatment-card-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    grid-template-columns: none !important;
-  }
 }
 .treatment-features .treatment-card-grid .treatment-card {
   display: flex;
@@ -2209,12 +1635,12 @@
   align-items: center;
   text-align: center;
   position: relative;
-  border: 5px solid #FFE073;
-  border-radius: 12px;
+  border: clamp(3px, 0.5vw, 5px) solid #FFE073;
+  border-radius: clamp(10px, 1.2vw, 12px);
   box-sizing: border-box;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
-  font-size: 32px;
+  font-size: clamp(16px, 3.2vw, 32px);
   color: #000000;
   text-transform: uppercase;
   font-weight: 700;
@@ -2222,7 +1648,7 @@
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
   position: absolute;
-  top: -2.5px;
+  top: clamp(-3px, -0.3vw, -2.5px);
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 10;
@@ -2237,16 +1663,16 @@
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
   list-style: none;
   text-align: left;
-  margin-bottom: 60px;
+  margin-bottom: clamp(40px, 5vw, 60px);
   flex-grow: 1;
-  max-width: 370px;
+  max-width: min(370px, 100%);
   width: 100%;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
   color: #000000;
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.8;
-  padding-left: 30px;
+  padding-left: clamp(24px, 3vw, 30px);
   position: relative;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
@@ -2255,18 +1681,18 @@
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
+  width: clamp(6px, 0.8vw, 8px);
+  height: clamp(6px, 0.8vw, 8px);
   background-color: #5B4CD8;
   border-radius: 50%;
 }
 .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
-  padding: 22px 30px;
+  padding: clamp(18px, 2.2vw, 22px) clamp(24px, 3vw, 30px);
   background-color: #5B4CD8;
   border: none;
-  border-radius: 8px;
+  border-radius: clamp(6px, 0.8vw, 8px);
   color: white;
-  font-size: 16px;
+  font-size: clamp(12px, 1.6vw, 18px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -2277,32 +1703,7 @@
   left: 50%;
   transform: translate(-50%, 50%);
   z-index: 10;
-}
-@media (max-width: 1150px) {
-  .treatment-features .treatment-card-grid {
-    padding: 50px 16px 40px 16px;
-    max-width: 100%;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-}
-@media (max-width: 1024px) {
-  .treatment-features .treatment-title-subtitle .treatment-subtitle {
-    font-size: 20px;
-  }
-  .treatment-features .treatment-card-grid {
-    max-width: 800px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
-    font-size: 20px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
-    font-size: 14px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
-    font-size: 14px;
-    padding: 18px 20px;
-  }
+  white-space: nowrap;
 }
 @media (max-width: 768px) {
   .treatment-features {
@@ -2314,7 +1715,6 @@
     padding: 0;
   }
   .treatment-features .treatment-title-subtitle .treatment-subtitle {
-    font-size: 16px;
     padding: 0;
     text-align: center;
   }
@@ -2322,8 +1722,8 @@
     display: flex !important;
     flex-direction: column !important;
     grid-template-columns: none !important;
-    gap: 100px;
-    padding: 30px 0 40px 0;
+    gap: clamp(120px, 18vw, 160px);
+    padding: clamp(40px, 5vw, 50px) 0 clamp(40px, 5vw, 50px) 0;
     max-width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
@@ -2332,15 +1732,15 @@
     max-width: 100%;
     width: 100%;
     margin: 0 auto;
-    padding: 60px 20px 55px 20px;
+    padding: clamp(70px, 10vw, 90px) clamp(16px, 2vw, 20px) clamp(45px, 6vw, 60px) clamp(16px, 2vw, 20px);
     box-sizing: border-box;
     overflow: visible;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
-    top: -2.5px;
+    top: clamp(-3px, -0.3vw, -2.5px);
     left: 50%;
     transform: translate(-50%, -50%);
-    max-width: 120px;
+    max-width: min(120px, 25vw);
     width: auto;
     height: auto;
     display: flex;
@@ -2355,112 +1755,38 @@
     height: auto;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
-    font-size: 18px;
-    margin-top: 20px;
+    margin-top: clamp(25px, 3.5vw, 35px);
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
     max-width: 100%;
-    margin: 0 auto 50px auto;
+    margin: 0 auto clamp(35px, 4.5vw, 50px) auto;
     padding-left: 0;
     width: 100%;
     box-sizing: border-box;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
-    font-size: 14px;
     line-height: 1.5;
-    padding-left: 26px;
+    padding-left: clamp(22px, 2.8vw, 26px);
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
-    width: 6px;
-    height: 6px;
+    width: clamp(5px, 0.7vw, 6px);
+    height: clamp(5px, 0.7vw, 6px);
     left: 0;
   }
   .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
-    font-size: 13px;
-    padding: 16px 18px;
-    width: 50%;
-    max-width: 50%;
+    padding: clamp(14px, 1.6vw, 16px) clamp(20px, 3vw, 30px);
+    width: 90%;
+    max-width: 90%;
+    min-width: min(280px, 90%);
     box-sizing: border-box;
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translate(-50%, 50%);
     z-index: 10;
-  }
-}
-@media (max-width: 480px) {
-  .treatment-features {
-    padding: 0 12px;
-    box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: hidden;
-  }
-  .treatment-features .treatment-title-subtitle {
-    padding: 0;
-  }
-  .treatment-features .treatment-title-subtitle .treatment-subtitle {
-    font-size: 13px;
-  }
-  .treatment-features .treatment-card-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 90px;
-    padding: 16px 0 40px 0;
-    box-sizing: border-box;
-  }
-  .treatment-features .treatment-card-grid .treatment-card {
-    padding: 45px 12px 70px 12px;
-    box-sizing: border-box;
-    overflow: visible;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon {
-    top: -2.5px;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    max-width: 80px;
-    width: auto;
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-icon img {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-    height: auto;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-title {
-    font-size: 14px;
-    margin-top: 12px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-list {
-    margin-bottom: 40px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li {
-    font-size: 12px;
-    padding-left: 20px;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-list li::before {
-    width: 5px;
-    height: 5px;
-  }
-  .treatment-features .treatment-card-grid .treatment-card .treatment-card-btn {
-    font-size: 11px;
-    padding: 12px 14px;
-    width: 100%;
-    max-width: calc(100% - 24px);
-    box-sizing: border-box;
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 50%);
-    z-index: 10;
+    white-space: nowrap;
   }
 }
 
@@ -2470,12 +1796,12 @@
   flex-direction: column;
 }
 .steps-help .steps-help-title-subtitle .steps-help-subtitle {
-  font-size: 20px;
+  font-size: clamp(16px, 2vw, 20px);
   letter-spacing: 1px;
   color: #000000;
   font-weight: 500;
   margin: 0;
-  padding: 0 40px;
+  padding: 0 clamp(20px, 3vw, 40px);
   text-align: center;
 }
 .steps-help .steps-img {
@@ -2483,14 +1809,9 @@
   flex-direction: row;
   justify-content: space-between;
   margin: auto;
-  max-width: 1380px;
-  padding-top: 50px;
+  max-width: min(1380px, 95vw);
+  padding-top: clamp(30px, 4vw, 50px);
   position: relative;
-}
-@media (max-width: 768px) {
-  .steps-help .steps-img {
-    flex-direction: column !important;
-  }
 }
 .steps-help .steps-img .stepsSwiper {
   width: 100%;
@@ -2498,16 +1819,6 @@
   margin-bottom: 0;
   flex: 1;
   position: relative;
-}
-@media (min-width: 1024px) {
-  .steps-help .steps-img .stepsSwiper {
-    overflow: visible !important;
-  }
-  .steps-help .steps-img .stepsSwiper .swiper-wrapper.steps {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 20px !important;
-  }
 }
 .steps-help .steps-img .stepsSwiper .swiper-wrapper {
   display: flex !important;
@@ -2530,14 +1841,14 @@
 }
 .steps-help .steps-img .stepsSwiper .step-card {
   background-color: white;
-  padding: 20px;
-  border-radius: 12px;
+  padding: clamp(16px, 2vw, 20px);
+  border-radius: clamp(10px, 1.2vw, 12px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   position: relative;
-  border-left: 4px solid #FFE073;
+  border-left: clamp(3px, 0.4vw, 4px) solid #FFE073;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
   width: 100%;
   height: auto;
   min-height: auto;
@@ -2547,12 +1858,12 @@
   overflow: visible;
 }
 .steps-help .steps-img .stepsSwiper .step-card img {
-  width: 40px;
-  height: 40px;
+  width: clamp(32px, 4vw, 40px);
+  height: clamp(32px, 4vw, 40px);
   flex-shrink: 0;
 }
 .steps-help .steps-img .stepsSwiper .step-card p {
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   color: #000000;
   line-height: 1.5;
   margin: 0;
@@ -2562,86 +1873,36 @@
 .steps-help .steps-img .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: clamp(15px, 2vw, 20px);
   margin-bottom: 0;
-}
-@media (max-width: 1023px) {
-  .steps-help .steps-img .steps.swiper-wrapper {
-    display: flex !important;
-    grid-template-columns: none !important;
-    gap: 0;
-  }
-}
-@media (min-width: 1024px) {
-  .steps-help .steps-img .steps.swiper-wrapper {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 20px !important;
-  }
-}
-@media (min-width: 1024px) {
-  .steps-help .steps-img .steps {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 20px !important;
-  }
-}
-@media (max-width: 768px) {
-  .steps-help .steps-img .steps {
-    display: flex !important;
-    flex-direction: row !important;
-    grid-template-columns: none !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-  }
 }
 .steps-help .steps-img .steps .step-card {
   background-color: white;
-  padding: 20px 20px;
-  border-radius: 12px;
+  padding: clamp(16px, 2vw, 20px);
+  border-radius: clamp(10px, 1.2vw, 12px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   position: relative;
-  border-left: 4px solid #FFE073;
+  border-left: clamp(3px, 0.4vw, 4px) solid #FFE073;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 290px;
+  gap: clamp(12px, 1.5vw, 16px);
+  max-width: min(290px, 100%);
   height: auto;
   min-height: auto;
 }
-@media (min-width: 1024px) {
-  .steps-help .steps-img .steps .step-card {
-    max-height: none;
-    min-height: auto;
-    height: auto;
-    padding: 24px;
-  }
-}
-@media (max-width: 768px) {
-  .steps-help .steps-img .steps .step-card {
-    width: 100% !important;
-    max-width: 345px !important;
-    min-width: 0 !important;
-    flex-shrink: 0 !important;
-    scroll-snap-align: start !important;
-    margin: 0 auto !important;
-    max-height: none;
-    box-sizing: border-box;
-  }
-}
 .steps-help .steps-img .steps .step-card img {
-  width: 40px;
-  height: 40px;
+  width: clamp(32px, 4vw, 40px);
+  height: clamp(32px, 4vw, 40px);
 }
 .steps-help .steps-img .steps .step-card p {
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   color: #000000;
   line-height: 1.5;
   margin: 0;
 }
 .steps-help .steps-img .steps__image img {
-  width: 330px;
-  height: 350px;
+  width: clamp(280px, 35vw, 330px);
+  height: clamp(300px, 38vw, 350px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 .steps-help .steps-img__control {
@@ -2650,26 +1911,39 @@
 .steps-help .steps-img__nav-container {
   display: none !important;
 }
-@media (min-width: 769px) and (max-width: 1023px) {
+@media (min-width: 769px) and (max-width: 1200px) {
   .steps-help .steps-img {
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: clamp(20px, 3vw, 30px);
+  }
+  .steps-help .steps-img .stepsSwiper {
+    overflow: visible !important;
   }
   .steps-help .steps-img .steps {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: clamp(12px, 1.5vw, 16px);
+  }
+  .steps-help .steps-img .steps.swiper-wrapper {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: clamp(12px, 1.5vw, 16px) !important;
   }
   .steps-help .steps-img .steps .step-card {
     max-width: 100%;
     max-height: none;
     height: auto;
     min-height: auto;
+    padding: clamp(20px, 2.5vw, 24px);
   }
   .steps-help .steps-img .steps__image img {
     width: 100%;
-    max-width: 400px;
+    max-width: min(400px, 90vw);
     height: auto;
+  }
+  .steps-help .steps-img__control {
+    display: none;
   }
 }
 @media (max-width: 768px) {
@@ -2677,13 +1951,12 @@
     padding: 0;
   }
   .steps-help .steps-help-title-subtitle .steps-help-subtitle {
-    font-size: 16px;
     text-align: center;
-    padding: 0 20px;
+    padding: 0 clamp(15px, 2vw, 20px);
   }
   .steps-help .steps-img {
     flex-direction: column;
-    padding-top: 30px;
+    padding-top: clamp(20px, 3vw, 30px);
     padding-left: 0;
     padding-right: 0;
     max-width: 100%;
@@ -2712,35 +1985,31 @@
     height: 0 !important;
   }
   .steps-help .steps-img .stepsSwiper .swiper-slide {
+    width: 100% !important;
+    max-width: 100%;
     box-sizing: border-box;
     height: auto;
     flex-shrink: 0;
   }
-}
-@media (max-width: 768px) and (max-width: 599px) {
-  .steps-help .steps-img .stepsSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-  }
-}
-@media (max-width: 768px) and (min-width: 600px) and (max-width: 767px) {
-  .steps-help .steps-img .stepsSwiper .swiper-slide {
-    width: auto !important;
-    max-width: none !important;
-  }
-}
-@media (max-width: 768px) {
   .steps-help .steps-img .stepsSwiper .step-card {
     min-width: 100%;
     max-width: 100%;
     width: 100%;
-    padding: 20px;
+    padding: clamp(16px, 2vw, 20px);
     max-height: none;
   }
   .steps-help .steps-img .steps {
-    grid-template-columns: none;
-    gap: 0;
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-direction: row !important;
+    gap: 0 !important;
     margin-bottom: 0;
+    padding-bottom: clamp(8px, 1.2vw, 10px);
+    width: 100%;
+    order: 1 !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
   }
   .steps-help .steps-img .steps.swiper-wrapper {
     overflow: visible !important;
@@ -2748,34 +2017,19 @@
     -webkit-overflow-scrolling: auto !important;
     scroll-snap-type: none !important;
   }
-  .steps-help .steps-img .steps:not(.swiper-wrapper) {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-  }
-  .steps-help .steps-img .steps {
-    display: flex;
-    flex-direction: row;
-    padding-bottom: 10px;
-    width: 100%;
-    order: 1 !important;
-  }
   .steps-help .steps-img .steps .step-card {
     min-width: 100%;
     max-width: 100%;
     width: 100%;
-    padding: 20px;
+    padding: clamp(16px, 2vw, 20px);
     max-height: none;
     flex-shrink: 0;
     scroll-snap-align: start;
-    margin-right: 16px;
+    margin-right: clamp(12px, 1.5vw, 16px);
   }
   .steps-help .steps-img .steps .step-card img {
-    width: 40px;
-    height: 40px;
-  }
-  .steps-help .steps-img .steps .step-card p {
-    font-size: 16px;
+    width: clamp(32px, 4vw, 40px);
+    height: clamp(32px, 4vw, 40px);
   }
   .steps-help .steps-img__control {
     display: none !important;
@@ -2784,8 +2038,8 @@
     display: flex !important;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    margin-top: 30px;
+    gap: clamp(15px, 2vw, 20px);
+    margin-top: clamp(20px, 3vw, 30px);
     width: 100%;
     order: 1.5 !important;
   }
@@ -2796,8 +2050,8 @@
     left: auto !important;
     right: auto !important;
     display: flex !important;
-    width: 50px;
-    height: 50px;
+    width: clamp(40px, 5vw, 50px);
+    height: clamp(40px, 5vw, 50px);
     margin: 0;
     border-radius: 50%;
     background: #5B4CD8;
@@ -2813,86 +2067,28 @@
   }
   .steps-help .steps-img__nav-container .steps-img__control span {
     transform: none;
-    font-size: 20px;
     color: #fff;
   }
   .steps-help .steps-img .steps__image {
     order: 2 !important;
     width: 100%;
     display: flex;
-    justify-content: center;
-    margin-top: 40px;
+    justify-content: flex-start;
+    margin-top: clamp(30px, 4vw, 40px);
     padding-top: 0;
   }
   .steps-help .steps-img .steps__image img {
     display: block;
     width: 100%;
-    max-width: 345px;
+    max-width: 100%;
     height: auto;
     object-fit: cover;
-    border-radius: 20px;
-  }
-}
-@media (max-width: 1200px) {
-  .steps-help .steps-img__control {
-    display: none;
-  }
-}
-@media (max-width: 480px) {
-  .steps-help {
-    padding: 0 12px;
-  }
-  .steps-help .steps-help-title-subtitle .steps-help-subtitle {
-    font-size: 14px;
-    text-align: center;
-    padding: 0 16px;
-  }
-  .steps-help .steps-img {
-    padding-top: 20px;
-  }
-  .steps-help .steps-img .stepsSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .steps-help .steps-img .steps .step-card {
-    min-width: 100%;
-    max-width: 100%;
-    width: 100%;
-    padding: 16px;
-    margin-right: 0;
-    box-sizing: border-box;
-  }
-  .steps-help .steps-img .steps .step-card img {
-    width: 36px;
-    height: 36px;
-  }
-  .steps-help .steps-img .steps .step-card p {
-    font-size: 14px;
-  }
-  .steps-help .steps-img .steps__image {
-    margin-top: 50px;
-  }
-}
-@media (min-width: 481px) and (max-width: 600px) {
-  .steps-help .steps-img .stepsSwiper {
-    overflow: hidden;
-  }
-  .steps-help .steps-img .stepsSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .steps-help .step-card {
-    min-width: 100%;
-    max-width: 100%;
-    width: 100%;
-    box-sizing: border-box;
+    border-radius: clamp(16px, 2.5vw, 20px) !important;
   }
 }
 
 section.container_section:has(.doctors-cards) {
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   margin: 0 auto;
   padding-left: 0;
   padding-right: 0;
@@ -2901,20 +2097,15 @@ section.container_section:has(.doctors-cards) {
 
 .doctors-cards {
   text-align: center;
-  padding: 60px 140px;
+  padding: clamp(30px, 4vw, 60px) clamp(15px, 10vw, 140px);
   overflow: visible;
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   margin: 0 auto;
   box-sizing: border-box;
 }
-@media (max-width: 1400px) {
-  .doctors-cards {
-    padding: 60px 100px;
-  }
-}
 .doctors-cards .swiper {
   width: 100%;
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   overflow: visible;
   display: flex;
   justify-content: center;
@@ -2929,7 +2120,7 @@ section.container_section:has(.doctors-cards) {
   flex-shrink: 0;
   width: 280px;
   transition: transform 0.6s ease, opacity 0.6s ease;
-  border-radius: 28px;
+  border-radius: clamp(22px, 2.5vw, 28px);
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   cursor: pointer;
@@ -2939,7 +2130,7 @@ section.container_section:has(.doctors-cards) {
 .doctors-cards .swiper .swiper-slide img {
   width: 100%;
   height: auto;
-  border-radius: 28px;
+  border-radius: clamp(22px, 2.5vw, 28px);
   display: block;
   transition: transform 0.4s ease;
 }
@@ -2953,96 +2144,91 @@ section.container_section:has(.doctors-cards) {
 .doctors-cards .swiper .swiper-slide.swiper-slide-duplicate {
   opacity: 1;
 }
-@media (max-width: 1024px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .doctors-cards {
-    padding: 60px 80px;
+    padding: clamp(40px, 5vw, 60px) clamp(50px, 6vw, 80px);
   }
   .doctors-cards .swiper .swiper-slide {
     width: 220px;
   }
 }
-@media (min-width: 769px) and (max-width: 1023px) {
-  .doctors-cards .doctors-cards {
-    padding: 50px 60px;
-  }
-  .doctors-cards .doctors-cards .swiper .swiper-slide {
-    width: 240px;
-  }
-}
 @media (max-width: 768px) {
-  .doctors-cards .doctors-cards {
-    padding: 60px 0 0 0;
+  .doctors-cards {
+    padding: clamp(20px, 4vw, 60px) 0 0 0;
     overflow: visible;
   }
-  .doctors-cards .doctors-cards .swiper {
-    padding-left: 15px;
-    padding-right: 15px;
+  .doctors-cards .swiper {
+    padding-left: 0;
+    padding-right: 0;
     overflow: visible;
   }
-  .doctors-cards .doctors-cards .swiper .swiper-slide {
-    width: 157.6px;
-    height: 243.98px;
+  .doctors-cards .swiper .swiper-slide {
+    width: 220px;
+    height: 340px;
   }
 }
 @media (max-width: 480px) {
-  .doctors-cards .doctors-cards {
-    padding: 30px 10px;
+  .doctors-cards {
+    padding: clamp(20px, 3vw, 30px) 0 0 0;
   }
-  .doctors-cards .doctors-cards .swiper .swiper-slide {
-    width: 140px;
+  .doctors-cards .swiper .swiper-slide {
+    width: 200px;
+    height: 310px;
   }
 }
 @media (max-width: 360px) {
-  .doctors-cards .doctors-cards {
-    padding: 20px 5px;
+  .doctors-cards {
+    padding: clamp(15px, 2.5vw, 20px) 0 0 0;
   }
-  .doctors-cards .doctors-cards .swiper .swiper-slide {
-    width: 120px;
+  .doctors-cards .swiper .swiper-slide {
+    width: 180px;
+    height: 280px;
   }
 }
 
 .guarantees {
-  padding-bottom: 50px;
+  padding-bottom: clamp(30px, 4vw, 50px);
 }
 .guarantees .guarantees-grid-img {
-  max-width: 1350px;
+  max-width: clamp(600px, 90vw, 1350px);
   margin: 0 auto;
   position: relative;
+  padding: 0 clamp(15px, 2vw, 20px);
+  box-sizing: border-box;
 }
-@media (max-width: 768px) {
-  .guarantees .guarantees-grid-img {
-    display: flex !important;
-    flex-direction: column !important;
-  }
+.guarantees .guarantees-grid-img .guarantees-img {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+.guarantees .guarantees-grid-img .guarantees-img img {
+  width: clamp(280px, 50vw, 900px);
+  height: clamp(320px, 57vw, 640px);
+  object-fit: cover;
+  border-radius: 20px;
 }
 .guarantees .guarantees-grid-img .guarantee-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: 0;
   background-color: white;
-  max-width: 800px;
-  width: 100%;
   position: absolute;
-  top: 2%;
-  left: 40%;
+  top: 50%;
+  transform: translateY(-50%);
+  left: clamp(10px, 35vw, 40%);
+  max-width: clamp(280px, 60vw, 800px);
+  right: clamp(15px, 2vw, 20px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-}
-@media (max-width: 768px) {
-  .guarantees .guarantees-grid-img .guarantee-grid {
-    position: relative !important;
-    grid-template-columns: 1fr !important;
-    grid-template-rows: auto !important;
-    top: auto !important;
-    left: auto !important;
-  }
+  border-radius: 20px;
+  box-sizing: border-box;
 }
 .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: 40px 30px;
+  padding: clamp(20px, 3vw, 40px) clamp(15px, 2.5vw, 30px);
   border-right: 1px solid #B4B4B4;
   border-bottom: 1px solid #B4B4B4;
 }
@@ -3053,8 +2239,8 @@ section.container_section:has(.doctors-cards) {
   border-bottom: none;
 }
 .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-  width: 80px;
-  height: 80px;
+  width: clamp(40px, 6vw, 80px);
+  height: clamp(40px, 6vw, 80px);
   background-color: #BEB6FD;
   border-radius: 12px;
   display: flex;
@@ -3063,158 +2249,75 @@ section.container_section:has(.doctors-cards) {
   flex-shrink: 0;
 }
 .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon svg {
-  width: 48px;
-  height: 48px;
+  width: clamp(24px, 4vw, 48px);
+  height: clamp(24px, 4vw, 48px);
   color: #5B4CD8;
   stroke: #5B4CD8;
 }
+.guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon img {
+  width: clamp(24px, 3vw, 48px);
+  height: clamp(24px, 3vw, 48px);
+}
 .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
   color: #000000;
-  font-size: 18px;
+  font-size: clamp(14px, 1.6vw, 16px);
   line-height: 1.5;
   font-weight: 500;
-  max-width: 300px;
-  padding-top: 15px;
+  max-width: clamp(200px, 25vw, 300px);
+  padding-top: clamp(10px, 1.5vw, 15px);
   margin: 0;
 }
-@media (max-width: 1400px) {
-  .guarantees {
-    padding-top: 50px;
-  }
-  .guarantees .guarantees-grid-img {
-    max-width: 1200px;
-  }
+@media (min-width: 769px) and (max-width: 1200px) {
   .guarantees .guarantees-grid-img .guarantee-grid {
-    max-width: 610px;
-    top: -5%;
-    left: 50%;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 16px;
-  }
-  .guarantees .guarantees-grid-img .guarantees-img img {
-    height: 500px;
-    width: 700px;
-  }
-}
-@media (max-width: 1200px) {
-  .guarantees .guarantees-grid-img {
-    max-width: 1000px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid {
-    max-width: 520px;
-    max-height: 400px;
-    top: -5%;
-    left: 50%;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-    height: 50px;
-    width: 50px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon img {
-    height: 32px;
-    width: 32px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 16px;
-  }
-  .guarantees .guarantees-grid-img .guarantees-img img {
-    height: 420px;
-    width: 600px;
-  }
-}
-@media (max-width: 1024px) {
-  .guarantees .guarantees-grid-img {
-    max-width: 800px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid {
-    max-width: 480px;
-    max-height: 380px;
-    top: -5%;
-    left: 43%;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
-    padding: 20px 15px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-    height: 50px;
-    width: 50px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon img {
-    height: 32px;
-    width: 32px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 14px;
-  }
-  .guarantees .guarantees-grid-img .guarantees-img img {
-    height: 380px;
-    width: 520px;
-  }
-}
-@media (max-width: 850px) {
-  .guarantees .guarantees-grid-img {
-    max-width: 600px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid {
-    max-width: 400px;
-    max-height: 380px;
-    top: -5%;
-    left: 43%;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
-    padding: 20px 15px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-    height: 40px;
-    width: 40px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon img {
-    height: 24px;
-    width: 24px;
-  }
-  .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 13px;
-  }
-  .guarantees .guarantees-grid-img .guarantees-img img {
-    height: 320px;
-    width: 440px;
+    top: 50%;
+    transform: translateY(-50%);
+    left: clamp(10px, 40vw, 50%);
+    max-width: clamp(280px, 60vw, 800px);
+    right: clamp(15px, 2vw, 20px);
   }
 }
 @media (max-width: 768px) {
   .guarantees {
     padding-bottom: 30px;
+    padding-left: 0;
+    padding-right: 0;
   }
   .guarantees .guarantees-grid-img {
     display: flex !important;
     flex-direction: column !important;
     position: relative;
     max-width: 100%;
+    padding: 0;
+    margin: 0;
   }
   .guarantees .guarantees-grid-img .guarantees-img {
     width: 100%;
     order: 1 !important;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     margin-bottom: 0;
   }
   .guarantees .guarantees-grid-img .guarantees-img img {
     display: block !important;
     width: 100%;
-    max-width: 345px;
+    max-width: 100%;
     height: auto;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 0;
   }
   .guarantees .guarantees-grid-img .guarantee-grid {
     position: relative !important;
-    max-width: 345px;
-    width: 100%;
+    width: calc(100% - clamp(20px, 5vw, 40px));
+    max-width: 100%;
     max-height: none;
     height: auto;
     margin: -120px auto 0 auto !important;
     grid-template-columns: 1fr 1fr !important;
-    grid-template-rows: 1fr 1fr !important;
+    grid-template-rows: auto auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
     order: 2 !important;
@@ -3222,7 +2325,7 @@ section.container_section:has(.doctors-cards) {
     background-color: white;
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
-    padding: 20px;
+    padding: clamp(16px, 2.5vw, 20px);
     border-right: 1px solid #B4B4B4;
     border-bottom: 1px solid #B4B4B4;
   }
@@ -3233,37 +2336,20 @@ section.container_section:has(.doctors-cards) {
     border-bottom: none;
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-    width: 50px;
-    height: 50px;
+    width: clamp(40px, 6.5vw, 50px);
+    height: clamp(40px, 6.5vw, 50px);
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon svg {
-    width: 32px;
-    height: 32px;
+    width: clamp(28px, 4.5vw, 32px);
+    height: clamp(28px, 4.5vw, 32px);
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon img {
-    width: 32px;
-    height: 32px;
+    width: clamp(24px, 4vw, 32px);
+    height: clamp(24px, 4vw, 32px);
   }
   .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 13px;
     max-width: 100%;
     line-height: 1.5;
-  }
-}
-@media (max-width: 480px) {
-  .guarantees .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant {
-    padding: 16px;
-  }
-  .guarantees .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .guarantees .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-  .guarantees .guarantees .guarantees-grid-img .guarantee-grid .guarantee-quadrant .guarantee-text {
-    font-size: 12px;
   }
 }
 
@@ -3271,14 +2357,14 @@ section.container_section:has(.doctors-cards) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 50px;
-  padding-bottom: 50px;
-  margin-bottom: 20px;
+  padding-top: clamp(24px, 4vw, 50px);
+  padding-bottom: clamp(24px, 4vw, 50px);
+  margin-bottom: clamp(15px, 2vw, 20px);
 }
 .sertificates .certificatesSwiper {
   width: 100%;
-  max-width: 1380px;
-  padding-bottom: 10px;
+  max-width: min(1380px, 95vw);
+  padding-bottom: clamp(8px, 1vw, 10px);
 }
 .sertificates .certificatesSwiper .swiper-wrapper {
   align-items: center;
@@ -3296,10 +2382,10 @@ section.container_section:has(.doctors-cards) {
   align-items: center;
 }
 .sertificates .certificatesSwiper .block-sertificates-item img {
-  border-radius: 20px;
+  border-radius: clamp(16px, 2.5vw, 20px);
   box-shadow: 0 18px 30px rgba(21, 39, 88, 0.07);
-  max-width: 330px;
-  max-height: 400px;
+  max-width: min(330px, 90vw);
+  max-height: clamp(300px, 38vw, 400px);
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -3316,34 +2402,27 @@ section.container_section:has(.doctors-cards) {
   z-index: 1000;
 }
 .sertificates__lightbox-image {
-  max-width: 95vw;
-  max-height: 95vh;
-  border-radius: 20px;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: 100vh;
+  object-fit: contain;
+  border-radius: clamp(16px, 2.5vw, 20px);
   box-shadow: 0 18px 30px rgba(21, 39, 88, 0.4);
 }
 @media (min-width: 769px) and (max-width: 1400px) {
   .sertificates .certificatesSwiper {
-    max-width: 1100px;
+    max-width: min(1100px, 85vw);
   }
   .sertificates .certificatesSwiper .block-sertificates-item img {
-    max-width: 300px;
-    max-height: 450px;
-  }
-}
-@media (min-width: 769px) and (max-width: 1200px) {
-  .sertificates .certificatesSwiper {
-    max-width: 1000px;
-  }
-}
-@media (min-width: 769px) and (max-width: 992px) {
-  .sertificates .certificatesSwiper .block-sertificates-item img {
-    max-width: 320px;
+    max-width: min(320px, 25vw);
+    max-height: clamp(350px, 35vw, 450px);
   }
 }
 @media (max-width: 768px) {
   .sertificates {
-    padding-top: 60px;
-    padding-bottom: 30px;
+    padding-top: clamp(24px, 5vw, 60px);
+    padding-bottom: clamp(24px, 3vw, 30px);
     overflow: visible !important;
   }
   .sertificates .certificatesSwiper {
@@ -3351,31 +2430,19 @@ section.container_section:has(.doctors-cards) {
     max-width: 100%;
   }
   .sertificates .certificatesSwiper .swiper-slide {
-    width: 345px;
+    width: min(345px, 90vw);
   }
   .sertificates .certificatesSwiper .block-sertificates-item {
     width: 100%;
   }
   .sertificates .certificatesSwiper .block-sertificates-item img {
-    max-width: 345px;
-    width: 345px;
+    max-width: min(345px, 90vw);
+    width: min(345px, 90vw);
+    min-height: clamp(400px, 50vh, 500px);
     height: auto;
-    object-fit: cover;
-    border-radius: 20px;
+    object-fit: contain;
+    border-radius: clamp(16px, 2.5vw, 20px);
     display: block;
-  }
-}
-@media (max-width: 480px) {
-  .sertificates {
-    padding-top: 24px;
-    padding-bottom: 24px;
-  }
-  .sertificates .certificatesSwiper .swiper-slide {
-    width: 345px;
-  }
-  .sertificates .certificatesSwiper .block-sertificates-item img {
-    max-width: 345px;
-    width: 345px;
   }
 }
 
@@ -3384,13 +2451,13 @@ section.container_section:has(.doctors-cards) {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  padding-top: 50px;
-  padding-bottom: 50px;
-  padding-left: 20px;
-  padding-right: 20px;
-  max-width: 1380px;
+  padding-top: clamp(30px, 4vw, 50px);
+  padding-bottom: clamp(30px, 4vw, 50px);
+  padding-left: clamp(15px, 2vw, 20px);
+  padding-right: clamp(15px, 2vw, 20px);
+  max-width: min(1380px, 95vw);
   margin: auto;
-  border-radius: 20px;
+  border-radius: clamp(16px, 2.5vw, 20px);
 }
 .section-form .layout-shell {
   width: 100%;
@@ -3410,6 +2477,9 @@ section.container_section:has(.doctors-cards) {
   backdrop-filter: blur(12px);
   border-top: 10px solid #FFE073;
 }
+.section-form .layout-shell .calculator br {
+  display: none;
+}
 .section-form .layout-shell .calculator .calculator__title {
   margin: 0;
   font-size: clamp(28px, 4vw, 40px);
@@ -3420,7 +2490,7 @@ section.container_section:has(.doctors-cards) {
 }
 .section-form .layout-shell .calculator .calculator__subtitle {
   margin: 0 auto;
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.5;
   letter-spacing: 1.5px;
   color: #000000;
@@ -3466,6 +2536,7 @@ section.container_section:has(.doctors-cards) {
   border: 1px solid #414141;
   max-width: 240px;
   min-height: 64px;
+  box-sizing: border-box;
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   width: 100%;
 }
@@ -3474,8 +2545,10 @@ section.container_section:has(.doctors-cards) {
   align-items: center;
   flex: 1 1 auto;
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 .section-form .layout-shell .calculator .calculator-form .form-field .form-field__icon {
   display: inline-flex;
@@ -3501,8 +2574,10 @@ section.container_section:has(.doctors-cards) {
   color: #000000;
   font-size: clamp(16px, 2.5vw, 18px);
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 .section-form .layout-shell .calculator .calculator-form .form-field input::placeholder,
 .section-form .layout-shell .calculator .calculator-form .form-field input.input-field::placeholder {
@@ -3513,7 +2588,7 @@ section.container_section:has(.doctors-cards) {
   border-radius: 4px;
   padding: 0 clamp(28px, 6vw, 46px);
   font-weight: 600;
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 18px);
   letter-spacing: 0.015em;
   background-color: #5B4CD8;
   color: white;
@@ -3534,7 +2609,7 @@ section.container_section:has(.doctors-cards) {
 }
 .section-form .layout-shell .calculator .calculator__terms {
   margin: 0;
-  font-size: 16px;
+  font-size: clamp(12px, 1.6vw, 16px);
   color: #000000;
   line-height: 1.6;
   letter-spacing: 1.5px;
@@ -3552,84 +2627,33 @@ section.container_section:has(.doctors-cards) {
 .section-form .layout-shell .calculator .calculator__terms-link:hover {
   color: #000000;
 }
-@media (max-width: 1024px) {
-  .section-form {
-    padding-top: 40px;
-    padding-bottom: 40px;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .section-form .layout-shell .calculator {
-    padding: 40px;
-    gap: 24px;
-  }
-  .section-form .layout-shell .calculator .calculator-form {
-    gap: 16px;
-  }
-}
 @media (max-width: 768px) {
   .section-form {
-    padding-top: 32px;
-    padding-bottom: 32px;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-top: clamp(24px, 4vw, 32px);
+    padding-bottom: clamp(24px, 4vw, 32px);
+    padding-left: clamp(12px, 2vw, 15px);
+    padding-right: clamp(12px, 2vw, 15px);
     background-position: right;
-  }
-  .section-form .layout-shell .calculator {
-    padding: 32px 24px;
-    gap: 20px;
-  }
-  .section-form .layout-shell .calculator .calculator__subtitle {
-    font-size: 16px;
-    max-width: 320px;
-  }
-  .section-form .layout-shell .calculator .calculator-form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .section-form .layout-shell .calculator .calculator-form .wpcf7,
-  .section-form .layout-shell .calculator .calculator-form form {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .section-form .layout-shell .calculator .calculator-form .form-field {
-    width: 100%;
-    max-width: 100%;
-    min-height: 56px;
-  }
-  .section-form .layout-shell .calculator .calculator-form .calculator-form__submit {
-    width: 100%;
-    min-height: 56px;
-    font-size: 16px;
-    padding: 0 24px;
-  }
-}
-@media (max-width: 480px) {
-  .section-form {
-    padding-top: 24px;
-    padding-bottom: 24px;
-    padding-left: 12px;
-    padding-right: 12px;
     background-size: cover;
-    background-position: center;
   }
   .section-form .layout-shell .calculator {
-    padding: 24px 18px;
-    border-radius: 16px;
-    gap: 16px;
-  }
-  .section-form .layout-shell .calculator .calculator__title {
-    font-size: 24px;
+    padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+    gap: clamp(15px, 2.5vw, 20px);
+    border-radius: clamp(12px, 2vw, 16px);
   }
   .section-form .layout-shell .calculator .calculator__subtitle {
-    font-size: 14px;
+    max-width: 320px;
     letter-spacing: 1px;
   }
   .section-form .layout-shell .calculator .calculator-form {
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
   .section-form .layout-shell .calculator .calculator-form .wpcf7,
   .section-form .layout-shell .calculator .calculator-form form {
+    flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
   .section-form .layout-shell .calculator .calculator-form .form-field {
@@ -3638,57 +2662,51 @@ section.container_section:has(.doctors-cards) {
     min-height: 52px;
     padding: 0 16px;
   }
-  .section-form .layout-shell .calculator .calculator-form .form-field input,
-  .section-form .layout-shell .calculator .calculator-form .form-field input.input-field {
-    font-size: 16px;
-  }
   .section-form .layout-shell .calculator .calculator-form .calculator-form__submit {
+    width: 100%;
     min-height: 52px;
-    font-size: 16px;
-  }
-  .section-form .layout-shell .calculator .calculator__terms {
-    font-size: 14px;
+    padding: 0 24px;
   }
 }
 
 .service-price {
-  padding-top: 50px;
+  padding-top: clamp(30px, 4vw, 50px);
 }
 .service-price__panel {
-  padding-top: 50px;
+  padding-top: clamp(30px, 4vw, 50px);
   width: 100%;
-  max-width: 1380px;
-  border-radius: 32px;
+  max-width: min(1380px, 95vw);
+  border-radius: clamp(24px, 3vw, 30px);
   display: grid;
   grid-template-columns: 2.3fr 1fr;
   justify-content: space-between;
-  gap: 40px;
+  gap: clamp(25px, 3.5vw, 40px);
   margin: auto;
 }
 .service-price__price-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(14px, 1.8vw, 18px);
 }
 .service-price__item {
   background: white;
-  border-radius: 24px;
-  padding: 20px 28px;
+  border-radius: clamp(20px, 2.5vw, 24px);
+  padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
   box-shadow: 0 18px 30px rgba(21, 39, 88, 0.07);
-  border-left: 6px solid #FFE073;
+  border-left: clamp(4px, 0.6vw, 6px) solid #FFE073;
 }
 .service-price__info {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(18px, 2.5vw, 24px);
   flex: 1;
 }
 .service-price__title {
-  font-size: 20px;
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 600;
 }
 .service-price__line {
@@ -3697,20 +2715,20 @@ section.container_section:has(.doctors-cards) {
   background: #f3f4f6;
 }
 .service-price__price {
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 18px);
   font-weight: 600;
   color: #414141;
   white-space: nowrap;
 }
 .service-price__cta {
-  margin-top: 12px;
+  margin-top: clamp(10px, 1.2vw, 12px);
   align-self: flex-start;
   border: none;
-  border-radius: 14px;
-  padding: 20.5px 30px;
+  border-radius: clamp(12px, 1.5vw, 14px);
+  padding: clamp(18px, 2vw, 20.5px) clamp(24px, 3vw, 30px);
   background: #5B4CD8;
   color: white;
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -3723,40 +2741,27 @@ section.container_section:has(.doctors-cards) {
   box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
 }
 .service-price__visual img {
-  height: 508px;
-  width: 410px;
+  width: clamp(280px, 32vw, 410px);
+  height: clamp(346px, 40vw, 508px);
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: clamp(16px, 2.5vw, 20px);
 }
 
-@media (max-width: 1024px) {
-  .service-price {
-    padding: 24px;
-  }
-  .service-price__panel {
-    grid-template-columns: 1fr;
-  }
-  .service-price__visual {
-    min-height: 400px;
-    display: flex;
-    justify-content: center;
-  }
-  .service-price__cta {
-    align-self: center;
-  }
-}
 @media (max-width: 768px) {
   .service-price {
-    padding-top: 60px;
+    padding-top: clamp(40px, 6vw, 60px);
+    padding-left: 0;
+    padding-right: 0;
   }
   .service-price__panel {
     box-sizing: border-box;
     gap: 0;
     display: flex !important;
     flex-direction: column !important;
+    padding: 0;
   }
   .service-price__price-list {
-    gap: 18px;
+    gap: clamp(14px, 1.8vw, 18px);
     margin-top: 0;
     order: 1;
     display: flex;
@@ -3765,16 +2770,16 @@ section.container_section:has(.doctors-cards) {
   .service-price__item {
     flex-direction: column !important;
     align-items: flex-start !important;
-    padding: 20px 28px;
-    border-radius: 24px;
-    border-left: 6px solid #FFE073;
-    gap: 12px !important;
+    padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
+    border-radius: clamp(20px, 2.5vw, 24px);
+    border-left: clamp(4px, 0.6vw, 6px) solid #FFE073;
+    gap: clamp(10px, 1.2vw, 12px) !important;
   }
   .service-price__info {
     width: 100%;
     flex-direction: row;
     align-items: center;
-    gap: 12px;
+    gap: clamp(10px, 1.2vw, 12px);
   }
   .service-price__line {
     display: none !important;
@@ -3783,19 +2788,12 @@ section.container_section:has(.doctors-cards) {
     align-self: flex-start;
     white-space: normal;
   }
-  .service-price__title {
-    font-size: 20px;
-  }
-  .service-price__price {
-    font-size: 18px;
-  }
   .service-price__cta {
     width: 100%;
     max-width: 100%;
     text-align: center;
-    font-size: 15px;
-    padding: 20.5px 30px;
-    margin-top: 20px;
+    padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
+    margin-top: clamp(15px, 2vw, 20px);
     margin-bottom: 0;
   }
   .service-price__visual {
@@ -3805,55 +2803,32 @@ section.container_section:has(.doctors-cards) {
     right: auto !important;
     order: 2;
     width: 100%;
-    margin-top: 20px;
+    margin-top: clamp(15px, 2vw, 20px);
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
   }
   .service-price__visual img {
     width: 100%;
-    max-width: 345px;
+    max-width: 100%;
     height: auto;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: clamp(16px, 2.5vw, 20px);
     display: block;
-  }
-}
-@media (max-width: 480px) {
-  .service-price {
-    padding: 12px;
-  }
-  .service-price__panel {
-    padding: 0;
-    box-sizing: border-box;
-    gap: 16px;
-  }
-  .service-price__item {
-    padding: 12px 16px;
-  }
-  .service-price__title {
-    font-size: 16px;
-  }
-  .service-price__price {
-    font-size: 14px;
-  }
-  .service-price__cta {
-    font-size: 13px;
-    padding: 16px 20px;
   }
 }
 .articles {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
+  padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px);
 }
 .articles__wrapper {
   width: 100%;
-  max-width: 1380px;
+  max-width: min(1380px, 95vw);
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: clamp(24px, 3vw, 30px);
 }
 .articles__nav-container {
   display: none;
@@ -3862,7 +2837,7 @@ section.container_section:has(.doctors-cards) {
   text-align: center;
 }
 .articles__header h1 {
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(24px, 4vw, 48px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3880,15 +2855,15 @@ section.container_section:has(.doctors-cards) {
   top: 65%;
   transform: translateY(-50%);
   border: none;
-  width: 54px;
-  height: 54px;
+  width: clamp(40px, 5vw, 54px);
+  height: clamp(40px, 5vw, 54px);
   border-radius: 50%;
   background: #5B4CD8;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 24px;
+  font-size: clamp(18px, 2.5vw, 24px);
   cursor: pointer;
   box-shadow: 0 18px 25px rgba(96, 77, 255, 0.35);
   transition: transform 0.2s ease;
@@ -3905,15 +2880,15 @@ section.container_section:has(.doctors-cards) {
   transform: translateY(-1px);
 }
 .articles__control--prev {
-  left: -27px;
+  left: clamp(-30px, -2.5vw, -27px);
 }
 .articles__control--next {
-  right: -27px;
+  right: clamp(-30px, -2.5vw, -27px);
 }
 
 .article-card {
   background: white;
-  border-radius: 28px;
+  border-radius: clamp(24px, 3vw, 30px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -3921,7 +2896,7 @@ section.container_section:has(.doctors-cards) {
 }
 .article-card__image {
   position: relative;
-  height: 200px;
+  height: clamp(160px, 20vw, 200px);
   background-image: url("/wp-content/themes/narcology/assets/images/header_icons/Banner.png");
   background-size: cover;
   background-position: center;
@@ -3931,13 +2906,13 @@ section.container_section:has(.doctors-cards) {
 }
 .article-card__tag {
   position: absolute;
-  left: 24px;
-  bottom: -18px;
-  padding: 8px 18px;
+  left: clamp(18px, 2.5vw, 24px);
+  bottom: clamp(-20px, -1.8vw, -18px);
+  padding: clamp(6px, 0.8vw, 8px) clamp(14px, 1.8vw, 18px);
   background: #FFE073;
   border-radius: 999px;
   text-transform: uppercase;
-  font-size: 14px;
+  font-size: clamp(16px, 1.6vw, 18px);
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #000000;
@@ -3946,31 +2921,31 @@ section.container_section:has(.doctors-cards) {
   background: #FFE073;
 }
 .article-card__body {
-  padding: 32px 28px 36px;
+  padding: clamp(24px, 3vw, 30px) clamp(22px, 2.8vw, 28px) clamp(28px, 3.5vw, 36px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(12px, 1.5vw, 16px);
   flex: 1;
 }
 .article-card__title {
-  font-size: 22px;
+  font-size: clamp(16px, 2.2vw, 22px);
   font-weight: 600;
   margin: 0;
 }
 .article-card__excerpt {
-  font-size: 16px;
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.5;
   color: #414141;
   margin: 0;
 }
 .article-card__cta {
   margin-top: auto;
-  border: 2px solid #5B4CD8;
-  border-radius: 12px;
+  border: clamp(1.5px, 0.2vw, 2px) solid #5B4CD8;
+  border-radius: clamp(10px, 1.2vw, 12px);
   background: transparent;
   color: #5B4CD8;
   font-weight: 600;
-  padding: 14px 22px;
+  padding: clamp(12px, 1.4vw, 14px) clamp(18px, 2.2vw, 22px);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -3982,27 +2957,33 @@ section.container_section:has(.doctors-cards) {
   transform: translateY(-2px);
 }
 
-@media (max-width: 1200px) {
-  .articles__control {
-    display: none;
-  }
-}
 @media (max-width: 768px) {
   .articles {
-    padding-top: 60px;
+    padding: clamp(20px, 3vw, 30px) clamp(10px, 1.5vw, 12px);
+    box-sizing: border-box;
   }
   .articles__wrapper {
     gap: 0px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .articles__header {
     text-align: left;
     padding: 0;
   }
-  .articles__header h1 {
-    font-size: 30px;
-  }
   .articles .articlesSwiper {
     overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .articles .articlesSwiper .swiper-slide {
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .articles__control {
     display: none !important;
@@ -4011,8 +2992,8 @@ section.container_section:has(.doctors-cards) {
     display: flex !important;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    margin-top: 30px;
+    gap: clamp(15px, 2vw, 20px);
+    margin-top: clamp(20px, 3vw, 30px);
     width: 100%;
   }
   .articles__nav-container .articles__control {
@@ -4022,8 +3003,8 @@ section.container_section:has(.doctors-cards) {
     left: auto !important;
     right: auto !important;
     display: flex !important;
-    width: 50px;
-    height: 50px;
+    width: clamp(40px, 5vw, 50px);
+    height: clamp(40px, 5vw, 50px);
     margin: 0;
     border-radius: 50%;
     background: #5B4CD8;
@@ -4039,14 +3020,8 @@ section.container_section:has(.doctors-cards) {
   }
   .articles__nav-container .articles__control span {
     transform: none;
-    font-size: 20px;
     color: #fff;
   }
-  .articlesSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
   .article-card {
     min-width: 100%;
     max-width: 100%;
@@ -4054,72 +3029,10 @@ section.container_section:has(.doctors-cards) {
     box-sizing: border-box;
   }
   .article-card__body {
-    padding: 32px 28px 36px;
-  }
-  .article-card__title {
-    font-size: 22px;
-  }
-  .article-card__excerpt {
-    font-size: 16px;
-  }
-}
-@media (min-width: 481px) and (max-width: 600px) {
-  .articles .articlesSwiper {
-    overflow: hidden;
-  }
-  .articles .articlesSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .article-card {
-    min-width: 100%;
-    max-width: 100%;
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-@media (max-width: 480px) {
-  .articles {
-    padding: 30px 12px;
-    box-sizing: border-box;
-  }
-  .articles__wrapper {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .articles .articlesSwiper {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-  }
-  .articles .articlesSwiper .swiper-slide {
-    width: 100% !important;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .article-card {
-    min-width: auto;
-    max-width: 100%;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .article-card__body {
-    padding: 20px 18px 24px;
-  }
-  .article-card__title {
-    font-size: 18px;
-  }
-  .article-card__excerpt {
-    font-size: 14px;
+    padding: clamp(16px, 2vw, 20px) clamp(14px, 1.8vw, 18px) clamp(20px, 2.5vw, 24px);
   }
   .article-card__cta {
-    font-size: 13px;
-    padding: 12px 18px;
+    padding: clamp(10px, 1.2vw, 12px) clamp(16px, 1.8vw, 18px);
   }
 }
 .page-404 {
@@ -4864,13 +3777,13 @@ section.container_section:has(.doctors-cards) {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 .we-offer .offer-cards-img .offer-cards .offer-cards-grid .offer-card .offer-card-text {
-  font-size: clamp(14px, 1.2vw, 18px);
+  font-size: clamp(16px, 1.6vw, 18px);
   font-weight: 500;
   margin: 0;
   margin-top: 10px;
 }
 .we-offer .offer-cards-img .offer-cards .postscript {
-  font-size: clamp(13px, 1.1vw, 16px);
+  font-size: clamp(16px, 1.6vw, 18px);
   color: #414141;
 }
 .we-offer .offer-cards-img .offer-cards .price-card {
@@ -4885,11 +3798,11 @@ section.container_section:has(.doctors-cards) {
 }
 .we-offer .offer-cards-img .offer-cards .price-card .price-card-text .price-card-title {
   color: #5B4CD8;
-  font-size: clamp(14px, 2vw, 30px);
+  font-size: clamp(16px, 2vw, 30px);
   margin: 0;
 }
 .we-offer .offer-cards-img .offer-cards .price-card .price-card-text .price-card-desc {
-  font-size: clamp(12px, 1.2vw, 18px);
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.4;
   max-width: 700px;
   margin: 18px 0px 0px;
@@ -5483,7 +4396,7 @@ section.container_section:has(.doctors-cards) {
 }
 .pricing__subtitle {
   margin: 0;
-  font-size: clamp(18px, 1.3vw, 20px);
+  font-size: clamp(18px, 2vw, 20px);
   line-height: 1.35;
   color: #414141;
 }
@@ -5521,14 +4434,14 @@ section.container_section:has(.doctors-cards) {
 }
 .pricing-item__name {
   order: 1;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(16px, 1.6vw, 18px);
   color: #5B4CD8;
 }
 .pricing-item__price {
   order: 3;
   margin-left: auto;
   font-weight: 600;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(16px, 1.6vw, 18px);
   color: #000000;
 }
 .pricing-item__price--free {
@@ -5579,7 +4492,7 @@ section.container_section:has(.doctors-cards) {
   margin-bottom: 20px;
 }
 .main-doctor .main-doctor-text .main-doctor-p {
-  font-size: clamp(14px, 1.8vw, 26px);
+  font-size: clamp(16px, 1.8vw, 26px);
   color: #414141;
   font-weight: 600;
   max-width: 620px;
@@ -5624,7 +4537,7 @@ section.container_section:has(.doctors-cards) {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   padding: 8px 18px;
-  font-size: clamp(14px, 1.6vw, 24px);
+  font-size: clamp(16px, 1.6vw, 24px);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -5703,7 +4616,7 @@ section.container_section:has(.doctors-cards) {
   margin: 0;
 }
 .cat-quote .cat-quote-container .cat-quote-text {
-  font-size: clamp(10px, 1.7vw, 24px);
+  font-size: clamp(16px, 1.7vw, 24px);
   font-weight: 600;
 }
 .cat-quote .cat-quote-container .cat-quote-btn {
@@ -5778,6 +4691,7 @@ body {
 .site-main .container {
   margin: 0 auto;
   width: 100%;
+  padding: 0;
   box-sizing: border-box;
 }
 .site-main .container .container-section .steps-help-title-subtitle {
@@ -5786,14 +4700,14 @@ body {
 }
 
 section.container_section {
-  padding-top: 100px;
+  padding-top: clamp(60px, 6.25vw, 100px);
   padding-bottom: 0px;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: clamp(15px, 2vw, 20px);
+  padding-right: clamp(15px, 2vw, 20px);
 }
 
 .section-title-h2 {
-  font-size: 40px;
+  font-size: clamp(27px, 2.3vw, 40px);
   font-weight: 700;
   margin: 0;
   text-transform: uppercase;
@@ -5809,7 +4723,7 @@ section.container_section {
 }
 
 .breadcrumbs {
-  font-size: 16px;
+  font-size: clamp(14px, 1.6vw, 16px);
   margin: 20px 0 25px;
   color: #777;
   margin: 0 auto;
@@ -5829,27 +4743,11 @@ section.container_section {
   font-weight: 600;
 }
 
-@media (max-width: 1024px) {
-  section.container_section {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .section-title-h2 {
-    font-size: 28px;
-  }
-}
 @media (max-width: 768px) {
   .site-main .container {
     padding: 0;
   }
-  section.container_section {
-    padding-top: 60px;
-    padding-bottom: 0px;
-    padding-left: 15px;
-    padding-right: 15px;
-  }
   .section-title-h2 {
-    font-size: 30px;
     text-align: center;
   }
   .section-title-h2.background_color {
@@ -5858,4 +4756,4 @@ section.container_section {
   }
 }
 
-/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_steps_help.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_doctors.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_guarantees.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_sertificates.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_section_form.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_services_price.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_articles.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_page_404.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_alcogolizm_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_reasons.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_call_now.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_we_offer.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_alc_addiction.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_catalog_banner.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_healthy.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_therapy.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_price_therapy.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_cat_main_doctor.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/_components/_cat_quote.scss%22,%22file:///C:/OSPanel/domains/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22;AAGI;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBCjDb;EDkDa;EACA;EACA;;AAIA;EACI;;AAEJ;EACI;;AAEJ;EACI;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAIR;EACI;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA,OC9GjB;ED+GiB;;AAIR;EACI;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,YACI;EAEJ;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAIA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAIR;EACI,OCpKb;EDqKa;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBC/JH;EDgKG,OClLR;EDmLQ;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAKZ;EACI;EACA;;AAKZ;EACI;EACA;EACA,YC1NE;ED2NF,OC3OJ;ED4OI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,OCtPT;EDuPS;EACA;EACA;EACA;;AAMZ;EAEQ;IACI;IACA;;EAGI;IACI;;EAIR;IACI;;EAGI;IACI;;EAGJ;IACI;;EAMhB;IACI;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAEA;IACI;;EAMA;IACI;;EAIR;IACI;;EAIR;IACI;IACA;;EAIR;IACI;IACA;IACA;;EAEA;IACI;;;AAMhB;EAEQ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA,kBC5WN;ID6WM;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA,kBC5YjB;ID6YiB;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;;EAIA;IACI;IACA;IACA;;EAEJ;IACI;;EAEJ;IACI;IACA;IACA;IACA;;EAKZ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YC5bZ;ID6bY;IACA;IACA;IACA;IACA;IACA;IAEA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAIA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,OCzhBzB;ID0hByB;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAIA;IACI;;EAKZ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;IACA;IACA,OCvjB7B;;ED8jBS;IACI;IACA;;EAKZ;IACI;;EAGJ;IACI;;;AAKZ;EAEQ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA,kBCznBN;ID0nBM;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA,kBCzpBjB;ID0pBiB;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;;EAIA;IACI;IACA;IACA;;EAEJ;IACI;;EAEJ;IACI;IACA;IACA;IACA;;EAKZ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA,YCxsBZ;IDysBY;IACA;IACA;IACA;IACA;IACA;IAEA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAIA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,OC7vBzB;ID8vByB;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAIA;IACI;;EAKZ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;IACA;IACA,OC3xB7B;;EDkyBS;IACI;IACA;IACA;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;;EAIR;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA,kBCp0Bf;IDq0Be,OCv1BpB;IDw1BoB;IACA;IACA;;EAMhB;IACI;;EAGJ;IACI;;;AAKZ;EAEQ;IACI;;EAIA;IACI;;;AAMhB;EAGY;IACI;;EAEA;IACI;;EAEA;IACI;;EAIR;IACI;;EAMR;IACI;;EAIA;IACI;;EAGJ;IACI;;EAIR;IACI;;EAEA;IACI;IACA;;EAGJ;IACI;;EAEA;IACI;;EAOZ;IACI;;;;AAMpB;EAMwB;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;AAAA;IAEI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;AAAA;IAEI;;EAIR;IACI;IACA;IACA;;;AAQ5B;EACI;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;;AEx/BZ;EACI;;AAEA;EACI,YDgBS;ECfT,ODND;ECOC;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD9BjB;EC+BiB;;AAGJ;EACI;EACA;EACA,ODrCjB;ECsCiB;EACA;;AAGJ;EACI;EACA;EACA,OD7CjB;EC8CiB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODtDjB;ECuDiB;;AAEA;EACI;;AAIR;EACI;EACA,ODhEjB;ECiEiB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFrB;ECiFqB;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,OD3FjB;EC4FiB;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODtGrB;ECuGqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,OD9IrB;EC+IqB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDnKpB;ECoKoB;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAOpB;EACI,YD1MT;EC2MS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7NrB;EC8NqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODzOzB;EC0OyB;EACA,YDlOpB;ECmOoB;;AAIR;EACI;EACA;EACA,ODnPrB;ECoPqB;;AAGR;EACI,YDhPT;ECiPS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,ODlRrB;;ACqRiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,OD/SjB;ECgTiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODtUrB;ECuUqB;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD1VR;EC2VQ;EACA;;AAGJ;EACI;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODlYjB;ECmYiB;EACA;EACA;;AAOpB;EACI,YDrYO;ECsYP,OD7YA;EC8YA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODzZR;EC0ZQ,kBDzZR;EC0ZQ;;AAEA;EACI;EACA;EACA,ODhaZ;ECiaY;EACA;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODhbT;ECibS;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,OD1bT;EC2bS;EACA;;AAEA;EACI;EACA;EACA;;;AAOpB;EAIgB;IACI;IACA;;EAEA;IACI;;EAEJ;IACI;;EAEJ;IACI;;EAEJ;IACI;;EAKJ;IACI;IACA;;EAOZ;IACI;;EAEA;AAAA;IAEI;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAEA;IACI;;EAKZ;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YD7gBvB;IC8gBuB;;EAUxB;IACI;;EAEA;IACI;IACA;;EAGJ;AAAA;IAEI;IACA;IACA;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAEA;IACI;;EAGI;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAIA;IACI;;EASpB;IACI;;EAEA;IACI;IACA;;EAGJ;AAAA;IAEI;;;AC1mBpB;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OFtBA;EEuBA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,kBFhBK;EEiBL;EACA,OFpCA;EEqCA;EACA;EACA;EACA;;;AAGR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBF5DA;EE6DA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OF3ET;;;AEiFP;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAGJ;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OF7GA;;;AEiHR;EACI;AAAA;IAEI;IACA;IACA;IACA;IACA;;;AAMA;EACI;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAIA;IACI;;EAIR;IACI;;;AAIR;EACI;IACI;IACA;;EAGJ;IACI;IACA;IACA;;;AAIR;EACI;IACI;IACA;;EAGJ;IACI;IACA;IACA;;;AAIR;EACI;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAGJ;IACI;IACA;;EAEA;IACI;;EAEA;IACI;;;AAMhB;EACI;IACI;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;;AAIR;EACI;IACI;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;;AAIR;EACI;IACI;;EAGJ;IACI;;;AAIR;EACI;IACI;;EAGJ;IACI;;;AAIR;EACI;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;;AAIR;EACI;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;;;AC/XhB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EAPJ;IAQQ;IACA;IACA;IACA;;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH/DhB;EGgEgB;;AAGJ;EACI;EACA;;AAQxB;EAEQ;IACI;IACA;;EACA;IACI;IACA;;EAQQ;IACI;IACA;;EAIR;IACI;;EAIR;IACI;IACA;;EAKI;IACI;;EAEJ;IACI;;;AAS5B;EAEQ;IACI;IACA;;EACA;IACI;IACA;;EAQQ;IACI;IACA;;EAIR;IACI;;EAIR;IACI;IACA;;EAKI;IACI;;EAEJ;IACI;;;AAS5B;EAEQ;IACI;IACA;;EAEA;IACI;;EAEA;IACI;IACA;;EAOI;IACI;;EAIR;IACI;;EAIA;IACI;;EAEA;IACI;;EAGJ;IACI;;;AAUhC;EACI;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAGI;IACI;IACA;;EAIR;IACI;IACA;IACA;;EAIR;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAGJ;IACI;;EAEA;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;IACA;IACA,YHjTxB;;EGoToB;IACI;IACA;;;AAUhC;EACI;IACI;;EAEA;IACI;;EAEA;IACI;;EAGI;IACI;IACA;IACA;;EAEA;IACI;;EAIR;IACI;IACA;;EAGJ;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;;;;AC7WhC;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJdR;EIeQ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJLP;EIMO;EACA;EACA,OJ1BZ;;AI4BY;EACI;;AAIR;EACI;EACA;EACA;EACA;EACA;;AAII;EACI;;AAIR;EACI,OJjDjB;EIkDiB;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ9DrB;EI+DqB;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OJtDnB;EIuDmB;;AAGJ;EACI;;AAKZ;EACI,OJpFjB;EIqFiB;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJ/FhB;EIgGgB;EACA;;AAGJ;EACI,OJrGhB;EIsGgB;EACA;;AAIR;EACI;EACA;EACA,kBJtHhB;EIuHgB;EACA;EACA,OJvGX;EIwGW;EACA;EACA;EACA;EACA;EACA;EACA;;AAOpB;EAEQ;IACI;;;AAKZ;EAEQ;IACI;;EAIQ;IACI;IACA;;EAIR;IACI;IACA;;EAIA;IACI;;EAIA;IACI;IACA;;EAGJ;IACI;;EAIR;IACI;IACA;;;AAQxB;EAEQ;IACI;;;AAMZ;EACI;IACI;;EAEA;IACI;IACA;IACA;;EAEA;IACI;;EAEA;IACI;;EAEA;IACI;;EAIR;IACI;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;;;AAS5B;EACI;IACI;;EAEA;IACI;IACA;IACA;;EAGI;IACI;;EAEA;IACI;;EAIR;IACI;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;;EAIR;IACI;IACA;;;;AC/Q5B;EACI;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,OLbL;EKcK;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAXJ;IAYQ;IACA;IACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OLhDT;EKiDS;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,OL/Eb;EKgFa;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBL3EP;EK4EO;;AAIR;EACI;EACA,kBLlFH;EKmFG;EACA;EACA,OLvGR;EKwGQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;IACI;IACA;IACA;IACA;;;AAIR;EAEQ;IACI;;EAIR;IACI;;EAGI;IACI;;EAIA;IACI;;EAIR;IACI;IACA;;;AAMhB;EA7JJ;IA8JQ;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAIR;IACI;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;;AAMhB;EA9PJ;IA+PQ;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;;EAIR;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAIR;IACI;IACA;;EAGJ;IACI;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;;;AC1UhB;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ONVL;EMWK;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EATJ;IAUQ;;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EAPJ;IAQQ;;EAEA;IACI;IACA;IACA;;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;;AAGJ;EACI,kBNtER;EMuEQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA,ONhGb;EMiGa;EACA;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;;AAGI;EADJ;IAEQ;IACA;IACA;;;AAEJ;EANJ;IAOQ;IACA;IACA;;;AAIR;EAnBJ;IAoBQ;IACA;IACA;;;AAGJ;EAzBJ;IA0BQ;IACA;IACA;IACA;IACA;;;AAGJ;EACI,kBN1IR;EM2IQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAdJ;IAeQ;IACA;IACA;IACA;;;AAGJ;EArBJ;IAsBQ;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA,ONjLb;EMkLa;EACA;;AAMR;EACI;EACA;EACA;;AAIR;EACI;;AAGJ;EACI;;AAIR;EACI;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAKJ;IACI;IACA;IACA;;;AAMhB;EApOJ;IAqOQ;;EAEA;IACI;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IASI;IACA;IACA;;;AAVA;EADJ;IAEQ;IACA;;;AAEJ;EALJ;IAMQ;IACA;;;AApDpB;EA2DY;IACI;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;;EACA;IACI;IACA;IACA;IACA;;EAEJ;IACI;IACA;IACA;;EAbR;IAeI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;;EAKZ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YNxVP;IMyVO;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAKZ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;;AAMhB;EAEQ;IACI;;;AAKZ;EA3ZJ;IA4ZQ;;EAGI;IACI;IACA;IACA;;EAIR;IACI;;EAGI;IACI;IACA;IACA;;EAKJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;;EAKZ;IACI;;;AAKZ;EAEQ;IACI;;EAEA;IACI;IACA;IACA;;EAKZ;IACI;IACA;IACA;IACA;;;;AC5dZ;EACI;EACA;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EARJ;IASQ;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA,YACI;EAEJ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AACA;EACI;;AAIR;EACI;;AAKZ;EA7DJ;IA8DQ;;EAGI;IACI;;;AAKZ;EACI;IACI;;EAGI;IACI;;;AAMhB;EACI;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAEA;IACI;IACA;;;AAMhB;EACI;IACI;;EAGI;IACI;;;AAMhB;EACI;IACI;;EAGI;IACI;;;;AC/HpB;EACI;;AAEA;EACI;EACA;EACA;;AAEA;EALJ;IAMQ;IACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA,kBRlBJ;EQmBI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EAdJ;IAeQ;IACA;IACA;IACA;IACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA,kBRnCN;EQoCM;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,OR9CX;EQ+CW,QR/CX;;AQmDG;EACI,ORvEb;EQwEa;EACA;EACA;EACA;EACA;EACA;;AAMhB;EAlFJ;IAmFQ;;EACA;IACI;;EAEA;IACI;IACA;IACA;;EAGI;IACI;;EAMR;IACI;IACA;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;IACA;IACA;;EAGI;IACI;IACA;;EAEA;IACI;IACA;;EAIR;IACI;;EAMR;IACI;IACA;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;;EAEA;IACI;IACA;;EAIR;IACI;;EAMR;IACI;IACA;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;;EAEA;IACI;IACA;;EAIR;IACI;;EAMR;IACI;IACA;;;AAMhB;EACI;IACI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,kBRvQR;;EQyQQ;IACI;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;IACA;;EAIR;IACI;IACA;IACA;;;AAOpB;EAIgB;IACI;;EAEA;IACI;IACA;;EAEA;IACI;IACA;;EAIR;IACI;;;;ACjU5B;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;IACI;;EAGI;IACI;IACA;;;AAMhB;EACI;IACI;;;AAIR;EAGY;IACI;;;AAMhB;EA1FJ;IA2FQ;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;;AAMhB;EAxHJ;IAyHQ;IACA;;EAGI;IACI;;EAIA;IACI;IACA;;;;ACpIpB;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA,YVnBJ;EUoBI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OVnCT;EUoCS;;AAGJ;EACI;EACA;EACA;EACA;EACA,OV5CT;;AU+CK;EACI;EACA;EACA;EACA;EACA;;AAGA;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVhFL;EUiFK,OV/ET;EUgFS;EACA;EACA;EACA,YACI;EAGJ;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,OV9GhB;EU+GgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;AAAA;EAEI;EACA;EACA;EACA;EACA;EACA,OVpIjB;EUqIiB;EACA;EACA;EACA;;AAEA;AAAA;EACI,OVlIhB;;AUuII;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVpIP;EUqIO,OVvJZ;EUwJY;EACA,YACI;EAGJ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBVlJX;;AUqJO;EACI;EACA,kBVvJX;;AU4JD;EACI;EACA;EACA,OVlLT;EUmLS;EACA;;AAEA;EACI;EACA,OVxLb;;AU2LS;EACI,OV5Lb;EU6La;EACA;EACA;;AAEA;EACI,OVlMjB;;AUyMH;EAxMJ;IAyMQ;IACA;;EAGI;IACI;IACA;;EAEA;IACI;;;AAMhB;EAxNJ;IAyNQ;IACA;;EAGI;IACI;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;IACA;;EAEA;AAAA;IAEI;IACA;;EAGJ;IACI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;;AAOpB;EAjQJ;IAkQQ;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;;EAEA;AAAA;IAEI;;EAGJ;IACI;IACA;IACA;IACA;;EAEA;AAAA;IAEI;;EAIR;IACI;IACA;;EAIR;IACI;;;;AChTpB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI,YXtBA;EWuBA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA,YXzCO;;AW4CX;EACI;EACA;EACA,OX7CG;EW8CH;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,YX9CK;EW+CL,OXjEA;EWkEA;EACA;EACA;EACA;EACA;EACA,YACI;EAEJ;;AAEA;EACI;EACA;;AAKJ;EACI;EACA;EACA;EACA;;;AAKZ;EACI;IACI;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAGJ;IACI;;;AAKZ;EACI;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;;AC/NZ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,YZ7BK;EY8BL;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAGJ;EACI;;;AAKZ;EACI,YZlFI;EYmFJ;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;EACA,YZzFM;EY0FN;EACA;EACA;EACA;EACA;EACA,OZjHD;;AYmHC;EACI,YZlGE;;AYsGV;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA,OZ/HG;EYgIH;;AAGJ;EACI;EACA;EACA;EACA;EACA,OZ/HK;EYgIL;EACA;EACA;EACA;EACA;EACA,YACI;;AAIJ;EACI,YZ3IC;EY4ID,OZ9JJ;EY+JI;;;AAKZ;EAEQ;IACI;;;AAKZ;EACI;IACI;;EAEA;IACI;;EAGJ;IACI;IACA;;EAEA;IACI;;EAIR;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YZtMH;IYuMG;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAOZ;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;;;AAKZ;EAEQ;IACI;;EAEA;IACI;IACA;IACA;;EAKZ;IACI;IACA;IACA;IACA;;;AAIR;EACI;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAKZ;IACI;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;;AC9UZ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ObQK;;AaLT;EACI;EACA,ObNG;EaOH;EACA;;AAEA;EACI;EACA,ObHC;;;AclBb;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACI;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,Od7BJ;Ec8BI;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA,OdpCN;EcqCM;;AAGJ;EACI;EACA;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBdhFR;EciFQ;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,Od9FjB;Ec+FiB;EACA;EACA;;AAGJ;EACI;EACA;;AAOpB;EACI;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA,YdvHJ;EcwHI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OdxIT;EcyIS;;AAGA;EACA;EACA;EACA;EACA;EACA,OdjJT;;AcoJK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,kBd/JL;EcgKK,Od9JT;Ec+JS;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,Od/KhB;EcgLgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OdpMjB;EcqMiB;EACA;EACA;;AAEA;EACI,OdjMhB;;AcsMI;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBdnMP;EcoMO,OdtNZ;EcuNY;EACA;EACA;EACA;;AAEA;EACI,kBd3MX;;Ac8MO;EACI;EACA,kBdhNX;;AcqND;EACQ;EACA;EACA,Od3Ob;Ec4Oa;EACA;;AAEA;EACI;EACA,OdjPjB;;AcoPa;EACI,OdrPjB;EcsPiB;EACA;EACA;;AAEA;EACA,Od3PjB;;;AcmQP;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAIJ;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,OdhSE;;;AcySJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;EASF;IACE;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IAEA;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IAEA;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;;AAKJ;EACE;IACE;;;AAIJ;EAEE;IACE;;;AAIJ;EACE;IACE;IACA;IACA;IACA;;EAGF;IACE;IACA;;EAGF;IACE;;;;AAMR;EAEI;IACE;;EAEE;IACE;;;AAOV;EAEI;IACE;;EAGE;IACE;IACA;IACA;;EAIJ;IACE;;EAII;IACE;;;AASd;EAGM;IACE;IACA;;EAII;IACE;;;AASd;EAGM;IACE;;EAIA;IACE;;EAIJ;IACE;IACA;IACA;IACA;;;AAMR;EAKQ;IACE;IACA;;EAGF;IACE;IACA;;EAIA;IACE;;EAGF;IACE;;;AAQZ;EAIQ;IACE;IACA;;EAGF;IACE;;EAIA;IACE;;EAGF;IACE;;EAKN;IACE;;EACA;IACE;IACA;;;AAOV;EAEI;IACE;;EAEA;IACE;;EACA;IACE;;EAKN;IACE;IACA;;EACA;IACE;;EACA;IACE;;;AAOV;EACE;IACE;;EAGE;IACE;;EAGF;IACE;;EAGJ;IACE;;;ACpkBN;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAKA;EACI;EACA;EACA;;AAEA;EACI;;AAMhB;EACI;EACA;EACA;;AAEA;EACI;EACA,kBflDR;EemDQ;EACA;EACA;;AAGA;EACI;EACA;EACA;;AACA;EACI,OfpDb;EeqDa;;AAGJ;EACI,OfzDb;Ee0Da;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,Of5FrB;;Ae+FiB;EACI;EACA;EACA,OfxFjB;;;AeiGX;EACI;IACI;;EAEI;IACI;;EAEA;AAAA;IAEI;;EAIA;IACI;;;AAQxB;EAGY;IACI;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;;AAMhB;EAEQ;IACI;;EAEA;IACI;IACA;;EAIR;IACI;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;;;AAMhB;EAEQ;IACI;;EAIA;IACI;;EAIR;IACI;;EAGJ;IACI;;;AC1MZ;EACI;EACA;;AAGA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,OhB1BJ;EgB2BI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OhBjCF;EgBkCE;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBhB3CH;EgB4CG,OhB9DR;EgB+DQ;EACA;EACA;;;AAMhB;EAEQ;IACI;;;AAKZ;EAKoB;IACI;IACA;IACA;;EAIR;IACI;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAII;IACI;IACA;IACA;;EAIR;IACI;;;ACrHpB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAII;EACI;EACA;EACA;;AAEA;EACI,kBjBpBZ;EiBqBY;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKZ;EACI;EACA,OjB3BL;;AiB8BC;EACI;EACA;EACA;EACA;EACA;EACA,kBjB7CR;EiB8CQ;EACA;;AAGI;EACI,OjBjCX;EiBkCW;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAKZ;EACI;EACA;;;AAMZ;EAEQ;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAIA;IACI;;EAGI;IACI;IACA;;;AC9F5B;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA,OlBjCO;EkBkCP;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EAEA;EACA;;AAEA;EACE,kBlB7CO;EkB8CP,OlBhEE;EkBiEF;EACA;;AAGF;EACE;EACA,OlBrDO;EkBsDP;EACA;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;;;AAIJ;EACE;IACE;;EAGF;IACE;;;;ACrHN;EACI;EACA,kBnBkBa;EmBjBb;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA,kBnBtBA;EmBuBA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAGJ;AAAA;EAEI;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA,YnB3EJ;EmB4EI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OnB5FT;EmB6FS;;AAGA;EACA;EACA;EACA;EACA;EACA,OnBrGT;;AmBwGK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,kBnBnHL;EmBoHK,OnBlHT;EmBmHS;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OnBnIhB;EmBoIgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OnBxJjB;EmByJiB;EACA;EACA;;AAEA;EACI,OnBrJhB;;AmB0JI;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBnBvJP;EmBwJO,OnB1KZ;EmB2KY;EACA;EACA;EACA;;AAEA;EACI,kBnB/JX;;AmBkKO;EACI;EACA,kBnBpKX;;AmByKD;EACQ;EACA;EACA,OnB/Lb;EmBgMa;EACA;;AAEA;EACI;EACA,OnBrMjB;;AmBwMa;EACI,OnBzMjB;EmB0MiB;EACA;EACA;;AAEA;EACA,OnB/MjB;;;AmBuNP;EAEQ;IACI;;;AAKZ;EAEQ;IACI;;;AAKZ;EAEQ;IACI;IACA;;EACA;IACI;;EACA;IACA;;;AAOhB;EAEQ;IACI;;EAGA;IACI;;EAGJ;IACI;;EAGJ;IACA;;;AAMZ;EAGY;IACI;IACA;IACA;;;AAOhB;EAGY;IACI;IACA;IACA;IACA;;;AAMhB;EACI;IACI;;EAEI;IACI;IACA;IACA;IACA;;;AAMhB;EACI;IACI;IACA;;EAEA;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA,OnB/SH;;EmBkTD;IACI;IACA;IACA;IACA;IACA,OnB1UT;ImB2US;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAIR;IACI;IACA;;;ACxVZ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;;AAIR;EACI;EACA;EACA;EACA;;;AAKZ;EAEQ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;;AAKZ;EAGY;IACI;IACA;;;AC1DhB;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,YrBbJ;EqBcI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,YrBLH;EqBMG,OrBxBR;EqByBQ;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EAOI;;AAEA;EACI,YrB9ChB;EqB+CgB,OrB7BX;EqB8BW;EACA;EACA;EACA;EACA;;AAhBR;AAmBI;;AAcR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,OrBpEP;EqBqEO;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,YrBhFH;EqBiFG,OrBnGR;EqBoGQ;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI,YrB5FH;;;AqBkGb;EAEQ;IACI;;;AAKZ;EAEQ;IACI;;;AC/HZ;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAIF;EACE;EACA;EACA;EACA;EACA;EACA,OtB5BG;;AsB+BL;EACE;EACA;EACA;EACA,OtBzBO;;AsB4BT;EACE;EACA;EACA;;AAGF;EACE;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,kBtBrDQ;EsBsDR;EACA;EACA;;AAEA;EATF;IAUI;;;AAIJ;EACE;EACA;EACA,OtBxDS;;AsB2DX;EACE;EACA;EACA;EACA;EACA,OtBnFG;;AsBqFH;EACE;EACA;EACA,OtBxFC;;AsB4FL;EA1CF;IA2CI;;EAEA;IACE;;EAGF;IACE;;;;AAKN;EACE;IACE;;EAEA;IACE;;EAGF;IACE;;EAIJ;IACE;;;ACtHJ;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAIA;EACE;EACA;EACA;;AAGF;EACE;EACA,OvBZK;EuBaL;EACA;;AACA;EACE;;AAEF;EACE;;AAIJ;EACE;EACA;EACA;EACA;;AAGE;EACI;EACA;EACA;;AAKR;EACE,YvB9BO;EuB+BP,OvBjDE;EuBkDF;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;;AAMR;EACE;EACA,YvBjFI;EuBkFJ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAIN;EAEM;IACI;;;AAKV;EACE;IACE;;;AAIJ;EAEM;IACI;IACA;;;AAKV;EAEM;IACI;;EAEA;IACI;IACA;;EAEA;IACI;IACA;;;;ACjIpB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,kBxBFS;EwBGT;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA,OxBtBC;EwBuBD;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OxBvCC;;AwB2CT;EACI;IACI;IACA;;EACA;IACI;IACA;;EAKR;IACI;IACA;;EACA;IACI;IACA;;;AAIZ;EACI;IACI;IACA;;EACA;IACI;IACA;;EAKR;IACI;IACA;;EACA;IACI;IACA;;;;ACvEhB;AAAA;EAEI;EACA;EACA;EACA,kBzBjCC;;;AyBoCL;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGI;EACI;EACA;;;AAMhB;EACI;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;;;AAKR;EACI;IACI;;;AAIR;EAEQ;IACI;;EAIR;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAGJ;IACI;IACA%22,%22file%22:%22main.css%22%7D */
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_header.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_variables.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_footer.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_main_banner.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_popular_services.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_service_clinic.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_treatment_features.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_steps_help.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_doctors.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_guarantees.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_sertificates.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_section_form.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_services_price.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_articles.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_page_404.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_alcogolizm_banner.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_reasons.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_call_now.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_we_offer.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_alc_addiction.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_catalog_banner.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_healthy.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_therapy.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_price_therapy.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_cat_main_doctor.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/_components/_cat_quote.scss%22,%22file:///C:/OSPanel/home/narcology.local/wp-content/themes/narcology/assets/scss/main.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22;AAGI;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBCjDb;EDkDa;EACA;EACA;;AAIA;EACI;;AAGJ;EACI;;AAEJ;EACI;;AAMZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAIR;EACI;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA,OChHjB;EDiHiB;;AAIR;EACI;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,YACI;EAEJ;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAIR;EACI,OC1Kb;ED2Ka;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBCrKH;EDsKG,OCxLR;EDyLQ;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EAEA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAKZ;EACI;EACA;;AAKZ;EACI;EACA;EACA,YCnOE;EDoOF,OCpPJ;EDqPI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,OC/PT;EDgQS;EACA;EACA;EACA;;AAKZ;EAEQ;IACI;IACA;;EAGI;IACI;;EAIR;IACI;;EAGI;IACI;;EAGJ;IACI;;EAMhB;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAGA;IACI;IACA;;EAIR;IACI;IACA;;EAGI;IACI;;EAIR;IACI;;EAIR;IACI;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;;EAEA;IACI;;;AAMhB;EAEQ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA,kBC9XN;ID+XM;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA,kBC9ZjB;ID+ZiB;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;;EAIA;IACI;IACA;IACA;;EAEJ;IACI;;EAEJ;IACI;IACA;IACA;IACA;;EAKZ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YC9cZ;ID+cY;IACA;IACA;IACA;IACA;IACA;IAEA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;IACA;IACA;;EAIA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,OC3iBzB;ID4iByB;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAIA;IACI;;EAKZ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;IACA;IACA,OCzkB7B;;EDglBS;IACI;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;;EAIR;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA,kBCvnBf;IDwnBe,OC1oBpB;ID2oBoB;IACA;IACA;;EAMhB;IACI;;EAGJ;IACI;;;;AAMhB;EAMwB;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;AAAA;IAEI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;AAAA;IAEI;;EAIR;IACI;IACA;IACA;;;AAS5B;EACI;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;;AEluBZ;EACI;;AAEA;EACI,YDgBS;ECfT,ODND;ECOC;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD9BjB;EC+BiB;;AAGJ;EACI;EACA;EACA,ODrCjB;ECsCiB;EACA;;AAGJ;EACI;EACA;EACA,OD7CjB;EC8CiB;;AAGJ;EACI;EACA;EACA;EACA;EACA,ODtDjB;ECuDiB;;AAEA;EACI;;AAIR;EACI;EACA,ODhEjB;ECiEiB;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA,ODhFrB;ECiFqB;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,OD3FjB;EC4FiB;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA,ODtGrB;ECuGqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAMhB;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,OD9IrB;EC+IqB;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA,YDnKpB;ECoKoB;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAOpB;EACI,YD1MT;EC2MS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OD7NrB;EC8NqB;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODzOzB;EC0OyB;EACA,YDlOpB;ECmOoB;;AAIR;EACI;EACA;EACA,ODnPrB;ECoPqB;;AAGR;EACI,YDhPT;ECiPS;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;;AAKZ;EACI;EACA;EACA,ODlRrB;;ACqRiB;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA,OD/SjB;ECgTiB;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ODtUrB;ECuUqB;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;;AAIR;EACI;;AAGJ;EACI,YD1VR;EC2VQ;EACA;;AAGJ;EACI;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,ODlYjB;ECmYiB;EACA;EACA;;AAOpB;EACI,YDrYO;ECsYP,OD7YA;EC8YA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,ODzZR;EC0ZQ,kBDzZR;EC0ZQ;;AAEA;EACI;EACA;EACA,ODhaZ;ECiaY;EACA;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,ODhbT;ECibS;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,OD1bT;EC2bS;EACA;;AAEA;EACI;EACA;EACA;;;AAOpB;EAIgB;IACI;IACA;;EAEA;IACI;;EAEJ;IACI;;EAEJ;IACI;;EAEJ;IACI;;EAKJ;IACI;IACA;;EAOZ;IACI;;EAEA;AAAA;IAEI;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAEA;IACI;;EAKZ;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YD7gBvB;IC8gBuB;;EAUxB;IACI;;EAEA;IACI;IACA;;EAGJ;AAAA;IAEI;IACA;IACA;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAEA;IACI;;EAGI;IACI;;EAGJ;IACI;;EAGJ;IACI;;EAIA;IACI;;EASpB;IACI;;EAEA;IACI;IACA;;EAGJ;AAAA;IAEI;;;AC1mBpB;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OFtBA;EEuBA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,kBFhBK;EEiBL;EACA,OFpCA;EEqCA;EACA;EACA;EACA;;;AAGR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBF/DA;EEgEA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OF9ET;;;AEoFP;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAGJ;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OFhHA;;;AEoHR;EACI;AAAA;IAEI;IACA;IACA;IACA;IACA;;EAKI;IACI;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;;ACzM5B;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAGI;EACI;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA,YH5DhB;EG6DgB;;AAGJ;EACI;EACA;;AAQxB;EAnFJ;IAoFQ;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAGI;IACI;IACA;;EAIR;IACI;IACA;;EAIR;IACI;;EAGJ;IACI;IACA;IACA;;EAGJ;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA,YHhKpB;;EGmKgB;IACI;;;;AC5K5B;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJdR;EIeQ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,kBJLP;EIMO;EACA;EACA,OJ1BZ;;AI4BY;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;;AAGI;EACI;;AAIR;EACI,OJjDjB;EIkDiB;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI,OJ9DrB;EI+DqB;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OJtDnB;EIuDmB;;AAGJ;EACI;;AAKZ;EACI,OJpFjB;EIqFiB;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,kBJ/FhB;EIgGgB;EACA;;AAGJ;EACI,OJrGhB;EIsGgB;EACA;;AAIR;EACI;EACA;EACA,kBJtHhB;EIuHgB;EACA;EACA,OJvGX;EIwGW;EACA;EACA;EACA;EACA;EACA;EACA;;AAOpB;EAEQ;IACI;;;AAKZ;EACI;IACI;;EAEA;IACI;IACA;IACA;;EAEA;IACI;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;;;;ACnK5B;EACI;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,OLbL;EKcK;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA,OL1CT;EK2CS;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI,OLzEb;EK0Ea;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,kBLrEP;EKsEO;;AAIR;EACI;EACA,kBL5EH;EK6EG;EACA;EACA,OLjGR;EKkGQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAKZ;EAlHJ;IAmHQ;IACA;IACA;;EAEA;IACI;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IAEA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAIR;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;;;AC1MhB;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA,ONVL;EMWK;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;;AAGJ;EACI,kBNxDR;EMyDQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA,ONlFb;EMmFa;EACA;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;;AAEA;EACI,kBNjGR;EMkGQ;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA,ONtHb;EMuHa;EACA;;AAMR;EACI;EACA;EACA;;AAIR;EACI;;AAGJ;EACI;;AAIR;EACI;IACI;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAKJ;IACI;IACA;IACA;;EAIR;IACI;;;AAKZ;EACI;IACI;;EAEA;IACI;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;;EAKZ;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YN/RP;IMgSO;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;;EAKZ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;;;ACnVpB;EACI;EACA;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA,YACI;EAEJ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AACA;EACI;;AAIR;EACI;;AAKZ;EAzDJ;IA0DQ;;EAGI;IACI;;;AAKZ;EAnEJ;IAoEQ;IACA;;EAEA;IACI;IACA;IACA;;EAEA;IACI;IACA;;;AAKZ;EAnFJ;IAoFQ;;EAGI;IACI;IACA;;;AAKZ;EA9FJ;IA+FQ;;EAGI;IACI;IACA;;;;AC5GhB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA,kBR7BJ;EQ8BI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAGJ;EACI;EACA;EACA,kBRxCN;EQyCM;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ORnDX;EQoDW,QRpDX;;AQuDO;EACI;EACA;;AAIR;EACI,ORjFb;EQkFa;EACA;EACA;EACA;EACA;EACA;;AAMhB;EAEQ;IACI;IACA;IACA;IACA;IACA;;;AAKZ;EAxGJ;IAyGQ;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;EAIR;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,kBRvJR;;EQyJQ;IACI;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;IACA;;EAIR;IACI;IACA;;;;ACvLxB;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;IACI;;EAGI;IACI;IACA;;;AAMhB;EA7EJ;IA8EQ;IACA;IACA;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;;;;ACpGpB;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA,YVrBJ;EUsBI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA,OVzCT;EU0CS;;AAGJ;EACI;EACA;EACA;EACA;EACA,OVlDT;;AUqDK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBVpFL;EUqFK,OVnFT;EUoFS;EACA;EACA;EACA;EACA,YACI;EAGJ;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,OVrHhB;EUsHgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;AAAA;EAEI;EACA;EACA;EACA;EACA;EACA,OV3IjB;EU4IiB;EACA;EACA;EACA;EACA;EACA;;AAEA;AAAA;EACI,OV3IhB;;AUgJI;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBV7IP;EU8IO,OVhKZ;EUiKY;EACA,YACI;EAGJ;EACA;EACA;EACA;EACA;;AAEA;EACI,kBV3JX;;AU8JO;EACI;EACA,kBVhKX;;AUqKD;EACI;EACA;EACA,OV3LT;EU4LS;EACA;;AAEA;EACI;EACA,OVjMb;;AUoMS;EACI,OVrMb;EUsMa;EACA;EACA;;AAEA;EACI,OV3MjB;;AUkNH;EAjNJ;IAkNQ;IACA;IACA;IACA;IACA;IACA;;EAGI;IACI;IACA;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;IACA;IACA;;EAEA;AAAA;IAEI;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;;;;AC1PxB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI,YXtBA;EWuBA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA;EACA,YXzCO;;AW4CX;EACI;EACA;EACA,OX7CG;EW8CH;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,YX9CK;EW+CL,OXjEA;EWkEA;EACA;EACA;EACA;EACA;EACA,YACI;EAEJ;;AAEA;EACI;EACA;;AAKJ;EACI;EACA;EACA;EACA;;;AAKZ;EACI;IACI;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAGJ;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;;;ACtKhB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAEA;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA;;AAEA;EACI;EACA;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,YZ7BK;EY8BL;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;;AAGJ;EACI;;AAGJ;EACI;;AAGJ;EACI;;;AAKZ;EACI,YZlFI;EYmFJ;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;EACA;EACA;EACA,YZzFM;EY0FN;EACA;EACA;EACA;EACA;EACA,OZjHD;;AYmHC;EACI,YZlGE;;AYsGV;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA,OZ/HG;EYgIH;;AAGJ;EACI;EACA;EACA;EACA;EACA,OZ/HK;EYgIL;EACA;EACA;EACA;EACA;EACA,YACI;;AAIJ;EACI,YZ3IC;EY4ID,OZ9JJ;EY+JI;;;AAKZ;EACI;IACI;IACA;;EAEA;IACI;IACA;IACA;IACA;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;;EAIR;IACI;;EAGJ;IACI;IACA;IACA;IACA;IACA;IACA;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA;IACA,YZzMH;IY0MG;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;EAGJ;IACI;IACA;;EAMhB;IACI;IACA;IACA;IACA;;EAEA;IACI;;EAGJ;IACI;;;AC3PZ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,ObQK;;AaLT;EACI;EACA,ObNG;EaOH;EACA;;AAEA;EACI;EACA,ObHC;;;AclBb;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACE;EACA;;AAGF;EACI;EACA;EACA;;AAIJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,Od7BJ;Ec8BI;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;;AAEA;EACI;EACA;EACA,OdpCN;EcqCM;;AAGJ;EACI;EACA;;AAKZ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,kBdhFR;EciFQ;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,Od9FjB;Ec+FiB;EACA;EACA;;AAGJ;EACI;EACA;;AAOpB;EACI;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA,YdvHJ;EcwHI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OdxIT;EcyIS;;AAGA;EACA;EACA;EACA;EACA;EACA,OdjJT;;AcoJK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,kBd/JL;EcgKK,Od9JT;Ec+JS;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,Od/KhB;EcgLgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OdpMjB;EcqMiB;EACA;EACA;;AAEA;EACI,OdjMhB;;AcsMI;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBdnMP;EcoMO,OdtNZ;EcuNY;EACA;EACA;EACA;;AAEA;EACI,kBd3MX;;Ac8MO;EACI;EACA,kBdhNX;;AcqND;EACQ;EACA;EACA,Od3Ob;Ec4Oa;EACA;;AAEA;EACI;EACA,OdjPjB;;AcoPa;EACI,OdrPjB;EcsPiB;EACA;EACA;;AAEA;EACA,Od3PjB;;;AcmQP;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAIJ;EACI;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,OdhSE;;;AcySJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;EASF;IACE;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IAEA;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IAEA;;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;;AAKJ;EACE;IACE;;;AAIJ;EAEE;IACE;;;AAIJ;EACE;IACE;IACA;IACA;IACA;;EAGF;IACE;IACA;;EAGF;IACE;;;;AAMR;EAEI;IACE;;EAEE;IACE;;;AAOV;EAEI;IACE;;EAGE;IACE;IACA;IACA;;EAIJ;IACE;;EAII;IACE;;;AASd;EAGM;IACE;IACA;;EAII;IACE;;;AASd;EAGM;IACE;;EAIA;IACE;;EAIJ;IACE;IACA;IACA;IACA;;;AAMR;EAKQ;IACE;IACA;;EAGF;IACE;IACA;;EAIA;IACE;;EAGF;IACE;;;AAQZ;EAIQ;IACE;IACA;;EAGF;IACE;;EAIA;IACE;;EAGF;IACE;;EAKN;IACE;;EACA;IACE;IACA;;;AAOV;EAEI;IACE;;EAEA;IACE;;EACA;IACE;;EAKN;IACE;IACA;;EACA;IACE;;EACA;IACE;;;AAOV;EACE;IACE;;EAGE;IACE;;EAGF;IACE;;EAGJ;IACE;;;ACpkBN;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAGJ;EACI;;AAKA;EACI;EACA;EACA;;AAEA;EACI;;AAMhB;EACI;EACA;EACA;;AAEA;EACI;EACA,kBflDR;EemDQ;EACA;EACA;;AAGA;EACI;EACA;EACA;;AACA;EACI,OfpDb;EeqDa;;AAGJ;EACI,OfzDb;Ee0Da;;AAIR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA,Of5FrB;;Ae+FiB;EACI;EACA;EACA,OfxFjB;;;AeiGX;EACI;IACI;;EAEI;IACI;;EAEA;AAAA;IAEI;;EAIA;IACI;;;AAQxB;EAGY;IACI;;;AAMhB;EACI;IACI;;EAEA;IACI;IACA;;EAEA;IACI;;EAGJ;IACI;IACA;;;AAMhB;EAEQ;IACI;;EAEA;IACI;IACA;;EAIR;IACI;IACA;;EAEA;IACI;IACA;;EAGJ;IACI;;;AAMhB;EAEQ;IACI;;EAIA;IACI;;EAIR;IACI;;EAGJ;IACI;;;AC1MZ;EACI;EACA;;AAGA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,OhB1BJ;EgB2BI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA,OhBjCF;EgBkCE;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBhB3CH;EgB4CG,OhB9DR;EgB+DQ;EACA;EACA;;;AAMhB;EAEQ;IACI;;;AAKZ;EAKoB;IACI;IACA;IACA;;EAIR;IACI;;;AAOpB;EAEQ;IACI;;EAEA;IACI;;EAII;IACI;IACA;IACA;;EAIR;IACI;;;ACrHpB;EACI;;AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;;AAII;EACI;EACA;EACA;;AAEA;EACI,kBjBpBZ;EiBqBY;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAKZ;EACI;EACA,OjB3BL;;AiB8BC;EACI;EACA;EACA;EACA;EACA;EACA,kBjB7CR;EiB8CQ;EACA;;AAGI;EACI,OjBjCX;EiBkCW;EACA;;AAGJ;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;;AAKZ;EACI;EACA;;;AAMZ;EAEQ;IACI;IACA;;EAEA;IACI;IACA;IACA;;EAIA;IACI;;EAGI;IACI;IACA;;;AC9F5B;EACE;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;;AAGF;EACE;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA,OlBjCO;EkBkCP;EACA;;AAGF;EACE;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EAEA;EACA;;AAEA;EACE,kBlB7CO;EkB8CP,OlBhEE;EkBiEF;EACA;;AAGF;EACE;EACA,OlBrDO;EkBsDP;EACA;;AAIJ;EACE;IACE;IACA;;EAGF;IACE;IACA;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;IACA;;EAGF;IACE;;EAGF;IACE;IACA;IACA;;;AAIJ;EACE;IACE;;EAGF;IACE;;;;ACrHN;EACI;EACA,kBnBkBa;EmBjBb;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAIR;EACI;EACA,kBnBtBA;EmBuBA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;;AAIR;EACI;EACA;EACA;EACA;;AAGJ;AAAA;EAEI;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;;AAIA;EACI;EACA,YnB3EJ;EmB4EI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA,OnB5FT;EmB6FS;;AAGA;EACA;EACA;EACA;EACA;EACA,OnBrGT;;AmBwGK;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,kBnBnHL;EmBoHK,OnBlHT;EmBmHS;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,OnBnIhB;EmBoIgB;EACA;;AAEA;EACI;;AAIR;EACI;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA,OnBxJjB;EmByJiB;EACA;EACA;;AAEA;EACI,OnBrJhB;;AmB0JI;EACI;EACA;EACA;EACA;EACA;EACA;EACA,kBnBvJP;EmBwJO,OnB1KZ;EmB2KY;EACA;EACA;EACA;;AAEA;EACI,kBnB/JX;;AmBkKO;EACI;EACA,kBnBpKX;;AmByKD;EACQ;EACA;EACA,OnB/Lb;EmBgMa;EACA;;AAEA;EACI;EACA,OnBrMjB;;AmBwMa;EACI,OnBzMjB;EmB0MiB;EACA;EACA;;AAEA;EACA,OnB/MjB;;;AmBuNP;EAEQ;IACI;;;AAKZ;EAEQ;IACI;;;AAKZ;EAEQ;IACI;IACA;;EACA;IACI;;EACA;IACA;;;AAOhB;EAEQ;IACI;;EAGA;IACI;;EAGJ;IACI;;EAGJ;IACA;;;AAMZ;EAGY;IACI;IACA;IACA;;;AAOhB;EAGY;IACI;IACA;IACA;IACA;;;AAMhB;EACI;IACI;;EAEI;IACI;IACA;IACA;IACA;;;AAMhB;EACI;IACI;IACA;;EAEA;IACI;;EAEA;IACI;IACA;IACA;IACA;IACA;IACA;IACA,OnB/SH;;EmBkTD;IACI;IACA;IACA;IACA;IACA,OnB1UT;ImB2US;IACA;;EAGJ;IACI;IACA;IACA;IACA;;EAIR;IACI;IACA;;;ACxVZ;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;;AAIR;EACI;EACA;EACA;EACA;;;AAKZ;EAEQ;IACI;;EAGJ;IACI;;EAGJ;IACI;IACA;;;AAKZ;EAGY;IACI;IACA;;;AC1DhB;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;EACA;;AAEA;EACI,YrBbJ;EqBcI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA,YrBLH;EqBMG,OrBxBR;EqByBQ;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EAOI;;AAEA;EACI,YrB9ChB;EqB+CgB,OrB7BX;EqB8BW;EACA;EACA;EACA;EACA;;AAhBR;AAmBI;;AAcR;EACI;EACA;EACA;;AAEA;EACI;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA,OrBpEP;EqBqEO;;AAIR;EACI;EACA;EACA;EACA;EACA;EACA;EACA,YrBhFH;EqBiFG,OrBnGR;EqBoGQ;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI,YrB5FH;;;AqBkGb;EAEQ;IACI;;;AAKZ;EAEQ;IACI;;;AC/HZ;EACE;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;;AAGF;EACE;EACA;EACA;EACA;;AAIF;EACE;EACA;EACA;EACA;EACA;EACA,OtB5BG;;AsB+BL;EACE;EACA;EACA;EACA,OtBzBO;;AsB4BT;EACE;EACA;EACA;;AAGF;EACE;EACA;;;AAIJ;EACE;EACA;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA,kBtBrDQ;EsBsDR;EACA;EACA;;AAEA;EATF;IAUI;;;AAIJ;EACE;EACA;EACA,OtBxDS;;AsB2DX;EACE;EACA;EACA;EACA;EACA,OtBnFG;;AsBqFH;EACE;EACA;EACA,OtBxFC;;AsB4FL;EA1CF;IA2CI;;EAEA;IACE;;EAGF;IACE;;;;AAKN;EACE;IACE;;EAEA;IACE;;EAGF;IACE;;EAIJ;IACE;;;ACtHJ;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;;AAIA;EACE;EACA;EACA;;AAGF;EACE;EACA,OvBZK;EuBaL;EACA;;AACA;EACE;;AAEF;EACE;;AAIJ;EACE;EACA;EACA;EACA;;AAGE;EACI;EACA;EACA;;AAKR;EACE,YvB9BO;EuB+BP,OvBjDE;EuBkDF;EACA;EACA;EACA;EACA;;AAEA;EACE;EACA;EACA;;AAGF;EACE;EACA;EACA;;AAEA;EACE;EACA;EACA;EACA;EACA;EACA;;AAMR;EACE;EACA,YvBjFI;EuBkFJ;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAIN;EAEM;IACI;;;AAKV;EACE;IACE;;;AAIJ;EAEM;IACI;IACA;;;AAKV;EAEM;IACI;;EAEA;IACI;IACA;;EAEA;IACI;IACA;;;;ACjIpB;EACI;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA,kBxBFS;EwBGT;EACA;EACA;EACA;;AAEA;EACI;EACA;;AAGJ;EACI;EACA;;AAGJ;EACI;EACA,OxBtBC;EwBuBD;EACA;EACA;EACA;EACA;EACA;EACA;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA,OxBvCC;;AwB2CT;EACI;IACI;IACA;;EACA;IACI;IACA;;EAKR;IACI;IACA;;EACA;IACI;IACA;;;AAIZ;EACI;IACI;IACA;;EACA;IACI;IACA;;EAKR;IACI;IACA;;EACA;IACI;IACA;;;;ACvEhB;AAAA;EAEI;EACA;EACA;EACA,kBzBjCC;;;AyBoCL;EACI;EACA;;AAEA;EACI;EACA;EAEA;EAEA;;AAGI;EACI;EACA;;;AAMhB;EACI;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;;;AAGJ;EACI;EACA;EACA;EACA;EACA;EACA;;AAEA;EACI;EACA;EACA;;AAEA;EACI;;AAIR;EACI;EACA;;;AAIR;EAEQ;IACI;;EAIR;IACI;;EAGJ;IACI;IACA%22,%22file%22:%22main.css%22%7D */

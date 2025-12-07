@@ -9,7 +9,7 @@ window.addEventListener('DOMContentLoaded', () => {
     let originalSlidesData = null;
 
     function initStepsSwiper() {
-        if (window.innerWidth >= 1024) {
+        if (window.innerWidth > 768) {
             if (stepsSwiper) {
                 stepsSwiper.destroy(true, true);
                 stepsSwiper = null;
@@ -112,14 +112,6 @@ window.addEventListener('DOMContentLoaded', () => {
                     slidesPerView: 1,
                     spaceBetween: 16,
                     centeredSlides: true,
-                    loop: false,
-                    simulateTouch: true,
-                    allowTouchMove: true,
-                },
-                600: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
-                    centeredSlides: false,
                     loop: false,
                     simulateTouch: true,
                     allowTouchMove: true,

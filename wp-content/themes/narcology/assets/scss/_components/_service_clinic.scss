@@ -1,47 +1,47 @@
 @use 'variables' as var;
-.services-clinic{
- 
+.services-clinic {
     .services-section {
-        padding: 40px 0;
-        gap: 25px;
+        padding: clamp(24px, 3vw, 40px) 0;
+        gap: clamp(15px, 2vw, 20px);
         width: 100%;
 
         .service-card-grid {
-            max-width: 1380px;
+            max-width: min(1380px, 95vw);
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
+            gap: clamp(20px, 2.5vw, 30px);
             margin: 0 auto;
+            padding: 0;
 
             .service-card {
                 background-color: var.$white;
-                border-radius: 14px;
+                border-radius: clamp(12px, 1.5vw, 14px);
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
                 border: 1px solid var.$white;
                 box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
-                
+
                 .card-header {
                     background-color: var.$purpleBase;
-                    padding: 31px 20px;
+                    padding: clamp(24px, 3vw, 30px) clamp(16px, 2vw, 20px);
                     text-align: center;
                     color: var.$white;
 
                     h2 {
                         margin: 0;
+                        font-size: clamp(24px, 2.2vw, 28px);
                     }
                 }
 
                 .card-content {
-                    padding: 20px;
+                    padding: clamp(16px, 2vw, 20px);
                     display: flex;
                     flex-direction: column;
                     flex-grow: 1;
-                    gap: 20px;
+                    gap: clamp(15px, 2vw, 20px);
 
                     .service-card-img {
-
                         img {
                             width: 100%;
                         }
@@ -49,7 +49,7 @@
 
                     .placeholder-text {
                         color: var.$text;
-                        font-size: 16px;
+                        font-size: clamp(16px, 1.6vw, 18px);
                         margin: 0;
                         text-align: center;
                     }
@@ -62,14 +62,14 @@
 
                         li {
                             color: var.$text;
-                            font-size: 16px;
+                            font-size: clamp(16px, 1.6vw, 18px);
                             line-height: 1.6;
-                            padding-left: 25px;
+                            padding-left: clamp(20px, 2.5vw, 25px);
                             position: relative;
-                            margin-bottom: 10px;
+                            margin-bottom: clamp(8px, 1vw, 10px);
 
                             &::before {
-                                content: "•";
+                                content: '•';
                                 position: absolute;
                                 left: 0;
                                 color: var.$purpleBase;
@@ -84,45 +84,45 @@
 
                     .pricing {
                         color: var.$text;
-                        font-size: 18px;
+                        font-size: clamp(16px, 1.6vw, 18px);
                         text-align: center;
                         margin: 0px;
-                        
+
                         b {
-                            font-size: 23px;
+                            font-size: clamp(18px, 2.3vw, 23px);
                         }
                     }
 
                     .video-section {
                         display: flex;
                         align-items: center;
-                        gap: 10px;
+                        gap: clamp(8px, 1vw, 10px);
                         margin: 0;
                         justify-content: center;
 
                         .video-placeholder {
-                            width: 50px;
-                            height: 50px;
+                            width: clamp(40px, 5vw, 50px);
+                            height: clamp(40px, 5vw, 50px);
                             background-color: var.$grayLight;
-                            border-radius: 4px;
+                            border-radius: clamp(3px, 0.4vw, 4px);
                             flex-shrink: 0;
                         }
 
                         .video-link {
                             color: var.$grayLight;
                             text-decoration: underline;
-                            font-size: 14px;
+                            font-size: clamp(16px, 1.6vw, 18px);
                         }
                     }
 
                     .learn-more-btn {
                         margin-top: auto;
-                        padding: 17px 22px;
+                        padding: clamp(14px, 1.7vw, 17px) clamp(18px, 2.2vw, 22px);
                         background-color: var.$white;
-                        border: 2px solid var.$purpleBase;
-                        border-radius: 4px;
+                        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                        border-radius: clamp(3px, 0.4vw, 4px);
                         color: var.$purpleBase;
-                        font-size: 14px;
+                        font-size: clamp(16px, 1.6vw, 18px);
                         font-weight: 600;
                         text-transform: uppercase;
                         letter-spacing: 0.5px;
@@ -132,146 +132,38 @@
                     }
                 }
             }
-        }   
-    }
-
-    @media (max-width: 1400px) {
-        .services-section {
-            .service-card-grid {
-                padding: 0px 16px;
-            }
         }
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1200px) {
         .services-section {
             .service-card-grid {
-                gap: 15px;
-                // grid-template-columns: repeat(3, 1fr);
-                .service-card {
-                    .card-header {
-                        h2 {
-                            font-size: 20px;
-                            margin: 5px 0px;
-                        }
-                    }
-
-                    .placeholder-text {
-                        margin: 5px 0px;
-                        font-size: 14px;
-                    }
-
-                    .card-content {
-                        .pricing {
-                            font-size: 18px;
-                        }
-
-                        .video-section {
-                            .video-placeholder  {
-                                width: 40px;
-                                height: 40px;
-                            }
-
-                            .video-link {
-                                font-size: 13px;
-                            }
-                        }
-
-                        .learn-more-btn {
-                            font-size: 12px;
-                            padding: 14px 16px;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @media (min-width: 769px) and (max-width: 915px) {
-        .services-section {
-            .service-card-grid {
-                grid-template-columns: repeat(3, 1fr);
-                
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     }
 
     @media (max-width: 768px) {
         .services-section {
-            padding: 60px 0 0 0;
+            padding: clamp(40px, 6vw, 60px) 0 0 0;
 
             .service-card-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
-                padding: 0px 15px;
+                gap: clamp(15px, 2vw, 20px);
+                padding: 0;
 
                 .service-card {
                     width: 100%;
 
                     .card-header {
-                        padding: 24px 16px;
-
-                        h2 {
-                            font-size: 18px;
-                        }
+                        padding: clamp(20px, 2.5vw, 24px) clamp(14px, 1.8vw, 16px);
                     }
 
                     .card-content {
-                        padding: 16px;
-
-                        .placeholder-text {
-                            font-size: 13px;
-                        }
-
-                        .pricing {
-                            font-size: 16px;
-
-                            b {
-                                font-size: 20px;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @media (max-width: 480px) {
-        .services-section {
-            padding: 24px 0;
-
-            .service-card-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                padding: 0px 10px;
-
-                .service-card {
-                    .card-header {
-                        padding: 20px 12px;
-
-                        h2 {
-                            font-size: 16px;
-                        }
-                    }
-
-                    .card-content {
-                        padding: 14px;
-
-                        .placeholder-text {
-                            font-size: 12px;
-                        }
-
-                        .pricing {
-                            font-size: 14px;
-
-                            b {
-                                font-size: 18px;
-                            }
-                        }
+                        padding: clamp(14px, 1.8vw, 16px);
 
                         .learn-more-btn {
-                            font-size: 11px;
-                            padding: 12px 14px;
+                            padding: clamp(10px, 1.2vw, 12px) clamp(12px, 1.4vw, 14px);
                         }
                     }
                 }
