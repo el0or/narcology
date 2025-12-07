@@ -132,22 +132,123 @@ function header_burger_script() {
         }
       }
       
-      // Работа подменю в мобильном меню
+      // Работа подменю в мобильном меню и на сенсорных экранах
       const menuToggles = document.querySelectorAll('.menu-toggle');
+      const menuItemsWithChildren = document.querySelectorAll('.menu-item-has-children');
+      
+      function toggleSubmenu(toggle) {
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        const submenu = toggle.nextElementSibling;
+        
+        if (submenu && submenu.classList.contains('sub-menu')) {
+          const newExpandedState = !isExpanded;
+          toggle.setAttribute('aria-expanded', newExpandedState);
+          
+          if (newExpandedState) {
+            submenu.classList.add('active');
+            toggle.classList.add('active');
+            toggle.closest('.menu-item-has-children')?.classList.add('submenu-open');
+          } else {
+            submenu.classList.remove('active');
+            toggle.classList.remove('active');
+            toggle.closest('.menu-item-has-children')?.classList.remove('submenu-open');
+          }
+        }
+      }
+      
+      // Обработка для кнопок menu-toggle
       menuToggles.forEach(toggle => {
-        toggle.addEventListener('click', function(e) {
+        // Обработка клика и touch для кнопки
+        const handleToggle = function(e) {
           e.preventDefault();
           e.stopPropagation();
+          toggleSubmenu(toggle);
+        };
+        
+        toggle.addEventListener('click', handleToggle);
+        toggle.addEventListener('touchend', handleToggle);
+        
+        // Дополнительная обработка клика на текст или стрелку
+        const menuLink = toggle.querySelector('.menu-link');
+        const menuArrow = toggle.querySelector('.menu-arrow');
+        
+        if (menuLink) {
+          const handleLink = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSubmenu(toggle);
+          };
+          menuLink.addEventListener('click', handleLink);
+          menuLink.addEventListener('touchend', handleLink);
+        }
+        
+        if (menuArrow) {
+          const handleArrow = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSubmenu(toggle);
+          };
+          menuArrow.addEventListener('click', handleArrow);
+          menuArrow.addEventListener('touchend', handleArrow);
+        }
+      });
+      
+      // Обработка для десктопного меню на сенсорных экранах
+      // На сенсорных экранах hover не работает, поэтому добавляем touch-обработку
+      menuItemsWithChildren.forEach(menuItem => {
+        const link = menuItem.querySelector('> a, > .menu-toggle');
+        const submenu = menuItem.querySelector('> .sub-menu');
+        
+        if (link && submenu && window.innerWidth >= 769) {
+          // Обработка touch для десктопного меню
+          let touchStartTime = 0;
           
-          const isExpanded = this.getAttribute('aria-expanded') === 'true';
-          const submenu = this.nextElementSibling;
+          link.addEventListener('touchstart', function(e) {
+            touchStartTime = Date.now();
+          }, { passive: true });
           
-          if (submenu && submenu.classList.contains('sub-menu')) {
-            this.setAttribute('aria-expanded', !isExpanded);
-            submenu.classList.toggle('active');
-            this.classList.toggle('active');
-          }
-        });
+          link.addEventListener('touchend', function(e) {
+            const touchDuration = Date.now() - touchStartTime;
+            // Если тап был быстрым (менее 300ms), открываем/закрываем меню
+            if (touchDuration < 300) {
+              e.preventDefault();
+              e.stopPropagation();
+              
+              const isOpen = menuItem.classList.contains('submenu-open');
+              
+              if (isOpen) {
+                menuItem.classList.remove('submenu-open');
+                submenu.classList.remove('active');
+              } else {
+                // Закрываем другие открытые меню
+                menuItemsWithChildren.forEach(item => {
+                  if (item !== menuItem) {
+                    item.classList.remove('submenu-open');
+                    item.querySelector('> .sub-menu')?.classList.remove('active');
+                  }
+                });
+                
+                menuItem.classList.add('submenu-open');
+                submenu.classList.add('active');
+              }
+            }
+          });
+        }
+      });
+      
+      // Закрытие меню при клике вне его
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.menu-item-has-children')) {
+          menuItemsWithChildren.forEach(item => {
+            item.classList.remove('submenu-open');
+            item.querySelector('> .sub-menu')?.classList.remove('active');
+            const toggle = item.querySelector('.menu-toggle');
+            if (toggle) {
+              toggle.classList.remove('active');
+              toggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
       });
   });
 

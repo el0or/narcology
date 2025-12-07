@@ -592,7 +592,9 @@
                             .sub-menu {
                                 max-height: 0;
                                 overflow: hidden;
-                                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+                                transition:
+                                    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                                    opacity 0.3s ease;
                                 padding-left: clamp(15px, 2vw, 20px);
                                 list-style: none;
                                 margin: 0;
@@ -626,12 +628,16 @@
                                     }
 
                                     a {
-                                        padding: clamp(8px, 1vw, 10px) 0 clamp(8px, 1vw, 10px) clamp(12px, 1.5vw, 16px);
+                                        padding: clamp(8px, 1vw, 10px) 0 clamp(8px, 1vw, 10px)
+                                            clamp(12px, 1.5vw, 16px);
                                         font-size: clamp(14px, 1.6vw, 16px);
                                         color: var.$grayBase;
                                         display: block;
                                         text-decoration: none;
-                                        transition: color 0.2s ease, padding-left 0.2s ease, background-color 0.2s ease;
+                                        transition:
+                                            color 0.2s ease,
+                                            padding-left 0.2s ease,
+                                            background-color 0.2s ease;
 
                                         &:hover {
                                             color: var.$purpleBase;
@@ -739,10 +745,14 @@
                                 opacity: 0;
                                 visibility: hidden;
                                 transform: translateY(-10px);
-                                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+                                transition:
+                                    opacity 0.3s ease,
+                                    transform 0.3s ease,
+                                    visibility 0.3s ease;
                             }
 
-                            &:hover > .sub-menu {
+                            &:hover > .sub-menu,
+                            &.submenu-open > .sub-menu {
                                 opacity: 1;
                                 visibility: visible;
                                 transform: translateY(0);
@@ -780,7 +790,9 @@
                             }
 
                             &:hover > a::after,
-                            &:hover > .menu-toggle::after {
+                            &:hover > .menu-toggle::after,
+                            &.submenu-open > a::after,
+                            &.submenu-open > .menu-toggle::after {
                                 transform: rotate(180deg);
                                 opacity: 1;
                             }
@@ -821,7 +833,10 @@
                                 display: block;
                                 color: var.$text;
                                 text-decoration: none;
-                                transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+                                transition:
+                                    background-color 0.2s ease,
+                                    color 0.2s ease,
+                                    padding-left 0.2s ease;
                                 border-radius: clamp(4px, 0.5vw, 6px);
                                 margin: 0 clamp(4px, 0.5vw, 6px);
 
