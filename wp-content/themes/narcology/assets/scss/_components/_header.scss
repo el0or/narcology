@@ -79,7 +79,7 @@
                 background: rgba(0, 0, 0, 0.5);
                 z-index: 999;
                 opacity: 0;
-                transition: opacity 0.3s ease;
+                transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                 pointer-events: none;
 
                 &.active {
@@ -471,10 +471,71 @@
                     overflow-y: auto;
 
                     transform: translateX(-100%);
-                    transition: transform 0.3s ease;
+                    opacity: 0;
+                    transition:
+                        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
                     &.active {
                         transform: translateX(0);
+                        opacity: 1;
+                    }
+
+                    .navbar > ul > li,
+                    .search,
+                    .socials,
+                    .nav-mobile-extra {
+                        opacity: 0;
+                        transform: translateY(20px);
+                        transition:
+                            opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                            transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+
+                    &.active {
+                        .navbar > ul > li,
+                        .search,
+                        .socials,
+                        .nav-mobile-extra {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+
+                        .navbar > ul > li:nth-child(1) {
+                            transition-delay: 0.1s;
+                        }
+
+                        .navbar > ul > li:nth-child(2) {
+                            transition-delay: 0.15s;
+                        }
+
+                        .navbar > ul > li:nth-child(3) {
+                            transition-delay: 0.2s;
+                        }
+
+                        .navbar > ul > li:nth-child(4) {
+                            transition-delay: 0.25s;
+                        }
+
+                        .navbar > ul > li:nth-child(5) {
+                            transition-delay: 0.3s;
+                        }
+
+                        .navbar > ul > li:nth-child(6) {
+                            transition-delay: 0.35s;
+                        }
+
+                        .search {
+                            transition-delay: 0.2s;
+                        }
+
+                        .socials {
+                            transition-delay: 0.3s;
+                        }
+
+                        .nav-mobile-extra {
+                            transition-delay: 0.35s;
+                        }
                     }
 
                     .navbar {
@@ -593,22 +654,35 @@
                                 max-height: 0;
                                 overflow: hidden;
                                 transition:
-                                    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                                    opacity 0.3s ease;
+                                    max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                                    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                                    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                                 padding-left: clamp(15px, 2vw, 20px);
                                 list-style: none;
                                 margin: 0;
                                 opacity: 0;
+                                transform: translateY(-10px);
 
                                 &.active {
                                     max-height: 1000px;
                                     opacity: 1;
+                                    transform: translateY(0);
                                 }
 
                                 li {
                                     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
                                     position: relative;
                                     overflow: hidden;
+                                    opacity: 0;
+                                    transform: translateX(-15px);
+                                    transition:
+                                        opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                                        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+                                    &.animate-in {
+                                        opacity: 1;
+                                        transform: translateX(0);
+                                    }
 
                                     &::before {
                                         content: '';
