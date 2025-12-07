@@ -4,17 +4,21 @@ if (!defined('ABSPATH')) {
 }
 
 add_shortcode('screen_articles', function ($atts, $content = null) {
-    preg_match_all('/\[screen_articles_control\].*?\[\/screen_articles_control\]/', $content, $matches);
-    $mobile_controls_html = '';
-    if (!empty($matches[0])) {
-        foreach ($matches[0] as $control) {
-            $mobile_controls_html .= do_shortcode($control);
-        }
-    }
-    
     $content = do_shortcode($content);
-    
-    return '<div class="articles"><div class="articles__wrapper">' . $content . '<div class="articles__nav-container">' . $mobile_controls_html . '</div></div></div>';
+
+    $prev_button =
+        '<button class="articles__control articles__control--prev articles-swiper-button-prev" aria-label="Назад"><span>&lt;</span></button>';
+    $next_button =
+        '<button class="articles__control articles__control--next articles-swiper-button-next" aria-label="Вперед"><span>&gt;</span></button>';
+
+    return '<div class="articles"><div class="articles__wrapper">' .
+        $prev_button .
+        $next_button .
+        $content .
+        '<div class="articles__nav-container">' .
+        $prev_button .
+        $next_button .
+        '</div></div></div>';
 });
 
 add_shortcode('screen_articles_control', function ($atts, $content = null) {
@@ -25,11 +29,13 @@ add_shortcode('screen_articles_control', function ($atts, $content = null) {
 
     $label = $direction === 'prev' ? 'Назад' : 'Вперед';
     $symbol = $direction === 'prev' ? '&lt;' : '&gt;';
-    $swiperClass = $direction === 'prev' ? 'articles-swiper-button-prev' : 'articles-swiper-button-next';
+    $swiperClass =
+        $direction === 'prev' ? 'articles-swiper-button-prev' : 'articles-swiper-button-next';
 
     return '<button class="articles__control articles__control--' .
         esc_attr($direction) .
-        ' ' . esc_attr($swiperClass) .
+        ' ' .
+        esc_attr($swiperClass) .
         '" aria-label="' .
         esc_attr($label) .
         '"><span>' .
@@ -41,12 +47,16 @@ add_shortcode('screen_articles_grid', function ($atts, $content = null) {
     $content = do_shortcode($content);
     $content = preg_replace('/\s*<br\s*\/?>\s*/i', '', $content);
     $content = trim($content);
-    return '<div class="swiper articlesSwiper"><div class="swiper-wrapper articles__grid">' . $content . '</div></div>';
+    return '<div class="swiper articlesSwiper"><div class="swiper-wrapper articles__grid">' .
+        $content .
+        '</div></div>';
 });
 
 add_shortcode('screen_article_card', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="swiper-slide"><article class="article-card">' . $content . '</article></div>';
+    return '<div class="swiper-slide"><article class="article-card">' .
+        $content .
+        '</article></div>';
 });
 
 add_shortcode('screen_article_card_image', function ($atts, $content = null) {

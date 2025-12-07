@@ -39,7 +39,11 @@ add_shortcode('screen_treatment_features_card_list', function ($atts, $content =
 });
 
 add_shortcode('screen_treatment_features_card_item', function ($atts, $content = null) {
-    return '<li>' . wp_kses_post(trim($content)) . '</li>';
+    return '<li>' . esc_html(trim($content)) . '</li>';
+});
+
+add_shortcode('screen_treatment_features_card_item_bold', function ($atts, $content = null) {
+    return '<li><strong>' . esc_html(trim($content)) . '</strong></li>';
 });
 
 add_shortcode('screen_treatment_features_card_button', function ($atts, $content = null) {
