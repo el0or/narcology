@@ -153,6 +153,9 @@
             }
 
             .contact {
+                flex-shrink: 0;
+                white-space: nowrap;
+
                 .phone-img {
                     display: flex;
                     flex-direction: row;
@@ -161,6 +164,7 @@
                     .phone {
                         font-size: clamp(18px, 2vw, 20px);
                         font-weight: 700;
+                        white-space: nowrap;
                     }
                 }
 
@@ -182,6 +186,8 @@
                 background-color: var.$purpleBase;
                 color: var.$white;
                 text-transform: uppercase;
+                flex-shrink: 0;
+                white-space: nowrap;
             }
 
             .search {
@@ -257,7 +263,7 @@
         }
     }
 
-    @media (min-width: 769px) and (max-width: 1023px) {
+    @media (min-width: 769px) and (max-width: 1200px) {
         .container {
             .topbar {
                 padding: clamp(4px, 0.5vw, 5px) clamp(12px, 1.5vw, 16px);
