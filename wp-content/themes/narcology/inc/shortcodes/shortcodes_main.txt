@@ -138,6 +138,10 @@
 [/screen_treatment_features_cards]
 [/screen_treatment_features]
 [/screen]
+
+
+
+
 [screen]
 [screen_title]ЭТАПЫ ОКАЗАНИЯ ПОМОЩИ[/screen_title]
 [screen_steps_help]
