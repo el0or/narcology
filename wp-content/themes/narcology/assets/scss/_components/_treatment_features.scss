@@ -98,7 +98,7 @@
                 border: none;
                 border-radius: clamp(6px, 0.8vw, 8px);
                 color: var.$white;
-                font-size: clamp(16px, 1.6vw, 18px);
+                font-size: clamp(12px, 1.6vw, 18px);
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
@@ -109,6 +109,7 @@
                 left: 50%;
                 transform: translate(-50%, 50%);
                 z-index: 10;
+                white-space: nowrap;
             }
         }
     }
@@ -192,15 +193,17 @@
                 }
 
                 .treatment-card-btn {
-                    padding: clamp(14px, 1.6vw, 16px) clamp(16px, 1.8vw, 18px);
-                    width: 50%;
-                    max-width: 50%;
+                    padding: clamp(14px, 1.6vw, 16px) clamp(20px, 3vw, 30px);
+                    width: 90%;
+                    max-width: 90%;
+                    min-width: min(280px, 90%);
                     box-sizing: border-box;
                     position: absolute;
                     bottom: 0;
                     left: 50%;
                     transform: translate(-50%, 50%);
                     z-index: 10;
+                    white-space: nowrap;
                 }
             }
         }
