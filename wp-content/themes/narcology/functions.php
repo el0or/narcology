@@ -63,7 +63,7 @@ class Mobile_Menu_Walker extends Walker_Nav_Menu {
         if ($has_children && $depth === 0) {
             $output .= '<button class="menu-toggle" aria-expanded="false" aria-label="Открыть подменю">';
             $output .= '<span class="menu-link">' . $title . '</span>';
-            $output .= '<span class="menu-arrow">▼</span>';
+            $output .= '<span class="menu-arrow"></span>';
             $output .= '</button>';
         } else {
             $output .= '<a href="' . $url . '">' . $title . '</a>';

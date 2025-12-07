@@ -564,14 +564,27 @@
                                 }
 
                                 .menu-arrow {
-                                    transition: transform 0.3s ease;
-                                    font-size: clamp(11px, 1.2vw, 12px);
+                                    width: 0;
+                                    height: 0;
+                                    border-left: 5px solid transparent;
+                                    border-right: 5px solid transparent;
+                                    border-top: 6px solid currentColor;
                                     margin-left: clamp(8px, 1vw, 10px);
+                                    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                                    opacity: 0.7;
+                                }
+
+                                &:hover {
+                                    color: var.$purpleBase;
+                                    background-color: rgba(91, 76, 216, 0.05);
                                 }
 
                                 &.active {
+                                    color: var.$purpleBase;
+
                                     .menu-arrow {
                                         transform: rotate(180deg);
+                                        opacity: 1;
                                     }
                                 }
                             }
@@ -579,22 +592,52 @@
                             .sub-menu {
                                 max-height: 0;
                                 overflow: hidden;
-                                transition: max-height 0.3s ease;
+                                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
                                 padding-left: clamp(15px, 2vw, 20px);
                                 list-style: none;
                                 margin: 0;
+                                opacity: 0;
 
                                 &.active {
                                     max-height: 1000px;
+                                    opacity: 1;
                                 }
 
                                 li {
                                     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                                    position: relative;
+                                    overflow: hidden;
+
+                                    &::before {
+                                        content: '';
+                                        position: absolute;
+                                        left: 0;
+                                        top: 0;
+                                        width: 3px;
+                                        height: 100%;
+                                        background: var.$purpleBase;
+                                        transform: scaleY(0);
+                                        transform-origin: bottom;
+                                        transition: transform 0.2s ease;
+                                    }
+
+                                    &:hover::before {
+                                        transform: scaleY(1);
+                                    }
 
                                     a {
-                                        padding: clamp(6px, 0.8vw, 8px) 0;
+                                        padding: clamp(8px, 1vw, 10px) 0 clamp(8px, 1vw, 10px) clamp(12px, 1.5vw, 16px);
                                         font-size: clamp(14px, 1.6vw, 16px);
                                         color: var.$grayBase;
+                                        display: block;
+                                        text-decoration: none;
+                                        transition: color 0.2s ease, padding-left 0.2s ease, background-color 0.2s ease;
+
+                                        &:hover {
+                                            color: var.$purpleBase;
+                                            padding-left: clamp(18px, 2vw, 22px);
+                                            background-color: rgba(91, 76, 216, 0.05);
+                                        }
                                     }
                                 }
                             }
@@ -681,32 +724,65 @@
 
                             > .sub-menu {
                                 position: absolute;
-                                top: 100%;
+                                top: calc(100% + 8px);
                                 left: 0;
-                                display: none;
+                                display: flex;
                                 flex-direction: column;
                                 background: #fff;
                                 padding: clamp(8px, 1vw, 10px) 0;
                                 margin: 0;
                                 list-style: none;
                                 min-width: clamp(160px, 18vw, 180px);
-                                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+                                border-radius: clamp(8px, 1vw, 10px);
                                 z-index: 100;
+                                opacity: 0;
+                                visibility: hidden;
+                                transform: translateY(-10px);
+                                transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
                             }
 
                             &:hover > .sub-menu {
-                                display: flex;
+                                opacity: 1;
+                                visibility: visible;
+                                transform: translateY(0);
                             }
 
                             > a,
                             > .menu-toggle {
                                 border: 0;
                                 background: transparent;
-                                padding: 0;
+                                padding: clamp(4px, 0.5vw, 6px) 0;
                                 cursor: pointer;
                                 display: inline-flex;
                                 align-items: center;
-                                gap: clamp(3px, 0.4vw, 4px);
+                                gap: clamp(4px, 0.5vw, 6px);
+                                transition: color 0.2s ease;
+                                position: relative;
+
+                                &:hover {
+                                    color: var.$purpleBase;
+                                }
+                            }
+
+                            > a::after,
+                            > .menu-toggle::after {
+                                content: '';
+                                display: inline-block;
+                                width: 0;
+                                height: 0;
+                                border-left: 4px solid transparent;
+                                border-right: 4px solid transparent;
+                                border-top: 5px solid currentColor;
+                                margin-left: clamp(4px, 0.5vw, 6px);
+                                transition: transform 0.3s ease;
+                                opacity: 0.7;
+                            }
+
+                            &:hover > a::after,
+                            &:hover > .menu-toggle::after {
+                                transform: rotate(180deg);
+                                opacity: 1;
                             }
 
                             > a,
@@ -715,10 +791,46 @@
                             }
                         }
 
-                        .sub-menu a {
-                            padding: clamp(5px, 0.6vw, 6px) clamp(12px, 1.4vw, 14px);
-                            font-size: clamp(13px, 1.4vw, 14px);
-                            white-space: nowrap;
+                        .sub-menu {
+                            li {
+                                position: relative;
+                                overflow: hidden;
+
+                                &::before {
+                                    content: '';
+                                    position: absolute;
+                                    left: 0;
+                                    top: 0;
+                                    width: 3px;
+                                    height: 100%;
+                                    background: var.$purpleBase;
+                                    transform: scaleY(0);
+                                    transform-origin: bottom;
+                                    transition: transform 0.2s ease;
+                                }
+
+                                &:hover::before {
+                                    transform: scaleY(1);
+                                }
+                            }
+
+                            a {
+                                padding: clamp(8px, 1vw, 10px) clamp(16px, 1.8vw, 20px);
+                                font-size: clamp(13px, 1.4vw, 14px);
+                                white-space: nowrap;
+                                display: block;
+                                color: var.$text;
+                                text-decoration: none;
+                                transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+                                border-radius: clamp(4px, 0.5vw, 6px);
+                                margin: 0 clamp(4px, 0.5vw, 6px);
+
+                                &:hover {
+                                    background-color: rgba(91, 76, 216, 0.08);
+                                    color: var.$purpleBase;
+                                    padding-left: clamp(20px, 2.2vw, 24px);
+                                }
+                            }
                         }
                     }
                 }
