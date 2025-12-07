@@ -1,6 +1,45 @@
 # Справочник стандартных Clamp значений
 
-Стандартные `clamp()` значения для адаптивной верстки. 
+Стандартные `clamp()` значения для адаптивной верстки.
+Если нужно уникальное значение, создай clamp и добавь в этот справочник.
+---
+
+## Универсальные значения
+
+Стандартные значения для большинства компонентов:
+
+**Типографика:**
+
+- Заголовок секции: `font-size: clamp(27px, 2.3vw, 40px)`
+- Заголовок карточки: `font-size: clamp(24px, 2.2vw, 28px)` или `font-size: clamp(20px, 2.2vw, 24px)`
+- Базовый текст: `font-size: clamp(16px, 1.6vw, 18px)`
+- Малый текст: `font-size: clamp(14px, 1.6vw, 16px)`
+
+**Отступы:**
+
+- Padding карточки: `padding: clamp(16px, 2vw, 20px)`
+- Padding секции: `padding-top: clamp(24px, 3vw, 40px)` или `padding-top: clamp(60px, 6.25vw, 100px)` для container_section
+- Padding секции (боковые): `padding-left: clamp(15px, 2vw, 20px); padding-right: clamp(15px, 2vw, 20px)` для container_section
+
+**Промежутки:**
+
+- Gap базовый: `gap: clamp(15px, 2vw, 20px)`
+
+**Стилизация:**
+
+- Border radius карточки: `border-radius: clamp(12px, 1.5vw, 14px)`
+
+**Иконки:**
+
+- Иконка базовая: `width: clamp(32px, 4vw, 40px); height: clamp(32px, 4vw, 40px)`
+
+**Формула clamp:** `clamp(минимальное_значение, vw_значение, максимальное_значение)`
+
+- 16px - минимальный размер (для маленьких экранов)
+- 2vw - адаптивное значение (2% от ширины viewport)
+- 20px - максимальный размер (для больших экранов)
+
+
 
 ---
 
@@ -373,41 +412,3 @@ border-radius: clamp(12px, 1.5vw, 14px);
 width: clamp(32px, 4vw, 40px);
 height: clamp(32px, 4vw, 40px);
 ```
-
----
-
-## Рекомендации
-
-Для новых компонентов используй стандартные значения из этого справочника:
-
-- Карточки: `padding: clamp(16px, 2vw, 20px)`
-- Заголовки секций: `font-size: clamp(27px, 2.3vw, 40px)`
-- Базовый текст: `font-size: clamp(16px, 1.6vw, 18px)`
-- Малый текст: `font-size: clamp(14px, 1.6vw, 16px)`
-- Gap между элементами: `gap: clamp(15px, 2vw, 20px)`
-- Border-radius карточек: `border-radius: clamp(12px, 1.5vw, 14px)`
-- Иконки: `width: clamp(32px, 4vw, 40px); height: clamp(32px, 4vw, 40px)`
-
-Если нужно уникальное значение, создай clamp с похожей логикой (min, vw, max) и добавь в этот справочник.
-
-Формула clamp: `clamp(минимальное_значение, vw_значение, максимальное_значение)`
-
-- 16px - минимальный размер (для маленьких экранов)
-- 2vw - адаптивное значение (2% от ширины viewport)
-- 20px - максимальный размер (для больших экранов)
-
----
-
-## Быстрый поиск
-
-- Заголовок секции: `clamp(27px, 2.3vw, 40px)`
-- Заголовок карточки: `clamp(24px, 2.2vw, 28px)` или `clamp(20px, 2.2vw, 24px)`
-- Базовый текст: `clamp(16px, 1.6vw, 18px)`
-- Малый текст: `clamp(14px, 1.6vw, 16px)`
-- Padding карточки: `clamp(16px, 2vw, 20px)`
-- Padding секции: `clamp(24px, 3vw, 40px)` или `clamp(60px, 6.25vw, 100px)` для container_section
-- Gap базовый: `clamp(15px, 2vw, 20px)`
-- Border radius карточки: `clamp(12px, 1.5vw, 14px)`
-- Иконка базовая: `clamp(32px, 4vw, 40px)`
-
----
