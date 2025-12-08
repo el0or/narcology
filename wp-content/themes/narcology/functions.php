@@ -299,3 +299,44 @@ function custom_breadcrumbs()
 
     echo '</nav>';
 }
+
+function custom_wpcf7_form() {
+    ?>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelector('.calculator-form').addEventListener('wpcf7invalid', function(event) {
+            // Удаляем все предыдущие ошибки
+            const tips = event.detail.formElement.querySelectorAll('.wpcf7-not-valid-tip');
+            tips.forEach(tip => {
+            const existingTip = tip.parentNode.querySelector('.wpcf7-not-valid-tip');
+            if (existingTip && Array.from(tip.parentNode.children).filter(child => 
+                child.classList.contains('wpcf7-not-valid-tip')).length > 1) {
+                tip.remove();
+            }
+            });
+
+            // Отключаем кнопку на время валидации
+            const submitBtn = event.detail.formElement.querySelector('.calculator-form__submit');
+            if (submitBtn) {
+            submitBtn.style.pointerEvents = 'none';
+            submitBtn.style.opacity = '0.6';
+            
+            setTimeout(() => {
+                submitBtn.style.pointerEvents = 'auto';
+                submitBtn.style.opacity = '1';
+            }, 1000);
+            }
+        });
+
+        // Предотвращаем множественные клики
+        document.addEventListener('wpcf7submit', function(event) {
+            const submitBtn = event.detail.formElement.querySelector('.calculator-form__submit');
+            if (submitBtn && event.detail.apiResponse.status === 'validation_failed') {
+            submitBtn.disabled = false;
+            }
+        }, false);
+    });
+    </script>
+    <?php
+};
+add_action('wp_footer', 'custom_wpcf7_form');

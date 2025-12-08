@@ -18,7 +18,7 @@ add_shortcode('screen_banner_title', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_banner_button', function ($atts, $content = null) {
-    return '<button class="hero-btn">' . esc_html(trim($content)) . '</button>';
+    return '<button class="hero-btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });
 
 add_shortcode('screen_banner_cards', function ($atts, $content = null) {
