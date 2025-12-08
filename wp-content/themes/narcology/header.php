@@ -57,7 +57,7 @@
               <img src="\wp-content\themes\narcology\assets\images\header_icons\mark.svg" alt="">
               <p>Донецк в ДНР, ул. 50-летия СССР, 157А</p>
             </div>
-            <button class="btn">Заказать звонок</button>
+            <button class="btn" id="wow-modal-id-1">Заказать звонок</button>
           </div>
       </div>
       <div class="adress-img">
@@ -87,7 +87,7 @@
         <div class="subnote">Анонимно 24/7</div>
       </div>
 
-      <button class="btn">Заказать звонок</button>
+      <button class="btn" id="wow-modal-id-1">Заказать звонок</button>
     </div>
 
     <nav class="mainnav" aria-label="Основная навигация">
