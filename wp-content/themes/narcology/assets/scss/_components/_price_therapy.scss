@@ -2,7 +2,7 @@
 
 .pricing {
   display: block;
-  padding: 24px;;
+  padding: clamp(60px, 8vw, 100px) 15px 0px;
 
   &__wrap {
     max-width: 1380px;
@@ -32,7 +32,7 @@
 
   &__subtitle {
     margin: 0;
-    font-size: clamp(18px, 2vw, 20px);
+    font-size: clamp(18px, 1.3vw, 20px);
     line-height: 1.35;
     color: var.$grayBase;
   }
@@ -73,7 +73,7 @@
 
   &__name {
     order: 1;
-    font-size: clamp(16px, 1.6vw, 18px);
+    font-size: clamp(15px, 1.3vw, 18px);
     color: var.$purpleBase;
   }
 
@@ -81,7 +81,7 @@
     order: 3;
     margin-left: auto;
     font-weight: 600;
-    font-size: clamp(16px, 1.6vw, 18px);
+    font-size: clamp(15px, 1.3vw, 18px);
     color: var.$text;
 
     &--free {

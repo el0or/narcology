@@ -3,7 +3,7 @@
 .main-doctor {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 100px 15px 0;
+  padding: clamp(60px, 8vw, 100px) 15px 0;
 
   .main-doctor-content {
     display: grid;
@@ -20,7 +20,7 @@
     }
 
     .main-doctor-p {
-      font-size: clamp(16px, 1.8vw, 26px);
+      font-size: clamp(14px, 1.8vw, 26px);
       color: var.$grayBase;
       font-weight: 600;
       max-width: 620px;
@@ -71,7 +71,7 @@
           border-radius: 999px;
           border: 1px solid rgba(255, 255, 255, 0.5);
           padding: 8px 18px;
-          font-size: clamp(16px, 1.6vw, 24px);
+          font-size: clamp(14px, 1.6vw, 24px);
           font-weight: 600;
           white-space: nowrap;
         }
