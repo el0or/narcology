@@ -1,0 +1,344 @@
+@use '../variables' as var;
+
+.doctor-profile {
+    max-width: 1440px;
+    margin: 0 auto;
+    background: #f8f9fd;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3vw, 40px);
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 460px) 1fr;
+        gap: clamp(24px, 3vw, 40px);
+        align-items: start;
+    }
+
+    &__card {
+        background: #ffffff;
+        border-radius: clamp(20px, 2.5vw, 40px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+    }
+
+    &__photo {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    &__photo-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(255, 255, 255, 0.84) 74%,
+            rgba(255, 255, 255, 0.9) 84%,
+            #ffffff 100%
+        );
+        pointer-events: none;
+    }
+
+    &__rating {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: clamp(12px, 2vw, 20px);
+        display: flex;
+        justify-content: center;
+        gap: clamp(8px, 1vw, 12px);
+        align-items: center;
+        color: #4d4d4d;
+        font-weight: 700;
+        text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &__rating-value {
+        font-size: clamp(32px, 4vw, 64px);
+        font-weight: 400;
+        line-height: 1.21;
+        color: #000;
+    }
+
+    &__rating-stars {
+        color: #ffcc00;
+        letter-spacing: 4px;
+        font-size: clamp(20px, 2.5vw, 30px);
+    }
+
+    &__content {
+        background: #ffffff;
+        border-radius: clamp(20px, 2.2vw, 35px);
+        padding: clamp(16px, 2vw, 40px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(15px, 2vw, 20px);
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.2vw, 14px);
+    }
+
+    &__accent {
+        width: 6px;
+        height: clamp(40px, 5vw, 60px);
+        background: #5b4cd8;
+        border-radius: 5px;
+        display: inline-block;
+    }
+
+    &__name {
+        font-size: clamp(28px, 3vw, 48px);
+        font-weight: 700;
+        color: #000;
+        line-height: 1.05;
+    }
+
+    &__role {
+        font-size: clamp(24px, 2.5vw, 36px);
+        font-weight: 300;
+        color: #000;
+        line-height: 1.4;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: clamp(10px, 1.2vw, 14px);
+        border-top: 6px solid #eeeeee;
+        padding-top: clamp(10px, 1.2vw, 14px);
+        width: 100%;
+    }
+
+    &__meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(6px, 0.8vw, 8px);
+        color: #000;
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__meta-divider + &__meta-item {
+        margin-left: clamp(20px, 2.5vw, 40px);
+    }
+
+    &__meta-label {
+        font-size: clamp(20px, 2.2vw, 36px);
+        font-weight: 400;
+        line-height: 0.78;
+        letter-spacing: -0.0267em;
+    }
+
+    &__meta-value {
+        font-size: clamp(18px, 2vw, 32px);
+        font-weight: 700;
+        line-height: 0.88;
+        letter-spacing: -0.03em;
+    }
+
+    &__meta-divider {
+        width: 6px;
+        height: clamp(40px, 5vw, 74px);
+        background: #f6f6f6;
+        flex-shrink: 0;
+        margin-right: clamp(20px, 2.5vw, 40px);
+    }
+
+    &__excerpt {
+        margin: 0;
+        font-size: clamp(16px, 1.8vw, 27px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.0356em;
+        color: #000;
+    }
+
+    &__button {
+        margin-top: clamp(8px, 1vw, 14px);
+        align-self: flex-start;
+        background: #5b4cd8;
+        color: #fff;
+        border: none;
+        border-radius: clamp(12px, 1.5vw, 15px);
+        padding: clamp(14px, 1.5vw, 18px) clamp(24px, 2.5vw, 32px);
+        font-size: clamp(16px, 1.6vw, 24px);
+        font-weight: 800;
+        line-height: 2.08;
+        cursor: pointer;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(91, 76, 216, 0.25);
+        }
+    }
+
+    &__schedule {
+        background: #ffffff;
+        border-radius: clamp(20px, 2.2vw, 35px);
+        border-left: 10px solid #ffe073;
+        box-shadow: 3.6px 3.6px 27px rgba(0, 0, 0, 0.25);
+        padding: clamp(16px, 2vw, 32px);
+    }
+
+    &__schedule-title {
+        font-size: clamp(24px, 2.5vw, 36px);
+        font-weight: 700;
+        line-height: 0.78;
+        letter-spacing: -0.0267em;
+        margin-bottom: clamp(12px, 1.5vw, 18px);
+    }
+
+    &__schedule-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: clamp(8px, 1vw, 10px);
+        background: #5b4cd8;
+        border-radius: clamp(16px, 1.8vw, 24px);
+        padding: clamp(14px, 2vw, 24px);
+        color: #fff;
+        box-shadow: 3px 3px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    &__schedule-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(6px, 0.8vw, 8px);
+    }
+
+    &__schedule-day {
+        font-weight: 700;
+        font-size: clamp(18px, 2vw, 28px);
+        line-height: 0.71;
+        letter-spacing: -0.0343em;
+    }
+
+    &__schedule-time {
+        font-weight: 700;
+        font-size: clamp(18px, 2vw, 28px);
+        line-height: 0.71;
+        letter-spacing: -0.0343em;
+    }
+
+    &__tabs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: clamp(10px, 1.2vw, 12px);
+        align-items: center;
+    }
+
+    &__tab {
+        text-transform: uppercase;
+        font-size: clamp(20px, 2.5vw, 36px);
+        font-weight: 400;
+        line-height: 1.6;
+        letter-spacing: -0.0867em;
+        color: #646464;
+        text-align: center;
+        padding: clamp(10px, 1.2vw, 12px);
+        border-radius: clamp(8px, 1vw, 10px);
+        background: #f8f8f8;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: #eeeeee;
+        }
+    }
+
+    &__tab--active {
+        color: #5b4cd8;
+        font-weight: 700;
+        background: #ffe073;
+
+        &:hover {
+            background: #ffe073;
+        }
+    }
+
+    &__tabs-content {
+        position: relative;
+        min-height: 200px;
+    }
+
+    &__tab-panel {
+        display: none;
+        animation: fadeIn 0.3s ease;
+
+        &--active {
+            display: block;
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    &__text {
+        background: #ffffff;
+        border-radius: clamp(12px, 1.5vw, 24px);
+        padding: clamp(16px, 2vw, 32px);
+        font-size: clamp(18px, 2vw, 32px);
+        font-weight: 400;
+        line-height: 1.3;
+        color: #000;
+    }
+
+    @media (max-width: 1024px) {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 640px) {
+        &__meta {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        &__meta-item {
+            flex: none;
+            width: 100%;
+        }
+
+        &__meta-divider {
+            display: none;
+        }
+
+        &__schedule-card {
+            grid-template-columns: 1fr;
+        }
+    }
+}

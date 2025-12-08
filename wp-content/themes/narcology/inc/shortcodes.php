@@ -33,6 +33,7 @@ require_once get_template_directory() . '/inc/shortcodes/therapy.php';
 require_once get_template_directory() . '/inc/shortcodes/price_therapy.php';
 require_once get_template_directory() . '/inc/shortcodes/cat_main_doctor.php';
 require_once get_template_directory() . '/inc/shortcodes/cat_quote.php';
+require_once get_template_directory() . '/inc/shortcodes/doctor_profile.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(

@@ -164,6 +164,14 @@ function enqueue_swiper_assets()
     );
 
     wp_enqueue_script(
+        'doctor-profile-tabs',
+        get_template_directory_uri() . '/assets/js/doctor-profile-tabs.js',
+        [],
+        filemtime(get_template_directory() . '/assets/js/doctor-profile-tabs.js'),
+        true,
+    );
+
+    wp_enqueue_script(
         'certificates-lightbox',
         get_template_directory_uri() . '/assets/js/certificates-lightbox.js',
         [],
