@@ -5,7 +5,7 @@
     text-align: center;
 
     .main-banner {
-        padding-top: 50px;
+        padding-top: clamp(30px, 3vw,50px);
         margin: 0 auto;
         text-align: center;
 
@@ -33,7 +33,7 @@
             z-index: 5;
 
             .hero-alcogolizm-title {
-                font-size: 50px;
+                font-size: clamp(30px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
@@ -41,7 +41,7 @@
 
             .alcogolizm-subtitle {
                 max-width: 850px;
-                font-size: 16px;
+                font-size: clamp(14px, 1.4vw, 16px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
@@ -51,14 +51,14 @@
                 padding-top: 30px;
 
                 .aclogolizm-services-title {
-                    font-size: 30px;
+                    font-size: clamp(14px, 1.4vw, 30px);
                     font-weight: 700;
                     color: var.$yellowLight;
                     margin: 0;
                 }
 
                 .aclogolizm-services-subtitle {
-                    font-size: 16px;
+                    font-size: clamp(14px, 1.4vw, 16px);
                     margin: 0;
                 }
             }
@@ -91,7 +91,7 @@
                     padding: 10px 0px;
 
                     p {
-                        font-size: 18px;
+                        font-size: clamp(15px, 1.4vw, 18px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
@@ -115,8 +115,6 @@
         justify-content: center;
         margin-top: -70px;
         
-
-
         .calculator {
             width: 1034px;
             background: var.$white;
@@ -132,7 +130,7 @@
 
             .calculator__title {
                 margin: 0;
-                font-size: clamp(28px, 4vw, 40px);
+                font-size: clamp(20px, 4vw, 40px);
                 font-weight: 700;
                 letter-spacing: 0.01em;
                 color: var.$text;
@@ -141,7 +139,7 @@
 
                 .calculator__subtitle {
                 margin: 0 auto;
-                font-size: 18px;
+                font-size: clamp(16px, 1.4vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -211,7 +209,7 @@
                     border-radius: 4px;
                     padding: 0px 40px;
                     font-weight: 600;
-                    font-size: 18px;
+                    font-size: clamp(14px, 1.4vw, 18px);
                     letter-spacing: 0.015em;
                     background-color: var.$purpleBase;
                     color: var.$white;
@@ -233,7 +231,7 @@
 
             .calculator__terms {
                     margin: 0;
-                    font-size: 16px;
+                    font-size: clamp(14px, 1.4vw, 16px);
                     color: var.$text;
                     line-height: 1.6;
                     letter-spacing: 1.5px;
@@ -298,81 +296,44 @@
 .container {
   .hero {
     @media (max-width: 1400px) {
-      .hero-title {
-        font-size: 40px;
-        top: 18%;
-      }
-
       .hero-btn {
         top: 55%;
         font-size: 18px;
         padding: 25px 50px;
       }
 
-      .banner-cards {
-        // .banner-card {
-        //   padding: 10px 130px;
-        // }
-      }
-
       .main-banner {
-        padding: 50px 16px 0px 16px;
+        padding: 50px 15px 0px 15px;
       }
     }
 
     @media (max-width: 1200px) {
-      .hero-title {
-        font-size: 34px;
-        max-width: 800px;
-      }
 
       .hero-btn {
-        font-size: 18px;
-        // padding: 22px 45px;
         top: 52%;
       }
     }
 
     @media (max-width: 992px) {
       .hero-title {
-        font-size: 30px;
         top: 16%;
       }
 
       .hero-btn {
         top: 48%;
-        // padding: 20px 40px;
-        font-size: 16px;
       }
     }
 
     @media (max-width: 768px) {
       .hero-title {
-        font-size: 26px;
         top: 14%;
       }
 
       .hero-btn {
         top: 30%;
         padding: 16px 32px;
-        font-size: 15px;
       }
     }
-
-
-    @media (max-width: 1200px) {
-      .banner-cards .banner-card p {
-        font-size: 18px;
-      }
-    }
-
-    @media (max-width: 992px) {
-
-      .banner-cards .banner-card p {
-        font-size: 16px;
-      }
-    }
-
     @media (max-width: 768px) {
       .banner-cards {
         flex-direction: column;
@@ -385,10 +346,6 @@
         width: 80%;
         padding: 15px 40px;
       }
-
-      .banner-cards .banner-card p {
-        font-size: 18px;
-      }
     }
   }
 }
@@ -397,11 +354,6 @@
   .hero {
     .main-banner {
       padding: 50px 16px 0px;
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          font-size: 45px;
-        }
-      }
     }
   }
 }
@@ -413,22 +365,12 @@
       
       .alcogolizm-banner-text {
         .hero-alcogolizm-title {
-          font-size: 40px;
-          max-width: 800px;
           margin: 40px auto 20px;
         }
       }
 
       .banner-cards-alcogolizm {
         max-width: 900px;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -440,14 +382,6 @@
       .banner-cards-alcogolizm {
         max-width: 900px;
         top: 42%;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -482,23 +416,11 @@
       
       .alcogolizm-banner-text {
         .hero-alcogolizm-title {
-          font-size: 32px;
           max-width: 500px;
         }
 
         .alcogolizm-subtitle {
           max-width: 400px;
-          font-size: 15px;
-        }
-
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
-          }
         }
       }
     }
@@ -511,21 +433,10 @@
       .alcogolizm-banner-text {
         .hero-alcogolizm-title {
           max-width: 300px;
-          font-size: 28px;
         }
 
         .alcogolizm-subtitle {
           max-width: 300px;
-        }
-        
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
-          }
         }
       }
 
@@ -558,9 +469,6 @@
       margin: -70px auto 0px;
       .calculator {
         padding: 30px 10px;
-        .calculator__title {
-          font-size: 24px;
-        }
       }
     }
   }
@@ -571,16 +479,9 @@
     max-width: 350px !important;
 
     .calculator {
-      .calculator__title {
-        font-size: 24px;
-      }
-
       .form-field {
         max-width: 250px;
       }
-    }
-    .calculator__terms {
-      font-size: 14px;
     }
   }
 }

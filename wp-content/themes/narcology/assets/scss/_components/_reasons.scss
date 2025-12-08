@@ -3,7 +3,7 @@
 .reasons {
     max-width: 1380px;
     margin: 0 auto;
-    padding-top: 100px;
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
 
     .section-title-h2 {
         text-align: start;
@@ -22,11 +22,11 @@
             flex-direction: column;   
             
             .alc-definition {
-                font-size: 16px;
+                font-size: clamp(14px, 1.4vw, 16px);
             }
             
             .alc-reason {
-                font-size: 16px;
+                font-size: clamp(14px, 1.4vw, 16px);
             }
 
             .points-icon-text {
@@ -37,7 +37,7 @@
                     gap: 15px;
 
                     p {
-                        font-size: 16px;
+                        font-size: clamp(14px, 1.4vw, 16px);
                     }
                 }
             }
@@ -90,13 +90,13 @@
 
                         .reasons-card-title {
                             margin: 0;
-                            font-size: 22px;
+                            font-size: clamp(16px, 1.8vw, 22px);
                             color: var.$text;
                         }
 
                         .reasons-card-subtitle {
                             margin: 0;
-                            font-size: 15px;
+                            font-size: clamp(12px, 1.4vw, 15px);
                             color: var.$grayBase;
                         }
                     }
@@ -108,21 +108,9 @@
 
 @media (max-width: 1400px) {
     .reasons {
-        padding: 100px 15px 0px;
         .reasons-text-cards {
             .reasons-text {
                 max-width: 700px;
-
-                .alc-definition,
-                .alc-reason {
-                    font-size: 15px;
-                }
-
-                .reasons-points {
-                    .points-icon-text .points-item p {
-                        font-size: 15px;
-                    }                    
-                }
             }
         }
     }
@@ -140,7 +128,6 @@
 
 @media (max-width: 992px) {
     .reasons {
-        padding-top: 60px;
 
         .reasons-text-cards {
             flex-direction: column-reverse;
@@ -187,22 +174,9 @@
 
 @media (max-width: 480px) {
     .reasons {
-        .section-title-h2 {
-            font-size: 24px;
-        }
-
-        .reasons-text {
-            p {
-                font-size: 14px;
-            }
-        }
 
         .reasons-card {
             padding: 20px;
-        }
-
-        .reasons-card-title {
-            font-size: 18px !important;
         }
     }
 }
