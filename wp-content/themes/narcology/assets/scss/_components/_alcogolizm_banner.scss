@@ -4,7 +4,7 @@
     position: relative;
     text-align: center;
 
-    .main-banner {
+    .alc-banner {
         padding-top: clamp(30px, 3vw,50px);
         margin: 0 auto;
         text-align: center;
@@ -27,24 +27,27 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: 1100px;
+            max-width: clamp(330px, 70vw, 1100px);
             text-align: center;
             color: var.$white;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .hero-alcogolizm-title {
                 font-size: clamp(30px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
+                transition: all 0.3s ease;
             }
 
             .alcogolizm-subtitle {
-                max-width: 850px;
+                max-width: clamp(250px, 60vw,850px);
                 font-size: clamp(14px, 1.4vw, 16px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
+                transition: all 0.3s ease;
             }
 
             .aclogolizm-services {
@@ -75,14 +78,16 @@
             justify-content: center;
             gap: 25px;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .banner-card {
                 max-width: 370px;
                 width: 100%;
-                padding: 20px 40px;
+                padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
                 background-color: var.$white;
                 border-radius: 10px;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
 
                 .text-icon {
                     display: flex;
@@ -91,7 +96,7 @@
                     padding: 10px 0px;
 
                     p {
-                        font-size: clamp(15px, 1.4vw, 18px);
+                        font-size: clamp(12px, 1.4vw, 18px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
@@ -295,18 +300,6 @@
 
 .container {
   .hero {
-    @media (max-width: 1400px) {
-      .hero-btn {
-        top: 55%;
-        font-size: 18px;
-        padding: 25px 50px;
-      }
-
-      .main-banner {
-        padding: 50px 15px 0px 15px;
-      }
-    }
-
     @media (max-width: 1200px) {
 
       .hero-btn {
@@ -331,7 +324,6 @@
 
       .hero-btn {
         top: 30%;
-        padding: 16px 32px;
       }
     }
     @media (max-width: 768px) {
@@ -344,23 +336,15 @@
 
       .banner-cards .banner-card {
         width: 80%;
-        padding: 15px 40px;
       }
     }
   }
 }
 
-@media (max-width: 1400px) {
-  .hero {
-    .main-banner {
-      padding: 50px 16px 0px;
-    }
-  }
-}
 
 @media (max-width: 1200px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       padding: 50px 16px 0px;
       
       .alcogolizm-banner-text {
@@ -378,7 +362,7 @@
 
 @media (max-width: 1100px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       .banner-cards-alcogolizm {
         max-width: 900px;
         top: 42%;
@@ -389,19 +373,11 @@
 
 @media (max-width: 1000px) {
   .hero {
-    .main-banner {
-      .img-banner {
-        height: 1000px;
+    .alc-banner {
+      img {
+        height: 800px;
       }
-
-      .alcogolizm-banner-text {
-        .alcogolizm-subtitle {
-          max-width: 600px;
-        }
-      }
-
       .banner-cards-alcogolizm {
-        max-width: 900px;
         top: 34%;
         flex-direction: column;
         align-items: center;
@@ -412,16 +388,9 @@
 
 @media (max-width: 768px) {
   .hero {
-    .main-banner {
-      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          max-width: 500px;
-        }
-
-        .alcogolizm-subtitle {
-          max-width: 400px;
-        }
+    .alc-banner {
+      img {
+          height: clamp(940px, 65vh, 500px);
       }
     }
   }
@@ -429,23 +398,9 @@
 
 @media (max-width: 500px) {
   .hero {
-    .main-banner {      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          max-width: 300px;
-        }
-
-        .alcogolizm-subtitle {
-          max-width: 300px;
-        }
-      }
-
+    .alc-banner {      
       .banner-cards-alcogolizm {
         top: 38%;
-        .banner-card {
-          padding: 10px 20px;
-          max-width: 310px;
-        }
       }
     }
   }
@@ -453,11 +408,10 @@
 
 @media (max-width: 500px) {
   .hero {
-    .main-banner {  
-      padding: 50px 0px 0px;    
-
+    .alc-banner {  
+      padding: 50px 0px 0px;
       .banner-cards-alcogolizm {
-        top: 40%;
+        top: 38%;
         .banner-card {
           max-width: 270px;
         }

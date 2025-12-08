@@ -14,7 +14,7 @@ add_shortcode('alc_banner', function ($atts, $content = null) {
 add_shortcode('alc_banner_bg', function ($atts, $content = null) {
     $url = trim($content);
     return '
-        <div class="main-banner">
+        <div class="alc-banner">
             <img class="img-banner" src="' . esc_url($url) . '" alt="">
         ';
 });
