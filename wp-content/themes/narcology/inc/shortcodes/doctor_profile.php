@@ -59,34 +59,34 @@ add_shortcode('doctor-profile', function () {
         <div class="doctor-profile__schedule">
             <div class="doctor-profile__schedule-title">Часы приемы</div>
             <div class="doctor-profile__schedule-card">
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">ПН</div>
-                    <div class="doctor-profile__schedule-time">08:00-20:00</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">ВТ</div>
-                    <div class="doctor-profile__schedule-time">13:00-17:30</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">СР</div>
-                    <div class="doctor-profile__schedule-time">10:00-20:00</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">ЧТ</div>
-                    <div class="doctor-profile__schedule-time">08:00-20:00</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">ПТ</div>
-                    <div class="doctor-profile__schedule-time">08:00-20:00</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">СБ</div>
-                    <div class="doctor-profile__schedule-time">Выходной</div>
-                </div>
-                <div class="doctor-profile__schedule-row">
-                    <div class="doctor-profile__schedule-day">ВС</div>
-                    <div class="doctor-profile__schedule-time">Выходной</div>
-                </div>
+                <?php
+                $schedule = [
+                    ['day' => 'ПН', 'time' => '08:00-20:00'],
+                    ['day' => 'ВТ', 'time' => '13:00-17:30'],
+                    ['day' => 'СР', 'time' => '10:00-20:00'],
+                    ['day' => 'ЧТ', 'time' => '08:00-20:00'],
+                    ['day' => 'ПТ', 'time' => '08:00-20:00'],
+                    ['day' => 'СБ', 'time' => 'Выходной'],
+                    ['day' => 'ВС', 'time' => 'Выходной'],
+                ];
+                foreach ($schedule as $item) {
+
+                    $is_dayoff = stripos($item['time'], 'Выходной') !== false;
+                    $row_class = $is_dayoff
+                        ? 'doctor-profile__schedule-row doctor-profile__schedule-row--dayoff'
+                        : 'doctor-profile__schedule-row';
+                    ?>
+                    <div class="<?php echo esc_attr($row_class); ?>">
+                        <div class="doctor-profile__schedule-day"><?php echo esc_html(
+                            $item['day'],
+                        ); ?></div>
+                        <div class="doctor-profile__schedule-time"><?php echo esc_html(
+                            $item['time'],
+                        ); ?></div>
+                    </div>
+                    <?php
+                }
+                ?>
             </div>
         </div>
 
