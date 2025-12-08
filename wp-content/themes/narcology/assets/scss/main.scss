@@ -404,7 +404,7 @@ section.container_section {
 
 @media (max-width: 1400px) {
     .modal-window__content {
-        margin: 0 clamp(0px, 2vw, 20px);
+        margin: 0 auto;
         max-width: clamp(250px, 70vw, 1000px);
     }
 }
