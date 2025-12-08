@@ -41,6 +41,9 @@ body {
     .container {
         margin: 0 auto;
         width: 100%;
+
+        padding: 0;
+
         box-sizing: border-box;
 
         .container-section {
@@ -53,12 +56,14 @@ body {
 }
 
 section.container_section {
-    padding-top: 100px;
+    padding-top: clamp(60px, 6.25vw, 100px);
     padding-bottom: 0px;
+    padding-left: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
 }
 
 .section-title-h2 {
-    font-size: clamp(24px, 4vw, 40px);
+    font-size: clamp(27px, 2.3vw, 40px);
     font-weight: 700;
     margin: 0;
     text-transform: uppercase;
@@ -74,7 +79,7 @@ section.container_section {
 }
 
 .breadcrumbs {
-    font-size: 16px;
+    font-size: clamp(14px, 1.6vw, 16px);
     margin: 20px 0 25px;
     color: #777;
     margin: 0 auto;
@@ -97,13 +102,6 @@ section.container_section {
     }
 }
 
-
-@media (max-width: 1024px) {
-    .section-title-h2 {
-        font-size: 28px;
-    }
-}
-
 @media (max-width: 768px) {
     .site-main {
         .container {
@@ -111,19 +109,12 @@ section.container_section {
         }
     }
 
-    section.container_section {
-        padding-top: 60px;
-        padding-bottom: 0px;
-    }
-
     .section-title-h2 {
-        font-size: 30px;
-        padding: 0 15px;
         text-align: center;
     }
 
     .section-title-h2.background_color {
-        margin-left: 15px;
-        margin-right: 15px;
+        margin-left: 0;
+        margin-right: 0;
     }
 }

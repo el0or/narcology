@@ -5,8 +5,10 @@ if (!defined('ABSPATH')) {
 
 add_shortcode('screen_cf', function ($atts, $content = null) {
     $content = do_shortcode($content);
+    $content = preg_replace('/\s*<br\s*\/?>\s*/i', '', $content);
+    $content = trim($content);
 
-    return '<section class="section-form">
+    return '<section class="container_section"><section class="section-form">
         <div class="layout-shell">
             <div class="calculator" aria-labelledby="calculator-title">
                 ' .
@@ -14,13 +16,15 @@ add_shortcode('screen_cf', function ($atts, $content = null) {
         '
             </div>
         </div>
-    </section>';
+    </section></section>';
 });
 
 add_shortcode('screen_cf_background', function ($atts, $content = null) {
     $image_url = home_url('/' . ltrim(trim($content), '/'));
     if (!empty($image_url)) {
-        return '<style>.section-form { background-image: url(' . esc_url($image_url) . '); }</style>';
+        return '<style>.section-form { background-image: url(' .
+            esc_url($image_url) .
+            '); }</style>';
     }
     return '';
 });
@@ -53,7 +57,13 @@ add_shortcode('screen_cf7', function ($atts, $content = null) {
     add_filter(
         'wpcf7_form_elements',
         function ($form) {
-            $form = preg_replace('/<label([^>]*)>/', '<label class="form-field"$1>', $form);
+            $form = preg_replace(
+                '/<p[^>]*>\s*<label([^>]*)>/i',
+                '<label class="form-field"$1>',
+                $form,
+            );
+            $form = preg_replace('/<\/label>\s*<\/p>/i', '</label>', $form);
+            $form = preg_replace('/<p[^>]*>\s*<\/p>/i', '', $form);
             $form = preg_replace(
                 '/<input([^>]*type=["\']submit["\'][^>]*)>/',
                 '<button type="submit" class="calculator-form__submit">Рассчитать</button>',
@@ -61,6 +71,7 @@ add_shortcode('screen_cf7', function ($atts, $content = null) {
             );
             $form = preg_replace('/<span class="wpcf7-form-control-wrap[^"]*">/', '', $form);
             $form = preg_replace('/<\/span>/', '', $form);
+            $form = preg_replace('/\s*<br\s*\/?>\s*/i', '', $form);
             $form = preg_replace('/<br\s*\/?>/i', '', $form);
             return $form;
         },

@@ -1,45 +1,50 @@
 @use 'variables' as var;
 
 .guarantees {
-    padding-bottom: 50px;
+    padding-bottom: clamp(30px, 4vw, 50px);
 
     .guarantees-grid-img {
-        max-width: 1350px;
+        max-width: clamp(600px, 90vw, 1350px);
         margin: 0 auto;
         position: relative;
+        padding: 0 clamp(15px, 2vw, 20px);
+        box-sizing: border-box;
 
-        @media (max-width: 768px) {
-            display: flex !important;
-            flex-direction: column !important;
+        .guarantees-img {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+
+            img {
+                width: clamp(280px, 50vw, 900px);
+                height: clamp(320px, 57vw, 640px);
+                object-fit: cover;
+                border-radius: 20px;
+            }
         }
 
         .guarantee-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
+            grid-template-rows: auto auto;
             gap: 0;
             background-color: var.$white;
-            max-width: 800px;
-            width: 100%;
             position: absolute;
-            top: 2%;
-            left: 40%;
+            top: 50%;
+            transform: translateY(-50%);
+            left: clamp(10px, 35vw, 40%);
+            max-width: clamp(280px, 60vw, 800px);
+            right: clamp(15px, 2vw, 20px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-
-            @media (max-width: 768px) {
-                position: relative !important;
-                grid-template-columns: 1fr !important;
-                grid-template-rows: auto !important;
-                top: auto !important;
-                left: auto !important;
-            }
+            border-radius: 20px;
+            box-sizing: border-box;
 
             .guarantee-quadrant {
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
-                padding: 40px 30px;
+                padding: clamp(20px, 3vw, 40px) clamp(15px, 2.5vw, 30px);
                 border-right: 1px solid var.$grayLight;
                 border-bottom: 1px solid var.$grayLight;
 
@@ -52,8 +57,8 @@
                 }
 
                 .guarantee-icon {
-                    width: 80px;
-                    height: 80px;
+                    width: clamp(40px, 6vw, 80px);
+                    height: clamp(40px, 6vw, 80px);
                     background-color: var.$purpleLight;
                     border-radius: 12px;
                     display: flex;
@@ -62,203 +67,86 @@
                     flex-shrink: 0;
 
                     svg {
-                        width: 48px;
-                        height: 48px;
+                        width: clamp(24px, 4vw, 48px);
+                        height: clamp(24px, 4vw, 48px);
                         color: var.$purpleBase;
                         stroke: var.$purpleBase;
+                    }
+
+                    img {
+                        width: clamp(24px, 3vw, 48px);
+                        height: clamp(24px, 3vw, 48px);
                     }
                 }
 
                 .guarantee-text {
                     color: var.$text;
-                    font-size: 18px;
+                    font-size: clamp(14px, 1.6vw, 16px);
                     line-height: 1.5;
                     font-weight: 500;
-                    max-width: 300px;
-                    padding-top: 15px;
+                    max-width: clamp(200px, 25vw, 300px);
+                    padding-top: clamp(10px, 1.5vw, 15px);
                     margin: 0;
                 }
             }
         }
     }
 
-    @media (max-width: 1400px) {
-        padding-top: 50px;
+    @media (min-width: 769px) and (max-width: 1200px) {
         .guarantees-grid-img {
-            max-width: 1200px;
-
             .guarantee-grid {
-                max-width: 610px;
-                top: -5%;
-                left: 50%;
-
-                .guarantee-quadrant {
-                    .guarantee-text {
-                        font-size: 16px;
-                    }
-                }
-            }
-
-            .guarantees-img {
-                img {
-                    height: 500px;
-                    width: 700px;
-                }
-            }
-        }
-    }
-
-    @media (max-width: 1200px) {
-        .guarantees-grid-img {
-            max-width: 1000px;
-
-            .guarantee-grid {
-                max-width: 520px;
-                max-height: 400px;
-                top: -5%;
-                left: 50%;
-
-                .guarantee-quadrant {
-                    .guarantee-icon {
-                        height: 50px;
-                        width: 50px;
-
-                        img {
-                            height: 32px;
-                            width: 32px;
-                        }
-                    }
-
-                    .guarantee-text {
-                        font-size: 16px;
-                    }
-                }
-            }
-
-            .guarantees-img {
-                img {
-                    height: 420px;
-                    width: 600px;
-                }
-            }
-        }
-    }
-
-    @media (max-width: 1024px) {
-        .guarantees-grid-img {
-            max-width: 800px;
-
-            .guarantee-grid {
-                max-width: 480px;
-                max-height: 380px;
-                top: -5%;
-                left: 43%;
-
-                .guarantee-quadrant {
-                    padding: 20px 15px;
-
-                    .guarantee-icon {
-                        height: 50px;
-                        width: 50px;
-
-                        img {
-                            height: 32px;
-                            width: 32px;
-                        }
-                    }
-
-                    .guarantee-text {
-                        font-size: 14px;
-                    }
-                }
-            }
-
-            .guarantees-img {
-                img {
-                    height: 380px;
-                    width: 520px;
-                }
-            }
-        }
-    }
-
-    @media (max-width: 850px) {
-        .guarantees-grid-img {
-            max-width: 600px;
-
-            .guarantee-grid {
-                max-width: 400px;
-                max-height: 380px;
-                top: -5%;
-                left: 43%;
-
-                .guarantee-quadrant {
-                    padding: 20px 15px;
-
-                    .guarantee-icon {
-                        height: 40px;
-                        width: 40px;
-
-                        img {
-                            height: 24px;
-                            width: 24px;
-                        }
-                    }
-
-                    .guarantee-text {
-                        font-size: 13px;
-                    }
-                }
-            }
-
-            .guarantees-img {
-                img {
-                    height: 320px;
-                    width: 440px;
-                }
+                top: 50%;
+                transform: translateY(-50%);
+                left: clamp(10px, 40vw, 50%);
+                max-width: clamp(280px, 60vw, 800px);
+                right: clamp(15px, 2vw, 20px);
             }
         }
     }
 
     @media (max-width: 768px) {
-        & {
-            padding-bottom: 30px;
-            padding-left: 15px;
-            padding-right: 15px;
-        }
+        padding-bottom: 30px;
+        padding-left: 0;
+        padding-right: 0;
 
         .guarantees-grid-img {
             display: flex !important;
             flex-direction: column !important;
             position: relative;
             max-width: 100%;
+            padding: 0;
+            margin: 0;
 
             .guarantees-img {
                 width: 100%;
                 order: 1 !important;
                 display: flex;
-                justify-content: center;
+                justify-content: flex-start;
                 margin-bottom: 0;
 
                 img {
                     display: block !important;
                     width: 100%;
-                    max-width: 345px;
+                    max-width: 100%;
                     height: auto;
                     object-fit: cover;
-                    border-radius: 20px;
+                    border-radius: 0;
                 }
             }
 
             .guarantee-grid {
                 position: relative !important;
-                max-width: 345px;
-                width: 100%;
+                width: calc(100% - clamp(20px, 5vw, 40px));
+                max-width: 100%;
                 max-height: none;
                 height: auto;
                 margin: -120px auto 0 auto !important;
                 grid-template-columns: 1fr 1fr !important;
-                grid-template-rows: 1fr 1fr !important;
+                grid-template-rows: auto auto !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
                 border-radius: 20px;
                 order: 2 !important;
@@ -266,7 +154,7 @@
                 background-color: var.$white;
 
                 .guarantee-quadrant {
-                    padding: 20px;
+                    padding: clamp(16px, 2.5vw, 20px);
                     border-right: 1px solid var.$grayLight;
                     border-bottom: 1px solid var.$grayLight;
 
@@ -279,50 +167,23 @@
                     }
 
                     .guarantee-icon {
-                        width: 50px;
-                        height: 50px;
+                        width: clamp(40px, 6.5vw, 50px);
+                        height: clamp(40px, 6.5vw, 50px);
 
                         svg {
-                            width: 32px;
-                            height: 32px;
+                            width: clamp(28px, 4.5vw, 32px);
+                            height: clamp(28px, 4.5vw, 32px);
                         }
 
                         img {
-                            width: 32px;
-                            height: 32px;
+                            width: clamp(24px, 4vw, 32px);
+                            height: clamp(24px, 4vw, 32px);
                         }
                     }
 
                     .guarantee-text {
-                        font-size: 13px;
                         max-width: 100%;
                         line-height: 1.5;
-                    }
-                }
-            }
-        }
-    }
-
-    @media (max-width: 480px) {
-        .guarantees {
-            .guarantees-grid-img {
-                .guarantee-grid {
-                    .guarantee-quadrant {
-                        padding: 16px;
-
-                        .guarantee-icon {
-                            width: 40px;
-                            height: 40px;
-
-                            svg {
-                                width: 28px;
-                                height: 28px;
-                            }
-                        }
-
-                        .guarantee-text {
-                            font-size: 12px;
-                        }
                     }
                 }
             }
