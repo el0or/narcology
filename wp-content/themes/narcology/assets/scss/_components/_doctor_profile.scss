@@ -267,7 +267,7 @@
         align-items: center;
         gap: clamp(6px, 0.8vw, 8px);
         background: #5b4cd8;
-        padding: clamp(16px, 2vw, 24px) clamp(10px, 1.2vw, 14px);
+        padding: clamp(16px, 2vw, 24px) clamp(8px, 1vw, 14px);
         color: #fff;
         flex: 1;
         min-width: 0;
@@ -289,22 +289,28 @@
 
     &__schedule-day {
         font-weight: 700;
-        font-size: clamp(20px, 2.2vw, 28px);
-        line-height: 0.71;
+        font-size: clamp(12px, 1.5vw, 28px);
+        line-height: 1.2;
         letter-spacing: -0.0343em;
+        text-align: center;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
     }
 
     &__schedule-time {
         font-weight: 700;
-        font-size: clamp(20px, 2.2vw, 28px);
-        line-height: 0.71;
+        font-size: clamp(12px, 1.5vw, 28px);
+        line-height: 1.2;
         letter-spacing: -0.0343em;
+        text-align: center;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
     }
 
     &__schedule-row--dayoff {
         background: #ffffff;
         border-radius: clamp(12px, 1.5vw, 16px);
-        padding: clamp(16px, 2vw, 24px) clamp(10px, 1.2vw, 14px);
+        padding: clamp(16px, 2vw, 24px) clamp(8px, 1vw, 14px);
         color: #000000;
         margin: 0 clamp(4px, 0.5vw, 5px);
 
@@ -418,8 +424,23 @@
             display: none;
         }
 
+        &__meta-divider + &__meta-item {
+            margin-left: 0;
+        }
+
         &__schedule-card {
-            overflow-x: auto;
+            flex-wrap: wrap;
+            gap: clamp(8px, 1vw, 12px);
+        }
+
+        &__schedule-row {
+            flex: none;
+            width: 100%;
+            border-radius: clamp(12px, 1.5vw, 16px) !important;
+        }
+
+        &__schedule-row--dayoff {
+            margin: 0;
         }
     }
 }
