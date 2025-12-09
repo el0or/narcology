@@ -36,23 +36,25 @@
     }
 
     &__photo-gradient {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0) 50%,
-            rgba(255, 255, 255, 0.84) 74%,
-            rgba(255, 255, 255, 0.9) 84%,
-            #ffffff 100%
-        );
-        pointer-events: none;
+        display: none;
     }
 
-    &__rating {
+    &__rating-plate {
         position: absolute;
         left: 0;
         right: 0;
-        bottom: clamp(12px, 2vw, 20px);
+        bottom: 0;
+        background: #f8fbfd;
+        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+        padding: clamp(8px, 1vw, 12px) 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        border-radius: clamp(12px, 1.5vw, 24px) clamp(12px, 1.5vw, 24px) 0 0;
+    }
+
+    &__rating {
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -60,7 +62,6 @@
         gap: clamp(6px, 0.8vw, 10px);
         color: #4d4d4d;
         font-weight: 700;
-        text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
     }
 
     &__rating-content {

@@ -13,19 +13,20 @@ add_shortcode('doctor-profile', function () {
             <div class="doctor-profile__card">
                 <div class="doctor-profile__photo">
                     <img src="<?php echo esc_url($img); ?>" alt="Денис Кузнецов">
-                    <span class="doctor-profile__photo-gradient"></span>
-                    <div class="doctor-profile__rating">
-                        <div class="doctor-profile__rating-content">
-                            <span class="doctor-profile__rating-value">4,9</span>
-                            <span class="doctor-profile__rating-stars">
-                                <span class="doctor-profile__star">★</span>
-                                <span class="doctor-profile__star">★</span>
-                                <span class="doctor-profile__star">★</span>
-                                <span class="doctor-profile__star">★</span>
-                                <span class="doctor-profile__star doctor-profile__star--partial">★</span>
-                            </span>
+                    <div class="doctor-profile__rating-plate">
+                        <div class="doctor-profile__rating">
+                            <div class="doctor-profile__rating-content">
+                                <span class="doctor-profile__rating-value">4,9</span>
+                                <span class="doctor-profile__rating-stars">
+                                    <span class="doctor-profile__star">★</span>
+                                    <span class="doctor-profile__star">★</span>
+                                    <span class="doctor-profile__star">★</span>
+                                    <span class="doctor-profile__star">★</span>
+                                    <span class="doctor-profile__star doctor-profile__star--partial">★</span>
+                                </span>
+                            </div>
+                            <div class="doctor-profile__rating-label">Рейтинг врача</div>
                         </div>
-                        <div class="doctor-profile__rating-label">Рейтинг врача</div>
                     </div>
                 </div>
             </div>
