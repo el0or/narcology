@@ -177,14 +177,14 @@
     }
 
     &__meta-label {
-        font-size: clamp(20px, 2.2vw, 36px);
+        font-size: clamp(24px, 2.5vw, 36px);
         font-weight: 400;
         line-height: 0.78;
         letter-spacing: -0.0267em;
     }
 
     &__meta-value {
-        font-size: clamp(18px, 2vw, 32px);
+        font-size: clamp(20px, 2.2vw, 32px);
         font-weight: 700;
         line-height: 0.88;
         letter-spacing: -0.03em;
@@ -281,14 +281,14 @@
 
     &__schedule-day {
         font-weight: 700;
-        font-size: clamp(18px, 2vw, 28px);
+        font-size: clamp(20px, 2.2vw, 28px);
         line-height: 0.71;
         letter-spacing: -0.0343em;
     }
 
     &__schedule-time {
         font-weight: 700;
-        font-size: clamp(18px, 2vw, 28px);
+        font-size: clamp(20px, 2.2vw, 28px);
         line-height: 0.71;
         letter-spacing: -0.0343em;
     }
@@ -303,6 +303,7 @@
         .doctor-profile__schedule-day,
         .doctor-profile__schedule-time {
             color: #000000;
+            font-weight: 600;
         }
     }
 
@@ -316,7 +317,7 @@
 
     &__tab {
         text-transform: uppercase;
-        font-size: clamp(20px, 2.5vw, 36px);
+        font-size: clamp(24px, 2.5vw, 36px);
         font-weight: 400;
         line-height: 1.6;
         letter-spacing: -0.0867em;
@@ -368,7 +369,7 @@
         background: #ffffff;
         border-radius: clamp(12px, 1.5vw, 24px);
         padding: clamp(16px, 2vw, 32px);
-        font-size: clamp(18px, 2vw, 32px);
+        font-size: clamp(20px, 2.2vw, 32px);
         font-weight: 400;
         line-height: 1.3;
         color: #000;
