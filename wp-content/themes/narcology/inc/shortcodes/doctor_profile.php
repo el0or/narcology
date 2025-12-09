@@ -143,8 +143,18 @@ add_shortcode('doctor_profile_meta', function ($atts, $content = null) {
 add_shortcode('doctor_profile_meta_item', '__return_empty_string');
 
 add_shortcode('doctor_profile_excerpt', function ($atts, $content = null) {
-    $text = wpautop(wp_kses_post($content));
+    $text = do_shortcode((string) $content);
     return '<div class="doctor-profile__excerpt">' . $text . '</div>';
+});
+
+add_shortcode('doctor_profile_excerpt_lead', function ($atts, $content = null) {
+    $text = esc_html(trim((string) $content));
+    return '<div class="doctor-profile__excerpt-lead"><strong>' . $text . '</strong></div>';
+});
+
+add_shortcode('doctor_profile_excerpt_text', function ($atts, $content = null) {
+    $text = wpautop(wp_kses_post($content));
+    return '<div class="doctor-profile__excerpt-text">' . $text . '</div>';
 });
 
 add_shortcode('doctor_profile_button', function ($atts, $content = null) {
