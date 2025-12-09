@@ -62,19 +62,51 @@ add_shortcode('doctor-profile', function () {
                 <?php
                 $schedule = [
                     ['day' => 'ПН', 'time' => '08:00-20:00'],
-                    ['day' => 'ВТ', 'time' => '13:00-17:30'],
-                    ['day' => 'СР', 'time' => '10:00-20:00'],
+                    ['day' => 'ВТ', 'time' => 'Выходной'],
+                    ['day' => 'СР', 'time' => 'Выходной'],
                     ['day' => 'ЧТ', 'time' => '08:00-20:00'],
                     ['day' => 'ПТ', 'time' => '08:00-20:00'],
                     ['day' => 'СБ', 'time' => 'Выходной'],
-                    ['day' => 'ВС', 'time' => 'Выходной'],
+                    ['day' => 'ВС', 'time' => '08:00-20:00'],
                 ];
-                foreach ($schedule as $item) {
+
+                foreach ($schedule as $index => $item) {
 
                     $is_dayoff = stripos($item['time'], 'Выходной') !== false;
-                    $row_class = $is_dayoff
-                        ? 'doctor-profile__schedule-row doctor-profile__schedule-row--dayoff'
-                        : 'doctor-profile__schedule-row';
+
+                    $is_first_in_group = false;
+                    $is_last_in_group = false;
+
+                    if (!$is_dayoff) {
+                        $prev_index = $index - 1;
+                        $next_index = $index + 1;
+
+                        $is_first = $prev_index < 0;
+                        $is_last = $next_index >= count($schedule);
+
+                        $prev_is_dayoff =
+                            $is_first ||
+                            (isset($schedule[$prev_index]) &&
+                                stripos($schedule[$prev_index]['time'], 'Выходной') !== false);
+                        $next_is_dayoff =
+                            $is_last ||
+                            (isset($schedule[$next_index]) &&
+                                stripos($schedule[$next_index]['time'], 'Выходной') !== false);
+
+                        $is_first_in_group = $prev_is_dayoff;
+                        $is_last_in_group = $next_is_dayoff;
+                    }
+
+                    $row_class = 'doctor-profile__schedule-row';
+                    if ($is_dayoff) {
+                        $row_class .= ' doctor-profile__schedule-row--dayoff';
+                    }
+                    if ($is_first_in_group) {
+                        $row_class .= ' doctor-profile__schedule-row--first-in-group';
+                    }
+                    if ($is_last_in_group) {
+                        $row_class .= ' doctor-profile__schedule-row--last-in-group';
+                    }
                     ?>
                     <div class="<?php echo esc_attr($row_class); ?>">
                         <div class="doctor-profile__schedule-day"><?php echo esc_html(
