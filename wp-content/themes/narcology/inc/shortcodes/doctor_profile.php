@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 add_shortcode('doctor-profile', function () {
-    $img = home_url('/wp-content/themes/narcology/assets/images/doctors/doctor-profile.png');
+    $img = home_url('/wp-content/themes/narcology/assets/images/doctors/doctor4.png');
 
     ob_start();
     ?>
