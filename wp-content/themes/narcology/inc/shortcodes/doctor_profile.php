@@ -19,13 +19,27 @@ add_shortcode('doctor_profile_card', function ($atts, $content = null) {
 });
 
 add_shortcode('doctor_profile_photo', function ($atts, $content = null) {
-    $img = home_url('/' . ltrim(trim($content), '/'));
+    $content_str = (string) $content;
+    $inner = '';
+
+    $inner_start = strpos($content_str, '[');
+    if ($inner_start !== false) {
+        $img_raw = substr($content_str, 0, $inner_start);
+        $inner = substr($content_str, $inner_start);
+    } else {
+        $img_raw = $content_str;
+    }
+
+    $img = home_url('/' . ltrim(trim($img_raw), '/'));
+    $inner_html = do_shortcode($inner);
 
     return '
         <div class="doctor-profile__photo">
             <img src="' .
         esc_url($img) .
-        '" alt="">
+        '" alt="">' .
+        $inner_html .
+        '
         </div>
     ';
 });

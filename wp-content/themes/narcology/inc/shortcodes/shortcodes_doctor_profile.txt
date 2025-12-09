@@ -3,8 +3,7 @@
 [doctor_profile]
     [doctor_profile_grid]
         [doctor_profile_card]
-            [doctor_profile_photo]/wp-content/themes/narcology/assets/images/doctors/doctor4.png[/doctor_profile_photo]
-            [doctor_profile_rating]4,9[/doctor_profile_rating]
+            [doctor_profile_photo]/wp-content/themes/narcology/assets/images/doctors/doctor4.png[doctor_profile_rating]4,9[/doctor_profile_rating][/doctor_profile_photo]
         [/doctor_profile_card]
 
         [doctor_profile_content]
