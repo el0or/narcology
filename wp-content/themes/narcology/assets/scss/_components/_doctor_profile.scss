@@ -372,6 +372,36 @@
         }
     }
 
+    .doctor-profile__tab-panel[data-panel='documents'] .doctor-profile__button {
+        margin: clamp(8px, 1vw, 14px) auto 0 auto;
+        align-self: center;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 315px;
+        height: 60px;
+        padding: 17px 20px;
+        background: transparent;
+        color: #5b4cd8;
+        border: 1px solid #5b4cd8;
+        border-radius: 10px;
+        font-family: 'Nunito Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.1;
+        text-transform: uppercase;
+
+        &::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 8px solid #5b4cd8;
+        }
+    }
+
     @keyframes fadeIn {
         from {
             opacity: 0;
