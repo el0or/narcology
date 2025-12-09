@@ -3,171 +3,302 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
-add_shortcode('doctor-profile', function () {
-    $img = home_url('/wp-content/themes/narcology/assets/images/doctors/doctor4.png');
+add_shortcode('doctor_profile', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<section class="container_section doctor-profile">' . $content . '</section>';
+});
 
-    ob_start();
-    ?>
-    <section class="container_section doctor-profile">
-        <div class="doctor-profile__grid">
-            <div class="doctor-profile__card">
-                <div class="doctor-profile__photo">
-                    <img src="<?php echo esc_url($img); ?>" alt="Денис Кузнецов">
-                    <div class="doctor-profile__rating-plate">
-                        <div class="doctor-profile__rating">
-                            <div class="doctor-profile__rating-content">
-                                <span class="doctor-profile__rating-value">4,9</span>
-                                <span class="doctor-profile__rating-stars">
-                                    <span class="doctor-profile__star">★</span>
-                                    <span class="doctor-profile__star">★</span>
-                                    <span class="doctor-profile__star">★</span>
-                                    <span class="doctor-profile__star">★</span>
-                                    <span class="doctor-profile__star doctor-profile__star--partial">★</span>
-                                </span>
-                            </div>
-                            <div class="doctor-profile__rating-label">Рейтинг врача</div>
-                        </div>
-                    </div>
+add_shortcode('doctor_profile_grid', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<div class="doctor-profile__grid">' . $content . '</div>';
+});
+
+add_shortcode('doctor_profile_card', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<div class="doctor-profile__card">' . $content . '</div>';
+});
+
+add_shortcode('doctor_profile_photo', function ($atts, $content = null) {
+    $img = home_url('/' . ltrim(trim($content), '/'));
+
+    return '
+        <div class="doctor-profile__photo">
+            <img src="' .
+        esc_url($img) .
+        '" alt="">
+        </div>
+    ';
+});
+
+add_shortcode('doctor_profile_rating', function ($atts, $content = null) {
+    $value_raw = trim((string) $content);
+    $value = floatval(str_replace(',', '.', $value_raw));
+    $rating_value = $value > 0 ? number_format($value, 1, ',', '') : esc_html($value_raw);
+
+    $max_stars = 5;
+    $full_stars = (int) floor($value);
+    $has_partial = $value - $full_stars >= 0.1 && $full_stars < $max_stars;
+
+    $stars = '';
+    for ($i = 0; $i < $max_stars; $i++) {
+        $class = 'doctor-profile__star';
+        if ($i < $full_stars) {
+            // full star
+        } elseif ($i === $full_stars && $has_partial) {
+            $class .= ' doctor-profile__star--partial';
+        }
+        $stars .= '<span class="' . esc_attr($class) . '">★</span>';
+    }
+
+    return '
+        <div class="doctor-profile__rating-plate">
+            <div class="doctor-profile__rating">
+                <div class="doctor-profile__rating-content">
+                    <span class="doctor-profile__rating-value">' .
+        esc_html($rating_value) .
+        '</span>
+                    <span class="doctor-profile__rating-stars">' .
+        $stars .
+        '</span>
                 </div>
-            </div>
-
-            <div class="doctor-profile__content">
-                <div class="doctor-profile__header">
-                    <span class="doctor-profile__accent"></span>
-                    <div>
-                        <div class="doctor-profile__name">Денис Кузнецов</div>
-                        <div class="doctor-profile__role">Нарколог</div>
-                    </div>
-                </div>
-
-                <div class="doctor-profile__meta">
-                    <div class="doctor-profile__meta-item">
-                        <div class="doctor-profile__meta-label">Категория:</div>
-                        <div class="doctor-profile__meta-value">Высшая</div>
-                    </div>
-                    <div class="doctor-profile__meta-divider"></div>
-                    <div class="doctor-profile__meta-item">
-                        <div class="doctor-profile__meta-label">Опыт:</div>
-                        <div class="doctor-profile__meta-value">6 года</div>
-                    </div>
-                    <div class="doctor-profile__meta-divider"></div>
-                    <div class="doctor-profile__meta-item">
-                        <div class="doctor-profile__meta-label">Прямая почта врача :</div>
-                        <div class="doctor-profile__meta-value">name@clinica.ru</div>
-                    </div>
-                </div>
-
-                <p class="doctor-profile__excerpt">
-                    <strong>Врач клиники “Название”, Краснодар</strong><br><br>
-                    Молодой и целеустремлённый специалист, посвятивший себя помощи людям, сталкивающимся с зависимостями. Шефиха Диляверовна сочетает современные медицинские знания и эмпатию, что помогает пациентам чувствовать поддержку и веру в выздоровление.
-                </p>
-
-                <button type="button" class="doctor-profile__button">Заказаться на прием</button>
+                <div class="doctor-profile__rating-label">Рейтинг врача</div>
             </div>
         </div>
+    ';
+});
 
+add_shortcode('doctor_profile_content', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<div class="doctor-profile__content">' . $content . '</div>';
+});
+
+add_shortcode('doctor_profile_header', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '
+        <div class="doctor-profile__header">
+            <span class="doctor-profile__accent"></span>
+            <div>' .
+        $content .
+        '</div>
+        </div>
+    ';
+});
+
+add_shortcode('doctor_profile_name', function ($atts, $content = null) {
+    return '<div class="doctor-profile__name">' . esc_html(trim($content)) . '</div>';
+});
+
+add_shortcode('doctor_profile_role', function ($atts, $content = null) {
+    return '<div class="doctor-profile__role">' . esc_html(trim($content)) . '</div>';
+});
+
+add_shortcode('doctor_profile_meta', function ($atts, $content = null) {
+    preg_match_all(
+        '/\[doctor_profile_meta_item\](.*?)\[\/doctor_profile_meta_item\]/is',
+        (string) $content,
+        $matches,
+    );
+
+    $items_html = '';
+    $count = count($matches[1]);
+
+    foreach ($matches[1] as $index => $raw_item) {
+        $parts = array_pad(explode('|', trim($raw_item)), 2, '');
+        $label = trim($parts[0]);
+        $value = trim($parts[1]);
+
+        $items_html .=
+            '
+            <div class="doctor-profile__meta-item">
+                <div class="doctor-profile__meta-label">' .
+            esc_html($label) .
+            '</div>
+                <div class="doctor-profile__meta-value">' .
+            esc_html($value) .
+            '</div>
+            </div>
+        ';
+
+        if ($index < $count - 1) {
+            $items_html .= '<div class="doctor-profile__meta-divider"></div>';
+        }
+    }
+
+    return '<div class="doctor-profile__meta">' . $items_html . '</div>';
+});
+add_shortcode('doctor_profile_meta_item', '__return_empty_string');
+
+add_shortcode('doctor_profile_excerpt', function ($atts, $content = null) {
+    $text = wpautop(wp_kses_post($content));
+    return '<div class="doctor-profile__excerpt">' . $text . '</div>';
+});
+
+add_shortcode('doctor_profile_button', function ($atts, $content = null) {
+    return '<button type="button" class="doctor-profile__button">' .
+        esc_html(trim($content)) .
+        '</button>';
+});
+
+add_shortcode('doctor_profile_schedule', function ($atts, $content = null) {
+    preg_match_all(
+        '/\[doctor_profile_schedule_item\](.*?)\[\/doctor_profile_schedule_item\]/is',
+        (string) $content,
+        $matches,
+    );
+
+    $items = [];
+    foreach ($matches[1] as $raw_item) {
+        $parts = array_pad(explode('|', trim($raw_item)), 2, '');
+        $items[] = [
+            'day' => trim($parts[0]),
+            'time' => trim($parts[1]),
+        ];
+    }
+
+    $rows_html = '';
+    $count = count($items);
+
+    foreach ($items as $index => $item) {
+        $is_dayoff = stripos($item['time'], 'Выходной') !== false;
+
+        $is_first_in_group = false;
+        $is_last_in_group = false;
+
+        if (!$is_dayoff) {
+            $prev_index = $index - 1;
+            $next_index = $index + 1;
+
+            $is_first = $prev_index < 0;
+            $is_last = $next_index >= $count;
+
+            $prev_is_dayoff =
+                $is_first ||
+                (isset($items[$prev_index]) &&
+                    stripos($items[$prev_index]['time'], 'Выходной') !== false);
+            $next_is_dayoff =
+                $is_last ||
+                (isset($items[$next_index]) &&
+                    stripos($items[$next_index]['time'], 'Выходной') !== false);
+
+            $is_first_in_group = $prev_is_dayoff;
+            $is_last_in_group = $next_is_dayoff;
+        }
+
+        $row_class = 'doctor-profile__schedule-row';
+        if ($is_dayoff) {
+            $row_class .= ' doctor-profile__schedule-row--dayoff';
+        }
+        if ($is_first_in_group) {
+            $row_class .= ' doctor-profile__schedule-row--first-in-group';
+        }
+        if ($is_last_in_group) {
+            $row_class .= ' doctor-profile__schedule-row--last-in-group';
+        }
+
+        $rows_html .=
+            '
+            <div class="' .
+            esc_attr($row_class) .
+            '">
+                <div class="doctor-profile__schedule-day">' .
+            esc_html($item['day']) .
+            '</div>
+                <div class="doctor-profile__schedule-time">' .
+            esc_html($item['time']) .
+            '</div>
+            </div>
+        ';
+    }
+
+    return '
         <div class="doctor-profile__schedule">
             <div class="doctor-profile__schedule-title">Часы приемы</div>
             <div class="doctor-profile__schedule-card">
-                <?php
-                $schedule = [
-                    ['day' => 'ПН', 'time' => '08:00-20:00'],
-                    ['day' => 'ВТ', 'time' => 'Выходной'],
-                    ['day' => 'СР', 'time' => 'Выходной'],
-                    ['day' => 'ЧТ', 'time' => '08:00-20:00'],
-                    ['day' => 'ПТ', 'time' => '08:00-20:00'],
-                    ['day' => 'СБ', 'time' => 'Выходной'],
-                    ['day' => 'ВС', 'time' => '08:00-20:00'],
-                ];
-
-                foreach ($schedule as $index => $item) {
-
-                    $is_dayoff = stripos($item['time'], 'Выходной') !== false;
-
-                    $is_first_in_group = false;
-                    $is_last_in_group = false;
-
-                    if (!$is_dayoff) {
-                        $prev_index = $index - 1;
-                        $next_index = $index + 1;
-
-                        $is_first = $prev_index < 0;
-                        $is_last = $next_index >= count($schedule);
-
-                        $prev_is_dayoff =
-                            $is_first ||
-                            (isset($schedule[$prev_index]) &&
-                                stripos($schedule[$prev_index]['time'], 'Выходной') !== false);
-                        $next_is_dayoff =
-                            $is_last ||
-                            (isset($schedule[$next_index]) &&
-                                stripos($schedule[$next_index]['time'], 'Выходной') !== false);
-
-                        $is_first_in_group = $prev_is_dayoff;
-                        $is_last_in_group = $next_is_dayoff;
-                    }
-
-                    $row_class = 'doctor-profile__schedule-row';
-                    if ($is_dayoff) {
-                        $row_class .= ' doctor-profile__schedule-row--dayoff';
-                    }
-                    if ($is_first_in_group) {
-                        $row_class .= ' doctor-profile__schedule-row--first-in-group';
-                    }
-                    if ($is_last_in_group) {
-                        $row_class .= ' doctor-profile__schedule-row--last-in-group';
-                    }
-                    ?>
-                    <div class="<?php echo esc_attr($row_class); ?>">
-                        <div class="doctor-profile__schedule-day"><?php echo esc_html(
-                            $item['day'],
-                        ); ?></div>
-                        <div class="doctor-profile__schedule-time"><?php echo esc_html(
-                            $item['time'],
-                        ); ?></div>
-                    </div>
-                    <?php
-                }
-                ?>
+                ' .
+        $rows_html .
+        '
             </div>
         </div>
-
-        <div class="doctor-profile__tabs">
-            <button type="button" class="doctor-profile__tab doctor-profile__tab--active" data-tab="about">О Враче</button>
-            <button type="button" class="doctor-profile__tab" data-tab="education">образование и опыт</button>
-            <button type="button" class="doctor-profile__tab" data-tab="documents">документы</button>
-            <button type="button" class="doctor-profile__tab" data-tab="reviews">отзывы</button>
-        </div>
-
-        <div class="doctor-profile__tabs-content">
-            <div class="doctor-profile__tab-panel doctor-profile__tab-panel--active" data-panel="about">
-                <div class="doctor-profile__text">
-                    Зависимость — состояние, когда человек психологически и физически испытывает сильное желание или потребность в конкретном объекте. Стадии алкоголизма соответственно включают в себя постепенную алкогольную зависимость от спиртных напитков. Она может быть больше или меньше. Употребление этанола помогает справиться со стрессом или временно улучшить состояние, приводящее к появлению абстинентного синдрома. Сильно этому подвержены мужчины из-за устройства ДНК, но есть доля неумеренно пьющих и среди женщин.
-                    <br><br>
-                    Другие названия заболевания: алкогольная аддикция, алкоголизм, этилизм. Основные симптомы: чрезмерное употребление большого количества спиртного, отсутствие меры, абстиненция (нервозность, тошнота, потряхивание, бессонница), увеличение толерантности к крепким напиткам, игнорирование негативных последствий. Лечением занимается: врач-психотерапевт, психиатр, нарколог.
-                </div>
-            </div>
-
-            <div class="doctor-profile__tab-panel" data-panel="education">
-                <div class="doctor-profile__text">
-                    Образование и профессиональный опыт врача играют ключевую роль в качестве медицинской помощи. Специалист с высшим медицинским образованием и многолетним опытом работы способен эффективно диагностировать и лечить различные формы зависимостей.
-                    <br><br>
-                    Профессиональная подготовка включает глубокое изучение наркологии, психиатрии и психотерапии, что позволяет комплексно подходить к решению проблем пациентов.
-                </div>
-            </div>
-
-            <div class="doctor-profile__tab-panel" data-panel="documents">
-                <div class="doctor-profile__text">
-                    Все необходимые документы, подтверждающие квалификацию и право на ведение медицинской деятельности, находятся в открытом доступе. Врач имеет действующие лицензии и сертификаты, которые регулярно обновляются в соответствии с требованиями законодательства.
-                </div>
-            </div>
-
-            <div class="doctor-profile__tab-panel" data-panel="reviews">
-                <div class="doctor-profile__text">
-                    Отзывы пациентов являются важным показателем качества медицинских услуг. Многие пациенты отмечают профессионализм, внимательность и индивидуальный подход к каждому случаю. Положительные результаты лечения подтверждают эффективность применяемых методик.
-                </div>
-            </div>
-        </div>
-    </section>
-    <?php return ob_get_clean();
+    ';
 });
+
+add_shortcode('doctor_profile_tabs', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<div class="doctor-profile__tabs">' . $content . '</div>';
+});
+
+add_shortcode('doctor_profile_tab_buttons', function ($atts, $content = null) {
+    preg_match_all(
+        '/\[doctor_profile_tab_button\](.*?)\[\/doctor_profile_tab_button\]/is',
+        (string) $content,
+        $matches,
+    );
+
+    $buttons_html = '';
+    foreach ($matches[1] as $index => $raw_button) {
+        $parts = array_pad(explode('|', trim($raw_button)), 2, '');
+        $slug = sanitize_title($parts[0]);
+        $label = trim($parts[1]);
+        $is_active = $index === 0;
+
+        $class = 'doctor-profile__tab';
+        if ($is_active) {
+            $class .= ' doctor-profile__tab--active';
+        }
+
+        $buttons_html .=
+            '
+            <button type="button" class="' .
+            esc_attr($class) .
+            '" data-tab="' .
+            esc_attr($slug) .
+            '">' .
+            esc_html($label) .
+            '</button>
+        ';
+    }
+
+    return '<div class="doctor-profile__tabs">' . $buttons_html . '</div>';
+});
+
+add_shortcode('doctor_profile_tabs_content', function ($atts, $content = null) {
+    preg_match_all(
+        '/\[doctor_profile_tab_panel\](.*?)\[\/doctor_profile_tab_panel\]/is',
+        (string) $content,
+        $matches,
+    );
+
+    $panels_html = '';
+    foreach ($matches[1] as $index => $raw_panel) {
+        $parts = array_pad(explode('|', $raw_panel, 2), 2, '');
+        $slug = sanitize_title(trim($parts[0]));
+        $body = wpautop(wp_kses_post($parts[1]));
+        $is_active = $index === 0;
+
+        $class = 'doctor-profile__tab-panel';
+        if ($is_active) {
+            $class .= ' doctor-profile__tab-panel--active';
+        }
+
+        $panels_html .=
+            '
+            <div class="' .
+            esc_attr($class) .
+            '" data-panel="' .
+            esc_attr($slug) .
+            '">
+                <div class="doctor-profile__text">
+                    ' .
+            $body .
+            '
+                </div>
+            </div>
+        ';
+    }
+
+    return '<div class="doctor-profile__tabs-content">' . $panels_html . '</div>';
+});
+
+add_shortcode('doctor_profile_schedule_item', '__return_empty_string');
+add_shortcode('doctor_profile_tab_button', '__return_empty_string');
+add_shortcode('doctor_profile_tab_panel', '__return_empty_string');

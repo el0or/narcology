@@ -288,3 +288,57 @@
 [/screen_articles_grid]
 [/screen_articles]
 [/screen]
+
+
+[doctor_profile]
+    [doctor_profile_grid]
+        [doctor_profile_card]
+            [doctor_profile_photo]/wp-content/themes/narcology/assets/images/doctors/doctor4.png[/doctor_profile_photo]
+            [doctor_profile_rating]4,9[/doctor_profile_rating]
+        [/doctor_profile_card]
+
+        [doctor_profile_content]
+            [doctor_profile_header]
+                [doctor_profile_name]Денис Кузнецов[/doctor_profile_name]
+                [doctor_profile_role]Нарколог[/doctor_profile_role]
+            [/doctor_profile_header]
+
+            [doctor_profile_meta]
+                [doctor_profile_meta_item]Категория:|Высшая[/doctor_profile_meta_item]
+                [doctor_profile_meta_item]Опыт:|6 года[/doctor_profile_meta_item]
+                [doctor_profile_meta_item]Прямая почта врача :|name@clinica.ru[/doctor_profile_meta_item]
+            [/doctor_profile_meta]
+
+            [doctor_profile_excerpt]
+                <strong>Врач клиники “Название”, Краснодар</strong><br><br>
+                Молодой и целеустремлённый специалист, посвятивший себя помощи людям, сталкивающимся с зависимостями. Шефиха Диляверовна сочетает современные медицинские знания и эмпатию, что помогает пациентам чувствовать поддержку и веру в выздоровление.
+            [/doctor_profile_excerpt]
+
+            [doctor_profile_button]Заказаться на прием[/doctor_profile_button]
+        [/doctor_profile_content]
+    [/doctor_profile_grid]
+
+    [doctor_profile_schedule]
+        [doctor_profile_schedule_item]ПН|08:00-20:00[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]ВТ|Выходной[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]СР|Выходной[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]ЧТ|08:00-20:00[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]ПТ|08:00-20:00[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]СБ|Выходной[/doctor_profile_schedule_item]
+        [doctor_profile_schedule_item]ВС|08:00-20:00[/doctor_profile_schedule_item]
+    [/doctor_profile_schedule]
+
+    [doctor_profile_tab_buttons]
+        [doctor_profile_tab_button]about|О Враче[/doctor_profile_tab_button]
+        [doctor_profile_tab_button]education|образование и опыт[/doctor_profile_tab_button]
+        [doctor_profile_tab_button]documents|документы[/doctor_profile_tab_button]
+        [doctor_profile_tab_button]reviews|отзывы[/doctor_profile_tab_button]
+    [/doctor_profile_tab_buttons]
+
+    [doctor_profile_tabs_content]
+        [doctor_profile_tab_panel]about|Зависимость — состояние, когда человек психологически и физически испытывает сильное желание или потребность в конкретном объекте. Стадии алкоголизма соответственно включают в себя постепенную алкогольную зависимость от спиртных напитков. Она может быть больше или меньше. Употребление этанола помогает справиться со стрессом или временно улучшить состояние, приводящее к появлению абстинентного синдрома. Сильно этому подвержены мужчины из-за устройства ДНК, но есть доля неумеренно пьющих и среди женщин.<br><br>Другие названия заболевания: алкогольная аддикция, алкоголизм, этилизм. Основные симптомы: чрезмерное употребление большого количества спиртного, отсутствие меры, абстиненция (нервозность, тошнота, потряхивание, бессонница), увеличение толерантности к крепким напиткам, игнорирование негативных последствий. Лечением занимается: врач-психотерапевт, психиатр, нарколог.[/doctor_profile_tab_panel]
+        [doctor_profile_tab_panel]education|Образование и профессиональный опыт врача играют ключевую роль в качестве медицинской помощи. Специалист с высшим медицинским образованием и многолетним опытом работы способен эффективно диагностировать и лечить различные формы зависимостей.<br><br>Профессиональная подготовка включает глубокое изучение наркологии, психиатрии и психотерапии, что позволяет комплексно подходить к решению проблем пациентов.[/doctor_profile_tab_panel]
+        [doctor_profile_tab_panel]documents|Все необходимые документы, подтверждающие квалификацию и право на ведение медицинской деятельности, находятся в открытом доступе. Врач имеет действующие лицензии и сертификаты, которые регулярно обновляются в соответствии с требованиями законодательства.[/doctor_profile_tab_panel]
+        [doctor_profile_tab_panel]reviews|Отзывы пациентов являются важным показателем качества медицинских услуг. Многие пациенты отмечают профессионализм, внимательность и индивидуальный подход к каждому случаю. Положительные результаты лечения подтверждают эффективность применяемых методик.[/doctor_profile_tab_panel]
+    [/doctor_profile_tabs_content]
+[/doctor_profile]
