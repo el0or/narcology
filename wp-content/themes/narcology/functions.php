@@ -172,6 +172,14 @@ function enqueue_swiper_assets()
     );
 
     wp_enqueue_script(
+        'doctor-profile-reviews',
+        get_template_directory_uri() . '/assets/js/doctor-profile-reviews.js',
+        ['swiper-js'],
+        filemtime(get_template_directory() . '/assets/js/doctor-profile-reviews.js'),
+        true,
+    );
+
+    wp_enqueue_script(
         'certificates-lightbox',
         get_template_directory_uri() . '/assets/js/certificates-lightbox.js',
         [],

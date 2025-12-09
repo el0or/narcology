@@ -286,7 +286,9 @@ add_shortcode('doctor_profile_tabs_content', function ($atts, $content = null) {
     foreach ($matches[1] as $index => $raw_panel) {
         $parts = array_pad(explode('|', $raw_panel, 2), 2, '');
         $slug = sanitize_title(trim($parts[0]));
-        $body = wpautop(wp_kses_post($parts[1]));
+        $body_raw = isset($parts[1]) ? $parts[1] : '';
+        $has_shortcode = strpos($body_raw, '[') !== false;
+        $body = $has_shortcode ? do_shortcode($body_raw) : wpautop(wp_kses_post($body_raw));
         $is_active = $index === 0;
 
         $class = 'doctor-profile__tab-panel';
@@ -316,3 +318,76 @@ add_shortcode('doctor_profile_tabs_content', function ($atts, $content = null) {
 add_shortcode('doctor_profile_schedule_item', '__return_empty_string');
 add_shortcode('doctor_profile_tab_button', '__return_empty_string');
 add_shortcode('doctor_profile_tab_panel', '__return_empty_string');
+
+add_shortcode('doctor_profile_reviews_slider', function ($atts, $content = null) {
+    $slides = do_shortcode($content);
+
+    if (trim($slides) === '') {
+        return '';
+    }
+
+    return '
+        <div class="doctor-profile__reviews">
+            <div class="doctor-profile__reviews-controls">
+                <button type="button" class="articles__control articles__control--prev doctor-profile-reviews-button-prev" aria-label="Назад">
+                    <span>&lt;</span>
+                </button>
+                <button type="button" class="articles__control articles__control--next doctor-profile-reviews-button-next" aria-label="Вперед">
+                    <span>&gt;</span>
+                </button>
+            </div>
+            <div class="doctor-profile__reviews-slider swiper doctorProfileReviewsSwiper">
+                <div class="swiper-wrapper">
+                    ' .
+        $slides .
+        '
+                </div>
+            </div>
+        </div>
+    ';
+});
+
+add_shortcode('doctor_profile_review_slide', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+
+    if (trim($content) === '') {
+        return '';
+    }
+
+    return '
+        <div class="swiper-slide">
+            <article class="doctor-profile__review-card">
+                ' .
+        $content .
+        '
+            </article>
+        </div>
+    ';
+});
+
+add_shortcode('doctor_profile_review_author', function ($atts, $content = null) {
+    return '<div class="doctor-profile__review-author">' .
+        esc_html(trim((string) $content)) .
+        '</div>';
+});
+
+add_shortcode('doctor_profile_review_meta', function ($atts, $content = null) {
+    $items = array_filter(array_map('trim', explode('|', (string) $content)));
+
+    if (empty($items)) {
+        return '';
+    }
+
+    $meta_html = '';
+    foreach ($items as $item) {
+        $meta_html .=
+            '<span class="doctor-profile__review-meta-item">' . esc_html($item) . '</span>';
+    }
+
+    return '<div class="doctor-profile__review-meta">' . $meta_html . '</div>';
+});
+
+add_shortcode('doctor_profile_review_text', function ($atts, $content = null) {
+    $text = wpautop(wp_kses_post($content));
+    return '<div class="doctor-profile__review-text">' . $text . '</div>';
+});
