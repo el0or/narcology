@@ -1,0 +1,21 @@
+@use 'variables' as var;
+
+.clinic_block {
+    background-color: var.$purpleLightest;
+    margin: clamp(60px, 6.25vw, 100px) 0px;
+
+    &_text {
+        max-width: 1380px;
+        margin: 0 auto;
+    }
+
+    &_subtitle {
+        font-size: clamp(14px, 3vw, 32px);
+        font-weight: 500;
+        margin-top: clamp(10px, 2vw, 20px);
+    }
+
+    &_title {
+        font-size: clamp(24px, 3vw, 40px);
+    }    
+}
