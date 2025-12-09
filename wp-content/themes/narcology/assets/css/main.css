@@ -4923,7 +4923,7 @@ section.container_section:has(.doctors-cards) {
   align-items: center;
   gap: clamp(6px, 0.8vw, 8px);
   background: #5b4cd8;
-  padding: clamp(10px, 1.2vw, 14px);
+  padding: clamp(16px, 2vw, 24px) clamp(10px, 1.2vw, 14px);
   color: #fff;
   flex: 1;
   min-width: 0;
@@ -4954,7 +4954,7 @@ section.container_section:has(.doctors-cards) {
 .doctor-profile__schedule-row--dayoff {
   background: #ffffff;
   border-radius: clamp(12px, 1.5vw, 16px);
-  padding: clamp(10px, 1.2vw, 14px);
+  padding: clamp(16px, 2vw, 24px) clamp(10px, 1.2vw, 14px);
   color: #000000;
   margin: 0 clamp(4px, 0.5vw, 5px);
 }
