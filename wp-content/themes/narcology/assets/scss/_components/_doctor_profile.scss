@@ -272,6 +272,7 @@
         grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: clamp(10px, 1.2vw, 12px);
         align-items: center;
+        border-bottom: 10px solid #ffe073;
     }
 
     &__tab {
@@ -297,11 +298,6 @@
     &__tab--active {
         color: #5b4cd8;
         font-weight: 700;
-        background: #ffe073;
-
-        &:hover {
-            background: #ffe073;
-        }
     }
 
     &__tabs-content {
