@@ -458,8 +458,8 @@
         pointer-events: auto;
         position: relative;
         z-index: 2;
-        width: 54px;
-        height: 54px;
+        width: clamp(44px, 4vw, 54px);
+        height: clamp(44px, 4vw, 54px);
         top: 50%;
         transform: translateY(-50%);
         transition:
@@ -473,11 +473,11 @@
     }
 
     &__reviews-controls .articles__control--prev {
-        left: -26px;
+        left: clamp(-26px, -3vw, -16px);
     }
 
     &__reviews-controls .articles__control--next {
-        right: -26px;
+        right: clamp(-26px, -3vw, -16px);
     }
 
     &__reviews-slider .swiper-wrapper {

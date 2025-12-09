@@ -5138,8 +5138,8 @@ section.container_section:has(.doctors-cards) {
   pointer-events: auto;
   position: relative;
   z-index: 2;
-  width: 54px;
-  height: 54px;
+  width: clamp(44px, 4vw, 54px);
+  height: clamp(44px, 4vw, 54px);
   top: 50%;
   transform: translateY(-50%);
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -5148,10 +5148,10 @@ section.container_section:has(.doctors-cards) {
   transform: translateY(-50%) scale(1.05);
 }
 .doctor-profile__reviews-controls .articles__control--prev {
-  left: -26px;
+  left: clamp(-26px, -3vw, -16px);
 }
 .doctor-profile__reviews-controls .articles__control--next {
-  right: -26px;
+  right: clamp(-26px, -3vw, -16px);
 }
 .doctor-profile__reviews-slider .swiper-wrapper {
   align-items: stretch;
