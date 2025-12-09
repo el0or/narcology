@@ -372,6 +372,10 @@
         }
     }
 
+    .doctor-profile__tab-panel[data-panel='documents'] {
+        text-align: center;
+    }
+
     .doctor-profile__tab-panel[data-panel='documents'] .doctor-profile__button {
         margin: clamp(8px, 1vw, 14px) auto 0 auto;
         align-self: center;
