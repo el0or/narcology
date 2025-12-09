@@ -54,12 +54,20 @@
         right: 0;
         bottom: clamp(12px, 2vw, 20px);
         display: flex;
+        flex-direction: column;
         justify-content: center;
-        gap: clamp(8px, 1vw, 12px);
         align-items: center;
+        gap: clamp(6px, 0.8vw, 10px);
         color: #4d4d4d;
         font-weight: 700;
         text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    &__rating-content {
+        display: flex;
+        justify-content: center;
+        gap: clamp(8px, 1vw, 12px);
+        align-items: center;
     }
 
     &__rating-value {
@@ -70,9 +78,39 @@
     }
 
     &__rating-stars {
+        display: flex;
+        gap: clamp(4px, 0.5vw, 6px);
+        align-items: center;
+    }
+
+    &__star {
         color: #ffcc00;
-        letter-spacing: 4px;
         font-size: clamp(20px, 2.5vw, 30px);
+        line-height: 1;
+    }
+
+    &__star--partial {
+        position: relative;
+        color: #cccccc;
+
+        &::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #ffcc00;
+            width: 50%;
+            overflow: hidden;
+            font-size: clamp(20px, 2.5vw, 30px);
+            line-height: 1;
+        }
+    }
+
+    &__rating-label {
+        font-size: clamp(14px, 1.5vw, 20px);
+        font-weight: 400;
+        color: #4d4d4d;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
     &__content {
