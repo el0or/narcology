@@ -33,6 +33,7 @@
             cursor: pointer;
             padding: 0;
             transition: transform 0.15s ease, opacity 0.15s ease;
+            text-decoration: none;
         }
 
         .circle-pagination__item--active {
@@ -178,6 +179,8 @@
     }
 
     &__cta {
+        text-decoration: none;
+        text-align: center;
         margin-top: auto;
         border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
         border-radius: clamp(10px, 1.2vw, 12px);
@@ -226,7 +229,7 @@
     .articles {
         &__wrapper {
             .articles__grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1frs;
             }
         }   
     }
