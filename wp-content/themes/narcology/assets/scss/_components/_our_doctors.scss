@@ -21,20 +21,23 @@
     margin: 0 auto;
 
     .layout-shell {
-        width: 100%;
         display: flex;
         align-items: center;
         justify-content: center;
+        background-color: var.$purpleLightest;
+        padding: 20px;
+        border-radius: 18px;
 
         .calculator {
-            width: min(940px, 100%);
+            width: min(320px, 100%);
             background: var.$white;
             border-radius: 20px;
-            padding: clamp(32px, 6vw, 56px);
+            padding: clamp(18px, 6vw, 36px) clamp(32px, 6vw, 56px);
             text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            height: min(400px, 100%);
+            gap: 20px;
             backdrop-filter: blur(12px);
 
             .calculator_close {

@@ -356,3 +356,19 @@ function custom_wpcf7_form() {
     <?php
 };
 add_action('wp_footer', 'custom_wpcf7_form');
+
+function custom_close_calculator_form() {
+    ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const closeBtn = document.querySelector('.calculator_close');
+            const shell = document.querySelector('.layout-shell');
+            
+            closeBtn.addEventListener('click', function() {
+                shell.style.display = 'none';
+            });
+        });
+    </script>
+    <?php
+};
+add_action('wp_footer', 'custom_close_calculator_form');

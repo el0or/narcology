@@ -96,7 +96,7 @@
 @media (max-width:420px) {
     .call_now {
         .call-banner {
-            padding: 1clamp(60px, 8vw, 100px) 0px 0px;
+            padding: clamp(60px, 8vw, 100px) 0px 0px;
 
             .img-banner {
                 border-radius: 0px;
