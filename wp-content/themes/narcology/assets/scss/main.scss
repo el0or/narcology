@@ -25,9 +25,7 @@
 @use '_components/price_therapy';
 @use '_components/cat_main_doctor';
 @use '_components/cat_quote';
-@use '_components/our_doctors';
-@use '_components/clinic_text';
-@use '_components/page_article';
+@use '_components/doctor_profile';
 
 html,
 body {
@@ -121,7 +119,6 @@ section.container_section {
         margin-right: 0;
     }
 }
-
 .modal-window__content-main {
     .layout-shell {
         width: 100%;
