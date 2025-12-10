@@ -8,8 +8,7 @@
     max-width: 1380px;
     padding: 0px 16px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
+    display: flex;
     gap: clamp(24px, 3vw, 30px);
     align-items: flex-start;
   }
@@ -18,6 +17,8 @@
     display: flex;
     flex-direction: column;
     gap: clamp(24px, 3vw, 30px);
+    flex: 1;
+    margin: 0 auto;
 
     .layout-shell {
         width: 100%;
@@ -406,6 +407,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(24px, 3vw, 30px);
+    flex: 2;
+    margin: 0 auto;
   }
 
   .our_doctors_card {
@@ -531,7 +534,7 @@
 
   @media (max-width: 680px) {
     &_grid {
-        grid-template-columns: 1fr;
+        flex-direction: column-reverse;
 
         .our_doctors_left_column {
             .our_doctors_rating_card {
@@ -548,6 +551,26 @@
                 width: clamp(200px, 60vw, 600px);
                 height: clamp(500px, 110vw, 1000px);
             }
+        }
+
+        .our_doctors_right_column {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 550px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 420px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: 1fr;
         }
     }
   }
