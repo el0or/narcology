@@ -590,7 +590,7 @@
             display: flex;
             flex-wrap: nowrap;
             justify-content: space-between;
-            gap: 4px;
+            gap: 2px;
             padding-bottom: 6px;
             margin: 0;
         }
@@ -600,7 +600,7 @@
             font-size: clamp(8px, 1.8vw, 12px);
             line-height: 1.2;
             letter-spacing: -0.03em;
-            padding: clamp(6px, 1vw, 10px) clamp(8px, 1.4vw, 12px);
+            padding: clamp(6px, 1vw, 10px) clamp(2px, 0.9vw, 8px);
             min-width: auto;
             white-space: nowrap;
         }
