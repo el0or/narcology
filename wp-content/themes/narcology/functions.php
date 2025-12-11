@@ -363,10 +363,12 @@ function custom_close_calculator_form() {
         document.addEventListener('DOMContentLoaded', function() {
             const closeBtn = document.querySelector('.calculator_close');
             const shell = document.querySelector('.layout-shell');
-            
-            closeBtn.addEventListener('click', function() {
-                shell.style.display = 'none';
-            });
+
+            if (closeBtn && shell) {
+                closeBtn.addEventListener('click', function() {
+                    shell.style.display = 'none';
+                });
+            }
         });
     </script>
     <?php
