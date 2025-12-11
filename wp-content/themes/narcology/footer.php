@@ -71,7 +71,7 @@ $contacts = my_get_contacts();
                 <a href="<?php echo esc_url( $contacts['ok'] ); ?>" class="footer-social-icon" aria-label="OK">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-2.svg" alt="">
                 </a>
-                <a href="<?php echo esc_url( $contacts['tg'] ); ?>" class="footer-social-icon" aria-label="Telegram">
+                <a href="<?php echo esc_url( $contacts['telegram'] ); ?>" class="footer-social-icon" aria-label="Telegram">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-3.svg" alt="">
                 </a>
                 <a href="<?php echo esc_url( $contacts['messenger'] ); ?>" class="footer-social-icon" aria-label="Messenger">
