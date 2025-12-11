@@ -372,3 +372,213 @@ function custom_close_calculator_form() {
     <?php
 };
 add_action('wp_footer', 'custom_close_calculator_form');
+
+add_action( 'admin_menu', 'my_contacts_add_admin_page' );
+function my_contacts_add_admin_page() {
+    add_options_page(
+        'Контактная информация',     // заголовок страницы
+        'Контактная информация',     // пункт в меню "Настройки"
+        'manage_options',            // права
+        'my-contacts',               // slug страницы
+        'my_contacts_page_html'      // функция вывода HTML
+    );
+}
+
+// Регистрируем опцию my_contacts
+add_action( 'admin_init', 'my_contacts_register_settings' );
+function my_contacts_register_settings() {
+    register_setting(
+        'my_contacts_group',   // группа настроек (должна совпадать с settings_fields)
+        'my_contacts',         // имя опции в БД
+        'my_contacts_sanitize' 
+    );
+}
+
+function my_contacts_page_html() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+
+    $options = get_option( 'my_contacts', [] );
+    ?>
+    <div class="wrap">
+        <h1>Контактная информация</h1>
+
+        <form method="post" action="options.php">
+            <?php
+            // выводит nonce + скрытые поля для группы my_contacts_group
+            settings_fields( 'my_contacts_group' );
+            ?>
+
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><label for="my_phone1">Телефон 1</label></th>
+                    <td>
+                        <input type="text" id="my_phone1"
+                               name="my_contacts[phone1]"
+                               value="<?php echo esc_attr( $options['phone1'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_phone2">Телефон 2</label></th>
+                    <td>
+                        <input type="text" id="my_phone2"
+                               name="my_contacts[phone2]"
+                               value="<?php echo esc_attr( $options['phone2'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_email">E-mail</label></th>
+                    <td>
+                        <input type="email" id="my_email"
+                               name="my_contacts[email]"
+                               value="<?php echo esc_attr( $options['email'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_address">Адрес</label></th>
+                    <td>
+                        <input type="text" id="my_address"
+                               name="my_contacts[address]"
+                               value="<?php echo esc_attr( $options['address'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_vk">VK</label></th>
+                    <td>
+                        <input type="url" id="my_vk"
+                               name="my_contacts[vk]"
+                               value="<?php echo esc_attr( $options['vk'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_youtube">YouTube</label></th>
+                    <td>
+                        <input type="url" id="my_youtube"
+                               name="my_contacts[youtube]"
+                               value="<?php echo esc_attr( $options['youtube'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_ok">OK</label></th>
+                    <td>
+                        <input type="url" id="my_ok"
+                               name="my_contacts[ok]"
+                               value="<?php echo esc_attr( $options['ok'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_telegram">Telegram</label></th>
+                    <td>
+                        <input type="url" id="my_telegram"
+                               name="my_contacts[telegram]"
+                               value="<?php echo esc_attr( $options['telegram'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row"><label for="my_messenger">Messenger</label></th>
+                    <td>
+                        <input type="url" id="my_messenger"
+                               name="my_contacts[messenger]"
+                               value="<?php echo esc_attr( $options['messenger'] ?? '' ); ?>"
+                               class="regular-text">
+                    </td>
+                </tr>
+            </table>
+
+            <?php submit_button(); ?>
+        </form>
+    </div>
+    <?php
+};
+
+function my_contacts_sanitize( $input ) {
+    $output = [];
+
+    // телефоны
+    foreach ( [ 'phone1', 'phone2' ] as $key ) {
+        if ( isset( $input[ $key ] ) ) {
+            $output[ $key ] = sanitize_text_field( $input[ $key ] );
+        }
+    }
+
+    // email
+    if ( isset( $input['email'] ) ) {
+        $output['email'] = sanitize_email( $input['email'] );
+    }
+
+    // адрес
+    if ( isset( $input['address'] ) ) {
+        $output['address'] = sanitize_text_field( $input['address'] );
+    }
+
+    // соцсети (URL)
+    foreach ( [ 'vk', 'youtube', 'ok', 'telegram', 'messenger' ] as $key ) {
+        if ( isset( $input[ $key ] ) ) {
+            $output[ $key ] = esc_url_raw( $input[ $key ] );
+        }
+    }
+
+    return $output;
+};
+
+
+if ( ! function_exists( 'my_tel_href' ) ) {
+    function my_tel_href( $number ) {
+        $digits = preg_replace( '/\D+/', '', $number ?? '' );
+        if ( $digits === '' ) {
+            return '';
+        }
+
+        if ( strlen( $digits ) === 11 && $digits[0] === '8' ) {
+            $digits = '7' . substr( $digits, 1 );
+        }
+
+        return '+' . $digits;
+    }
+};
+
+function my_get_contacts() {
+    static $cache = null; // чтобы не дергать базу много раз за запрос
+
+    if ( $cache !== null ) {
+        return $cache;
+    }
+
+    $contacts = get_option( 'my_contacts', [] ); // берём из wp_options
+
+    $phone1 = $contacts['phone1']  ?? '8 (800) 100-58-49';
+    $phone2 = $contacts['phone2']  ?? '8 (928) 037-30-03';
+
+    $cache = [
+        'phone1'       => $phone1,
+        'phone2'       => $phone2,
+        'phone1_href'  => my_tel_href( $phone1 ),
+        'phone2_href'  => my_tel_href( $phone2 ),
+        'email'        => $contacts['email']    ?? '',
+        'address'      => $contacts['address']  ?? 'Адрес клиники',
+        'vk'           => $contacts['vk']       ?? '#',
+        'youtube'      => $contacts['youtube']  ?? '#',
+        'ok'           => $contacts['ok']       ?? '#',
+        'telegram'     => $contacts['telegram'] ?? '#',
+        'messenger'    => $contacts['messenger'] ?? '#',
+    ];
+
+    return $cache;
+};
