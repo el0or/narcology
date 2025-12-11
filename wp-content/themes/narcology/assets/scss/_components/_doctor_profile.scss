@@ -634,10 +634,26 @@
             flex: none;
             width: 100%;
             border-radius: clamp(12px, 1.5vw, 16px) !important;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: clamp(8px, 1vw, 12px);
         }
 
         &__schedule-row--dayoff {
             margin: 0;
+        }
+
+        &__schedule-day {
+            flex: 0 0 auto;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        &__schedule-time {
+            flex: 1 0 auto;
+            text-align: right;
+            white-space: nowrap;
         }
     }
 }
