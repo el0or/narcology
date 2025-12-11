@@ -435,11 +435,15 @@
         border-radius: clamp(12px, 1.5vw, 24px);
         padding: 0;
         box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.5vw, 14px);
     }
 
     &__reviews-slider {
         position: relative;
         background: transparent;
+        width: 100%;
     }
 
     &__reviews-controls {
@@ -456,6 +460,7 @@
     }
 
     &__reviews-controls .articles__control {
+        display: flex !important;
         pointer-events: auto;
         position: relative;
         z-index: 2;
@@ -535,18 +540,23 @@
     @media (max-width: 768px) {
         &__reviews {
             padding: clamp(14px, 4vw, 20px);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 2vw, 16px);
         }
 
         &__reviews-controls {
             position: static;
             transform: none;
-            justify-content: space-between;
-            padding: 0 6px;
+            justify-content: center;
+            padding: 0;
             pointer-events: auto;
-            gap: 12px;
+            gap: clamp(14px, 2vw, 18px);
+            order: 2;
         }
 
         &__reviews-controls .articles__control {
+            display: flex !important;
             width: 44px;
             height: 44px;
             position: static;
@@ -555,6 +565,7 @@
                 transform 0.2s ease,
                 background 0.2s ease,
                 color 0.2s ease;
+            flex-shrink: 0;
 
             &:hover {
                 transform: scale(1.05);
@@ -567,6 +578,10 @@
 
         &__reviews-controls .articles__control--next {
             right: -16px;
+        }
+
+        &__reviews-slider {
+            order: 1;
         }
     }
 
