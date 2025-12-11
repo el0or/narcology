@@ -1,0 +1,580 @@
+@use 'variables' as var;
+
+.our_doctors {
+  padding-top: clamp(60px, 6.25vw, 100px);
+  padding-bottom: clamp(60px, 6.25vw, 100px);
+
+  &_grid {
+    max-width: 1380px;
+    padding: 0px 16px;
+    margin: 0 auto;
+    display: flex;
+    gap: clamp(24px, 3vw, 30px);
+    align-items: flex-start;
+  }
+
+  .our_doctors_left_column {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3vw, 30px);
+    flex: 1;
+    margin: 0 auto;
+
+    .layout-shell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var.$purpleLightest;
+        padding: 20px;
+        border-radius: 18px;
+
+        .calculator {
+            width: min(320px, 100%);
+            background: var.$white;
+            border-radius: 20px;
+            padding: clamp(18px, 6vw, 36px) clamp(32px, 6vw, 56px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: min(400px, 100%);
+            gap: 20px;
+            backdrop-filter: blur(12px);
+
+            .calculator_close {
+                font-size: clamp(20px, 2vw ,30px);
+                text-align: right;
+                cursor: pointer;
+
+            }
+
+            br {
+                display: none;
+            }
+
+            .calculator__title {
+                margin: 0;
+                font-size: clamp(18px, 4vw, 40px);
+                font-weight: 700;
+                letter-spacing: 0.01em;
+                color: var.$text;
+                text-transform: uppercase;
+            }
+
+            .calculator__subtitle {
+                margin: 0 auto;
+                font-size: clamp(16px, 1.6vw, 18px);
+                line-height: 1.5;
+                letter-spacing: 1.5px;
+                color: var.$text;
+            }
+
+            .calculator-form {
+                display: flex;
+                align-items: stretch;
+                justify-content: center;
+                gap: clamp(12px, 2vw, 20px);
+                flex-wrap: wrap;
+
+                .wpcf7 {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
+
+                form {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
+
+                p {
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    align-items: stretch;
+                }
+
+                .form-field {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 0 clamp(16px, 3vw, 24px);
+                    border-radius: 4px;
+                    background-color: var.$grayLightest;
+                    color: var.$grayBase;
+                    border: 1px solid var.$grayBase;
+                    min-height: 64px;
+                    box-sizing: border-box;
+                    transition:
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease;
+                    width: 100%;
+
+                    .wpcf7-form-control-wrap {
+                        display: flex;
+                        align-items: center;
+                        flex: 1 1 auto;
+                        width: 100%;
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
+
+                    .form-field__icon {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: var.$black;
+                        width: 20px;
+                        height: 20px;
+
+                        svg {
+                            display: block;
+                        }
+                    }
+
+                    &:focus-within {
+                        box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
+                    }
+
+                    input,
+                    input.input-field {
+                        flex: 1 1 auto;
+                        background: none !important;
+                        border: none !important;
+                        outline: none;
+                        font: inherit;
+                        color: var.$text;
+                        font-size: clamp(16px, 2.5vw, 18px);
+                        width: 100%;
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+
+                        &::placeholder {
+                            color: var.$grayLight;
+                        }
+                    }
+
+                    .wpcf7-not-valid-tip {
+                        position: absolute !important;
+                        top: -55px !important;
+                        left: 0 !important;
+                        right: 0 !important;
+                        background: var.$purpleBase !important;
+                        color: var.$white !important;
+                        padding: 6px 10px !important;
+                        font-size: 12px !important;
+                        font-weight: 500 !important;
+                        border-radius: 10px !important;
+                        text-align: center !important;
+                        white-space: nowrap !important;
+                        box-shadow: 0 4px 12px rgba(30, 60, 180, 0.3) !important;
+                        z-index: 10 !important;
+                        opacity: 1 !important;
+                        transform: none !important;
+                        margin: 0 !important;
+                        display: block !important;
+                        max-width: none !important;
+                        }
+
+                        &.wpcf7-not-valid {
+                        input {
+                            border-color: var.$purpleBase !important;
+                            background-color: rgba(30, 60, 180, 0.08) !important;
+                        }
+                    }
+                }
+
+                .calculator-form__submit {
+                    border: none;
+                    border-radius: 4px;
+                    padding: 0 clamp(28px, 6vw, 46px);
+                    font-weight: 600;
+                    font-size: clamp(16px, 1.6vw, 18px);
+                    letter-spacing: 0.015em;
+                    background-color: var.$purpleBase;
+                    color: var.$white;
+                    cursor: pointer;
+                    transition:
+                        transform 0.2s ease,
+                        box-shadow 0.25s ease,
+                        background-color 0.25s ease;
+                    min-height: 64px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex: 0 0 auto;
+
+                    &:hover {
+                        background-color: var.$purpleBase;
+                    }
+
+                    &:active {
+                        transform: translateY(1px);
+                        background-color: var.$purpleBase;
+                    }
+                }
+            }
+
+            .calculator__terms {
+                margin: 0;
+                font-size: clamp(12px, 1.6vw, 16px);
+                color: var.$text;
+                line-height: 1.6;
+                letter-spacing: 1.5px;
+
+                &-accent {
+                    font-weight: 600;
+                    color: var.$text;
+                }
+
+                &-link {
+                    color: var.$text;
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: color 0.25s ease;
+
+                    &:hover {
+                        color: var.$text;
+                    }
+                }
+            }
+        }
+
+        @media (max-width: 900px) {
+            padding-top: clamp(24px, 4vw, 32px);
+            padding-bottom: clamp(24px, 4vw, 32px);
+            padding-left: clamp(12px, 2vw, 15px);
+            padding-right: clamp(12px, 2vw, 15px);
+            background-position: right;
+            background-size: cover;
+
+            .layout-shell {
+                .calculator {
+                    padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+                    gap: clamp(15px, 2.5vw, 20px);
+                    border-radius: clamp(12px, 2vw, 16px);
+
+                    .calculator__subtitle {
+                        max-width: 320px;
+                        letter-spacing: 1px;
+                    }
+
+                    .calculator-form {
+                        flex-direction: column;
+                        align-items: stretch;
+                        gap: 12px;
+
+                        .wpcf7,
+                        form {
+                            flex-direction: column;
+                            align-items: stretch;
+                            gap: 12px;
+                        }
+
+                        .form-field {
+                            width: 100%;
+                            max-width: 100%;
+                            min-height: 52px;
+                            padding: 0 16px;
+                            transition: margin-top 0.2s ease;
+
+                            &:has(.wpcf7-not-valid-tip) {
+                                margin-top: 30px !important;
+                            }
+
+                            .wpcf7-not-valid-tip {
+                                top: -50px !important;
+                            }
+                        }
+
+                        .calculator-form__submit {
+                            width: 100%;
+                            min-height: 52px;
+                            padding: 0 24px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .our_doctors_rating_card {
+        border-radius: clamp(20px, 2.5vw, 24px);
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        width: clamp(200px, 40vw, 500px);
+
+
+        img {
+            display: block;
+            width: 100%;
+            height: clamp(160px, 20vw, 250px);
+            object-fit: cover;
+        }
+
+        .footer-rating {
+            margin-top: clamp(12px, 1.5vw, 16px);
+            padding: 0px clamp(10px, 1.8vw, 20px) clamp(12px, 1.8vw, 15px);
+        }
+    }
+
+    .our_doctors_banner {
+        height: clamp(500px, 70vw, 1000px);
+        width: clamp(200px, 40vw, 500px);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-image: url(/wp-content/themes/narcology/assets/images/banner-doctor.png);
+        display: flex;
+        align-items: end;
+        border-radius: clamp(10px, 2vw, 20px);
+
+        .section-title-h2.background_color {
+            margin: 0px clamp(20px, 3vw, 70px) clamp(10px, 2vw, 20px);
+            border-radius: 20px;
+            font-size: clamp(16px, 4vw, 40px);
+        }
+    }
+
+
+    @media (max-width: 768px) {
+        padding-top: clamp(24px, 4vw, 32px);
+        padding-bottom: clamp(24px, 4vw, 32px);
+        padding-left: clamp(12px, 2vw, 15px);
+        padding-right: clamp(12px, 2vw, 15px);
+        background-position: right;
+        background-size: cover;
+
+        .layout-shell {
+            .calculator {
+                padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+                gap: clamp(15px, 2.5vw, 20px);
+                border-radius: clamp(12px, 2vw, 16px);
+
+                .calculator__subtitle {
+                    max-width: 320px;
+                    letter-spacing: 1px;
+                }
+
+                .calculator-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+
+                    .wpcf7,
+                    form {
+                        flex-direction: column;
+                        align-items: stretch;
+                        gap: 12px;
+                    }
+
+                    .form-field {
+                        width: 100%;
+                        max-width: 100%;
+                        min-height: 52px;
+                        padding: 0 16px;
+
+                        &:has(.wpcf7-not-valid-tip) {
+                            margin-top: 30px !important;
+                        }
+
+                        .wpcf7-not-valid-tip {
+                            top: -50px !important;
+                        }
+                    }
+
+                    .calculator-form__submit {
+                        width: 100%;
+                        min-height: 52px;
+                        padding: 0 24px;
+                    }
+                }
+            }
+        }
+    }
+  }
+
+  .our_doctors_right_column {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 3vw, 30px);
+    flex: 2;
+    margin: 0 auto;
+  }
+
+  .our_doctors_card {
+    background: var.$white;
+    border-radius: clamp(20px, 2.5vw, 24px);
+    padding: clamp(16px, 2vw, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1vw, 10px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    max-width: 250px;
+
+    img {
+      width: 100%;
+      height: clamp(200px, 20vw, 250px);
+      border-radius: clamp(16px, 2.5vw, 20px);
+      object-fit: cover;
+      display: block;
+      margin-bottom: clamp(8px, 1vw, 10px);
+    }
+
+    .our_doctors_card_title {
+      margin: 0;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 700;
+      color: var.$text;
+    }
+
+    .our_doctors_card_subtitle {
+      margin: 0;
+      font-size: clamp(14px, 1.6vw, 16px);
+      color: var.$text;
+    }
+  }
+
+  .our_doctors_rating_card {
+    position: relative;
+    border-radius: clamp(24px, 3vw, 30px);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: clamp(400px, 65vh, 500px);
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .footer-rating {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vw, 10px);
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var.$text;
+
+    &-value-stars {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.5vw, 16px);
+    }
+
+    &-value {
+      font-size: clamp(25px, 4vw, 48px);
+      font-weight: 700;
+    }
+
+    &-stars {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 0.6vw, 6px);
+
+      svg {
+        width: clamp(24px, 4vw, 32px);
+        height: clamp(24px, 4vw, 32px);
+      }
+
+      .footer-star-partial-wrapper {
+        position: relative;
+        width: clamp(24px, 4vw, 32px);
+        height: clamp(24px, 4vw, 32px);
+
+        .footer-star-bg,
+        .footer-star-fill {
+          position: absolute;
+          inset: 0;
+        }
+
+        .footer-star-fill {
+          clip-path: inset(0 30% 0 0);
+        }
+      }
+    }
+
+    &-text {
+      font-size: clamp(20px, 3vw, 30px);
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 950px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: 1fr;
+
+            .our_doctors_card {
+                max-width: none;
+
+                img {
+                    height: clamp(200px, 40vw, 400px);
+                }
+            }
+        }
+    }
+  }
+
+  @media (max-width: 680px) {
+    &_grid {
+        flex-direction: column-reverse;
+
+        .our_doctors_left_column {
+            .our_doctors_rating_card {
+                margin: 0 auto;
+                width: clamp(200px, 80vw, 600px);
+                
+                img {
+                    height: clamp(250px, 60vw, 400px);
+                }
+            }
+
+            .our_doctors_banner {
+                margin: 0 auto;
+                width: clamp(200px, 60vw, 600px);
+                height: clamp(500px, 110vw, 1000px);
+            }
+        }
+
+        .our_doctors_right_column {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 550px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+  }
+
+  @media (max-width: 420px) {
+    &_grid {
+        .our_doctors_right_column {
+            grid-template-columns: 1fr;
+        }
+    }
+  }
+}

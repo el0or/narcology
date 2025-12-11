@@ -4,8 +4,8 @@
     position: relative;
     text-align: center;
 
-    .main-banner {
-        padding-top: 50px;
+    .alc-banner {
+        padding-top: clamp(30px, 3vw,50px);
         margin: 0 auto;
         text-align: center;
 
@@ -27,38 +27,41 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: 1000px;
+            max-width: clamp(330px, 70vw, 1100px);
             text-align: center;
             color: var.$white;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .hero-alcogolizm-title {
-                font-size: 50px;
+                font-size: clamp(30px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
+                transition: all 0.3s ease;
             }
 
             .alcogolizm-subtitle {
-                max-width: 850px;
-                font-size: 16px;
+                max-width: clamp(250px, 60vw,850px);
+                font-size: clamp(14px, 1.4vw, 16px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
+                transition: all 0.3s ease;
             }
 
             .aclogolizm-services {
                 padding-top: 30px;
 
                 .aclogolizm-services-title {
-                    font-size: 30px;
+                    font-size: clamp(14px, 1.4vw, 30px);
                     font-weight: 700;
                     color: var.$yellowLight;
                     margin: 0;
                 }
 
                 .aclogolizm-services-subtitle {
-                    font-size: 16px;
+                    font-size: clamp(14px, 1.4vw, 16px);
                     margin: 0;
                 }
             }
@@ -75,14 +78,16 @@
             justify-content: center;
             gap: 25px;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .banner-card {
                 max-width: 370px;
                 width: 100%;
-                padding: 20px 40px;
+                padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
                 background-color: var.$white;
                 border-radius: 10px;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
 
                 .text-icon {
                     display: flex;
@@ -91,7 +96,7 @@
                     padding: 10px 0px;
 
                     p {
-                        font-size: 18px;
+                        font-size: clamp(12px, 1.4vw, 18px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
@@ -115,8 +120,6 @@
         justify-content: center;
         margin-top: -70px;
         
-
-
         .calculator {
             width: 1034px;
             background: var.$white;
@@ -132,7 +135,7 @@
 
             .calculator__title {
                 margin: 0;
-                font-size: clamp(28px, 4vw, 40px);
+                font-size: clamp(20px, 4vw, 40px);
                 font-weight: 700;
                 letter-spacing: 0.01em;
                 color: var.$text;
@@ -141,7 +144,7 @@
 
                 .calculator__subtitle {
                 margin: 0 auto;
-                font-size: 18px;
+                font-size: clamp(16px, 1.4vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -171,6 +174,35 @@
                     border: 1px solid var.$grayBase;
                     min-height: 64px;
                     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+
+                    .wpcf7-not-valid-tip {
+                        position: absolute !important;
+                        top: -55px !important;
+                        left: 0 !important;
+                        right: 0 !important;
+                        background: var.$purpleBase !important;
+                        color: var.$white !important;
+                        padding: 14px 10px !important;
+                        font-size: 12px !important;
+                        font-weight: 500 !important;
+                        border-radius: 10px !important;
+                        text-align: center !important;
+                        white-space: nowrap !important;
+                        box-shadow: 0 4px 12px rgba(30, 60, 180, 0.3) !important;
+                        z-index: 10 !important;
+                        opacity: 1 !important;
+                        transform: none !important;
+                        margin: 0 !important;
+                        display: block !important;
+                        max-width: none !important;
+                        }
+
+                        &.wpcf7-not-valid {
+                        input {
+                            border-color: var.$purpleBase !important;
+                            background-color: rgba(30, 60, 180, 0.08) !important;
+                        }
+                    }
 
                     .form-field__icon {
                         display: inline-flex;
@@ -211,7 +243,7 @@
                     border-radius: 4px;
                     padding: 0px 40px;
                     font-weight: 600;
-                    font-size: 18px;
+                    font-size: clamp(14px, 1.4vw, 18px);
                     letter-spacing: 0.015em;
                     background-color: var.$purpleBase;
                     color: var.$white;
@@ -233,7 +265,7 @@
 
             .calculator__terms {
                     margin: 0;
-                    font-size: 16px;
+                    font-size: clamp(14px, 1.4vw, 16px);
                     color: var.$text;
                     line-height: 1.6;
                     letter-spacing: 1.5px;
@@ -297,82 +329,32 @@
 
 .container {
   .hero {
-    @media (max-width: 1400px) {
-      .hero-title {
-        font-size: 40px;
-        top: 18%;
-      }
-
-      .hero-btn {
-        top: 55%;
-        font-size: 18px;
-        padding: 25px 50px;
-      }
-
-      .banner-cards {
-        // .banner-card {
-        //   padding: 10px 130px;
-        // }
-      }
-
-      .main-banner {
-        padding: 50px 16px 0px 16px;
-      }
-    }
-
     @media (max-width: 1200px) {
-      .hero-title {
-        font-size: 34px;
-        max-width: 800px;
-      }
 
       .hero-btn {
-        font-size: 18px;
-        // padding: 22px 45px;
         top: 52%;
       }
     }
 
     @media (max-width: 992px) {
       .hero-title {
-        font-size: 30px;
         top: 16%;
       }
 
       .hero-btn {
         top: 48%;
-        // padding: 20px 40px;
-        font-size: 16px;
       }
     }
 
     @media (max-width: 768px) {
       .hero-title {
-        font-size: 26px;
         top: 14%;
       }
 
       .hero-btn {
         top: 30%;
-        padding: 16px 32px;
-        font-size: 15px;
       }
     }
-
-
-    @media (max-width: 1200px) {
-      .banner-cards .banner-card p {
-        font-size: 18px;
-      }
-    }
-
-    @media (max-width: 992px) {
-
-      .banner-cards .banner-card p {
-        font-size: 16px;
-      }
-    }
-
     @media (max-width: 768px) {
       .banner-cards {
         flex-direction: column;
@@ -383,52 +365,25 @@
 
       .banner-cards .banner-card {
         width: 80%;
-        padding: 15px 40px;
-      }
-
-      .banner-cards .banner-card p {
-        font-size: 18px;
       }
     }
   }
 }
 
-@media (max-width: 1400px) {
-  .hero {
-    .main-banner {
-      padding: 50px 16px 0px;
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          font-size: 45px;
-        }
-      }
-    }
-  }
-}
 
 @media (max-width: 1200px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       padding: 50px 16px 0px;
       
       .alcogolizm-banner-text {
         .hero-alcogolizm-title {
-          font-size: 40px;
-          max-width: 800px;
           margin: 40px auto 20px;
         }
       }
 
       .banner-cards-alcogolizm {
         max-width: 900px;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -436,18 +391,10 @@
 
 @media (max-width: 1100px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       .banner-cards-alcogolizm {
         max-width: 900px;
         top: 42%;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -455,19 +402,11 @@
 
 @media (max-width: 1000px) {
   .hero {
-    .main-banner {
-      .img-banner {
-        height: 1000px;
+    .alc-banner {
+      img {
+        height: 800px;
       }
-
-      .alcogolizm-banner-text {
-        .alcogolizm-subtitle {
-          max-width: 600px;
-        }
-      }
-
       .banner-cards-alcogolizm {
-        max-width: 900px;
         top: 34%;
         flex-direction: column;
         align-items: center;
@@ -478,26 +417,23 @@
 
 @media (max-width: 768px) {
   .hero {
-    .main-banner {
-      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          font-size: 32px;
-          max-width: 500px;
-        }
+    .alc-banner {
+      img {
+          height: clamp(940px, 65vh, 500px);
+      }
 
-        .alcogolizm-subtitle {
-          max-width: 400px;
-          font-size: 15px;
-        }
+      .layout-shell {
+        .calculator {
+          .calculator-form {
+            .form-field {
+              &:has(.wpcf7-not-valid-tip) {
+                  margin-top: 30px !important;
+              }
 
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
+              .wpcf7-not-valid-tip {
+                  top: -50px !important;
+              }
+            }
           }
         }
       }
@@ -507,34 +443,9 @@
 
 @media (max-width: 500px) {
   .hero {
-    .main-banner {      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          max-width: 300px;
-          font-size: 28px;
-        }
-
-        .alcogolizm-subtitle {
-          max-width: 300px;
-        }
-        
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
-          }
-        }
-      }
-
+    .alc-banner {      
       .banner-cards-alcogolizm {
-        top: 38%;
-        .banner-card {
-          padding: 10px 20px;
-          max-width: 310px;
-        }
+        top: 39%;
       }
     }
   }
@@ -542,11 +453,10 @@
 
 @media (max-width: 500px) {
   .hero {
-    .main-banner {  
-      padding: 50px 0px 0px;    
-
+    .alc-banner {  
+      padding: 50px 0px 0px;
       .banner-cards-alcogolizm {
-        top: 40%;
+        top: 39%;
         .banner-card {
           max-width: 270px;
         }
@@ -558,9 +468,6 @@
       margin: -70px auto 0px;
       .calculator {
         padding: 30px 10px;
-        .calculator__title {
-          font-size: 24px;
-        }
       }
     }
   }
@@ -571,16 +478,9 @@
     max-width: 350px !important;
 
     .calculator {
-      .calculator__title {
-        font-size: 24px;
-      }
-
       .form-field {
         max-width: 250px;
       }
-    }
-    .calculator__terms {
-      font-size: 14px;
     }
   }
 }

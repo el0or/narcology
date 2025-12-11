@@ -33,6 +33,10 @@ require_once get_template_directory() . '/inc/shortcodes/therapy.php';
 require_once get_template_directory() . '/inc/shortcodes/price_therapy.php';
 require_once get_template_directory() . '/inc/shortcodes/cat_main_doctor.php';
 require_once get_template_directory() . '/inc/shortcodes/cat_quote.php';
+require_once get_template_directory() . '/inc/shortcodes/doctor_profile.php';
+require_once get_template_directory() . '/inc/shortcodes/page_articles.php';
+require_once get_template_directory() . '/inc/shortcodes/clinic_text.php';
+require_once get_template_directory() . '/inc/shortcodes/our_doctors.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(

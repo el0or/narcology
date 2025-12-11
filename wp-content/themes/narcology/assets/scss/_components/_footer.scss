@@ -92,6 +92,28 @@
                         font-size: 14px;
                         color: var.$text;
                         margin-bottom: 12px;
+
+                        &-address {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            gap: 10px;
+
+                            span {
+                                max-width: 230px;
+                            }
+                        }
+
+                        &-email {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            gap: 10px;
+
+                            span {
+                                max-width: 230px;
+                            }
+                        }
                     }
 
                     .footer-social {

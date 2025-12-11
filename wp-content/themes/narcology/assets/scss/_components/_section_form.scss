@@ -5,11 +5,13 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    max-width: 1380px;
+    padding-top: clamp(30px, 4vw, 50px);
+    padding-bottom: clamp(30px, 4vw, 50px);
+    padding-left: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
+    max-width: min(1380px, 95vw);
     margin: auto;
-    border-radius: 20px;
+    border-radius: clamp(16px, 2.5vw, 20px);
 
     .layout-shell {
         width: 100%;
@@ -29,6 +31,10 @@
             backdrop-filter: blur(12px);
             border-top: 10px solid var.$yellowLight;
 
+            br {
+                display: none;
+            }
+
             .calculator__title {
                 margin: 0;
                 font-size: clamp(28px, 4vw, 40px);
@@ -40,7 +46,7 @@
 
             .calculator__subtitle {
                 margin: 0 auto;
-                font-size: 18px;
+                font-size: clamp(16px, 1.6vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -52,7 +58,6 @@
                 justify-content: center;
                 gap: clamp(12px, 2vw, 20px);
                 flex-wrap: wrap;
-
 
                 .wpcf7 {
                     width: 100%;
@@ -77,7 +82,6 @@
                     padding: 0;
                     display: flex;
                     align-items: stretch;
-
                 }
 
                 .form-field {
@@ -92,6 +96,7 @@
                     border: 1px solid var.$grayBase;
                     max-width: 240px;
                     min-height: 64px;
+                    box-sizing: border-box;
                     transition:
                         border-color 0.3s ease,
                         box-shadow 0.3s ease,
@@ -103,8 +108,10 @@
                         align-items: center;
                         flex: 1 1 auto;
                         width: 100%;
+                        min-width: 0;
                         margin: 0;
                         padding: 0;
+                        box-sizing: border-box;
                     }
 
                     .form-field__icon {
@@ -134,8 +141,10 @@
                         color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
                         width: 100%;
+                        min-width: 0;
                         margin: 0;
                         padding: 0;
+                        box-sizing: border-box;
 
                         &::placeholder {
                             color: var.$grayLight;
@@ -148,7 +157,7 @@
                     border-radius: 4px;
                     padding: 0 clamp(28px, 6vw, 46px);
                     font-weight: 600;
-                    font-size: 18px;
+                    font-size: clamp(16px, 1.6vw, 18px);
                     letter-spacing: 0.015em;
                     background-color: var.$purpleBase;
                     color: var.$white;
@@ -176,7 +185,7 @@
 
             .calculator__terms {
                 margin: 0;
-                font-size: 16px;
+                font-size: clamp(12px, 1.6vw, 16px);
                 color: var.$text;
                 line-height: 1.6;
                 letter-spacing: 1.5px;
@@ -200,88 +209,34 @@
         }
     }
 
-    @media (max-width: 1024px) {
-        padding-top: 40px;
-        padding-bottom: 40px;
-
-        .layout-shell {
-            .calculator {
-                padding: 40px;
-                gap: 24px;
-
-                .calculator-form {
-                    gap: 16px;
-                }
-            }
-        }
-    }
-
     @media (max-width: 768px) {
-        padding: 32px 15px;
+        padding-top: clamp(24px, 4vw, 32px);
+        padding-bottom: clamp(24px, 4vw, 32px);
+        padding-left: clamp(12px, 2vw, 15px);
+        padding-right: clamp(12px, 2vw, 15px);
         background-position: right;
+        background-size: cover;
 
         .layout-shell {
             .calculator {
-                padding: 32px 24px;
-                gap: 20px;
+                padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+                gap: clamp(15px, 2.5vw, 20px);
+                border-radius: clamp(12px, 2vw, 16px);
 
                 .calculator__subtitle {
-                    font-size: 16px;
                     max-width: 320px;
+                    letter-spacing: 1px;
                 }
 
                 .calculator-form {
                     flex-direction: column;
                     align-items: stretch;
+                    gap: 12px;
 
                     .wpcf7,
                     form {
                         flex-direction: column;
                         align-items: stretch;
-                    }
-
-                    .form-field {
-                        width: 100%;
-                        max-width: 100%;
-                        min-height: 56px;
-                    }
-
-                    .calculator-form__submit {
-                        width: 100%;
-                        min-height: 56px;
-                        font-size: 16px;
-                        padding: 0 24px;
-                    }
-                }
-            }
-        }
-    }
-
-    @media (max-width: 480px) {
-        padding: 24px 12px;
-        background-size: cover;
-        background-position: center;
-
-        .layout-shell {
-            .calculator {
-                padding: 24px 18px;
-                border-radius: 16px;
-                gap: 16px;
-
-                .calculator__title {
-                    font-size: 24px;
-                }
-
-                .calculator__subtitle {
-                    font-size: 14px;
-                    letter-spacing: 1px;
-                }
-
-                .calculator-form {
-                    gap: 12px;
-
-                    .wpcf7,
-                    form {
                         gap: 12px;
                     }
 
@@ -290,21 +245,13 @@
                         max-width: 100%;
                         min-height: 52px;
                         padding: 0 16px;
-
-                        input,
-                        input.input-field {
-                            font-size: 16px;
-                        }
                     }
 
                     .calculator-form__submit {
+                        width: 100%;
                         min-height: 52px;
-                        font-size: 16px;
+                        padding: 0 24px;
                     }
-                }
-
-                .calculator__terms {
-                    font-size: 14px;
                 }
             }
         }

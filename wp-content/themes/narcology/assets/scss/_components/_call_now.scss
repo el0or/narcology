@@ -6,7 +6,7 @@
 
  
     .call-banner {
-        padding-top: 100px;
+        padding-top: clamp(60px, 8vw, 100px);
         margin: 0 auto;
         text-align: center;
 
@@ -33,7 +33,7 @@
             gap: 30px;
 
             .call-title {
-                font-size: 50px;
+                font-size: clamp(28px, 4vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
@@ -41,14 +41,14 @@
 
             .call-subtitle {
                 max-width: 850px;
-                font-size: 16px;
+                font-size: clamp(16px, 1.8vw, 20px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
             }
 
             .call-number {
-                font-size: 40px;
+                font-size: clamp(20px, 4vw, 40px);
                 font-weight: 700;
                 color: var.$yellowLight;
                 margin: 0;
@@ -60,7 +60,7 @@
                 font-weight: 500;
                 border-radius: 6px;
                 cursor: pointer;
-                font-size: 16px;
+                font-size: clamp(14px, 1.4vw, 16px);
                 background-color: var.$purpleBase;
                 color: var.$white;
                 text-transform: uppercase;
@@ -74,7 +74,7 @@
 @media (max-width:1400px) {
     .call_now {
         .call-banner {
-            padding: 100px 16px 0px;
+            padding: clamp(60px, 8vw, 100px) 15px 0px;
         }
     }
 }
@@ -85,14 +85,8 @@
             .call-banner-text {
                 .call-title-subtitle {
                     .call-title {
-                        font-size: 28px;
-                        max-width: 400px;
                         margin: 50px auto 20px;
                     }   
-                }
-
-                .call-number {
-                    font-size: 24px;
                 }
             }
         }
@@ -102,7 +96,7 @@
 @media (max-width:420px) {
     .call_now {
         .call-banner {
-            padding: 100px 0px 0px;
+            padding: clamp(60px, 8vw, 100px) 0px 0px;
 
             .img-banner {
                 border-radius: 0px;
@@ -110,14 +104,9 @@
             .call-banner-text {
                 .call-title-subtitle {
                     .call-title {
-                        font-size: 28px;
                         max-width: 400px;
                         margin: 50px auto 20px;
                     }   
-                }
-
-                .call-number {
-                    font-size: 24px;
                 }
             }
         }

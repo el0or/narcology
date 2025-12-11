@@ -2,7 +2,7 @@
 
 .healthy {
     max-width: 1380px;
-    padding: 0px 16px;
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
     margin: 0 auto;
 
     .healthy-text-img {

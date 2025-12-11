@@ -1,5 +1,5 @@
 <section class="hero">
-    <div class="main-banner">
+    <div class="alc-banner">
         <img class="img-banner" src="\wp-content\themes\narcology\assets\images\header_icons\Banner.png" alt="">
         
         <div class="alcogolizm-banner-text">

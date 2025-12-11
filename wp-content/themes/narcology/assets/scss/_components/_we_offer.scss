@@ -1,7 +1,7 @@
 @use 'variables' as var; 
 
 .we-offer {
-    padding-top: 100px;
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
 
     .offer-cards-img {
         display: flex;

@@ -8,8 +8,7 @@
 .addiction {
   max-width: 1380px;
   margin: 0 auto;
-  padding: clamp-vw(20, 3, 40) clamp-vw(16, 4, 40);
-  padding-top: 100px;
+  padding: clamp(60px, 8vw, 100px) 15px 0px;
 
   &__inner {
     display: flex;

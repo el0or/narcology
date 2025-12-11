@@ -2,7 +2,7 @@
 
 .pricing {
   display: block;
-  padding: 24px;;
+  padding: clamp(60px, 8vw, 100px) 15px 0px;
 
   &__wrap {
     max-width: 1380px;
