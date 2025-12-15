@@ -41,6 +41,7 @@ body {
 .site-main {
     margin: 0 auto;
     width: 100%;
+    background-color: var.$bg;
 
     .container {
         margin: 0 auto;
@@ -64,6 +65,16 @@ section.container_section {
     padding-bottom: 0px;
     padding-left: clamp(15px, 2vw, 20px);
     padding-right: clamp(15px, 2vw, 20px);
+    text-align: center;
+
+    .steps-help-title-subtitle {
+        font-size: clamp(16px, 2vw, 20px);
+        letter-spacing: 1px;
+        font-weight: 500;
+        margin: 0;
+        padding: 0 clamp(20px, 3vw, 40px);
+        text-align: center;
+    }
 }
 
 .section-title-h2 {
@@ -311,7 +322,12 @@ section.container_section {
                     flex: 0 0 auto;
 
                     &:hover {
-                        background-color: var.$purpleBase;
+                        box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+                        transition: all 0.4s ease;
+                        background-color: var.$white;
+                        cursor: pointer;
+                        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                        color: var.$purpleBase;
                     }
 
                     &:active {
@@ -347,7 +363,7 @@ section.container_section {
         }
     }
 
-    @media (max-width: 900px) {
+    @media (min-width: 1000px) {
         padding-top: clamp(24px, 4vw, 32px);
         padding-bottom: clamp(24px, 4vw, 32px);
         padding-left: clamp(12px, 2vw, 15px);

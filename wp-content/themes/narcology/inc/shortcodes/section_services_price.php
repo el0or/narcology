@@ -33,8 +33,15 @@ add_shortcode('screen_services_price_price', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_services_price_button', function ($atts, $content = null) {
+     $atts = shortcode_atts([
+        'src'  => '',
+        'alt'  => '',
+        'link' => '/catalog/',
+    ], $atts);
+
+    $url = esc_url($atts['link']);
     $text = esc_html(trim($content));
-    return '<button class="service-price__cta">' . $text . '</button>';
+    return '<a class="service-price__cta" href="'. $url .'">' . $text . '</a>';
 });
 
 

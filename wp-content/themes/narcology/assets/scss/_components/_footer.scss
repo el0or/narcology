@@ -110,8 +110,14 @@
                             align-items: center;
                             gap: 10px;
 
-                            span {
+                            a {
                                 max-width: 230px;
+                                color: var.$text;
+                            }
+
+                            a:hover {
+                                transition: color 0.2s;
+                                color: var.$yellowLight;
                             }
                         }
                     }
@@ -168,6 +174,11 @@
                             text-underline-offset: 3px;
                             transition: color 0.2s;
                             display: list-item;
+                        }
+
+                        a:hover {
+                            transition: color 0.2s;
+                            color: var.$yellowLight;
                         }
                     }
 

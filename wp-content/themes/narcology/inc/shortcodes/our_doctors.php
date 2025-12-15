@@ -6,7 +6,7 @@ add_shortcode('our_doctors', function($atts, $content = null) {
     return '
         <div class="our_doctors">
             <div class="our_doctors_grid">
-                '. do_shortcode($content) .'
+                '. alc_clean($content) .'
             </div>
         </div>
     ';
@@ -29,15 +29,22 @@ add_shortcode('our_doctors_right_column', function($atts, $content = null) {
 });
 
 add_shortcode('our_doctors_card', function($atts, $content = null) {
-    $atts = shortcode_atts(['src' => '', 'alt' => ''], $atts);   
+    $atts = shortcode_atts([
+        'src'  => '',
+        'alt'  => '',
+        'link' => '/doctor-profile/',
+    ], $atts);
+
+    $url = esc_url($atts['link']);
 
     return '
-        <div class="our_doctors_card">
-            <img src="' . esc_url($atts['src']) . '" alt="">
-            '. alc_clean($content) .'
-        </div>
+        <a class="our_doctors_card" href="'. $url .'">
+            <img src="' . esc_url($atts['src']) . '" alt="' . esc_attr($atts['alt']) . '">
+            '. do_shortcode($content) .'
+        </a>
     ';
 });
+
 
 add_shortcode('our_doctors_card_title', function ($atts, $content = null) {
     return '<h5 class="our_doctors_card_title">' . esc_html(trim($content)) . '</h5>';

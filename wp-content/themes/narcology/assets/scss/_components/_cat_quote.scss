@@ -38,6 +38,15 @@
             font-weight: 600;
         }
 
+        .cat-quote-text--more {
+            display: none;
+        }
+
+        .cat-quote-text--more.is-visible {
+            display: block;
+        }
+
+
         .cat-quote-btn {
             background-color: transparent;
             color: var.$purpleBase;
@@ -48,6 +57,15 @@
             max-width: 250px;
             border-radius: 10px;
             position: relative;
+        }
+
+        .cat-quote-btn:hover {
+            box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+            transition: all 0.3s ease;
+            background-color: var.$purpleBase;
+            cursor: pointer;
+            border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+            color: var.$white;
         }
 
         .cat-quote-btn::after {

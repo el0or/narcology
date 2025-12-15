@@ -47,5 +47,5 @@ add_shortcode('screen_treatment_features_card_item_bold', function ($atts, $cont
 });
 
 add_shortcode('screen_treatment_features_card_button', function ($atts, $content = null) {
-    return '<button class="treatment-card-btn">' . esc_html(trim($content)) . '</button>';
+    return '<button class="treatment-card-btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });

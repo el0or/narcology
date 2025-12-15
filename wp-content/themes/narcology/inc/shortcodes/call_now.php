@@ -35,5 +35,5 @@ add_shortcode('call_number', function ($atts, $content = null) {
 });
 
 add_shortcode('call_button', function ($atts, $content = null) {
-    return '<button class="btn">' . esc_html(trim($content)) . '</button>';
+    return '<button class="btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });

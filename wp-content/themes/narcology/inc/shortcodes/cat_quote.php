@@ -36,3 +36,7 @@ add_shortcode('quote-icon-bottom', function ($atts, $content = null) {
                 <img src="' . esc_url($atts['src']) . '" alt="' . esc_attr($atts['alt']) . '">
             </div>';
 });
+
+add_shortcode('cat-quote-text-more', function ($atts, $content = null) {
+    return '<p class="cat-quote-text cat-quote-text--more">' . esc_html($content) . '</p>';
+});
