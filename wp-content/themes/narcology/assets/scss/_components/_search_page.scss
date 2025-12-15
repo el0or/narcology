@@ -52,7 +52,8 @@
                     text-decoration: none;
                     color: var.$purpleBase;
                     margin-left: auto;
-                    white-space: nowrap; 
+                    white-space: nowrap;
+                    font-size: clamp(13px, 1.7vw, 20px); 
                 }
             }
         }
