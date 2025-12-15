@@ -34,7 +34,7 @@ add_shortcode('screen_cards_card_title', function ($atts, $content = null) {
 
 add_shortcode('screen_cards_card_content', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="card-content">' . $content . '</div>';
+    return '<div class="card-content">' . alc_clean($content) . '</div>';
 });
 
 add_shortcode('screen_cards_card_description', function ($atts, $content = null) {
@@ -71,10 +71,17 @@ add_shortcode('screen_cards_card_price', function ($atts, $content = null) {
         $price_html = esc_html($price_value);
     }
     
-    return '<p class="pricing">' . $price_html . '</p>';
+    return '<p class="price-text">' . $price_html . '</p>';
 });
 
-add_shortcode('screen_cards_card_button', function ($atts, $content = null) {
-    return '<button class="learn-more-btn">' . esc_html(trim($content)) . '</button>';
+add_shortcode('screen_cards_service_card_button', function ($atts, $content = null) {
+    $atts = shortcode_atts([
+        'url' => '',
+    ], $atts);
+
+    $text = esc_html(trim($content));
+    $url  = esc_url($atts['url']);
+    
+    return '<a class="learn-more-btn" href="' . $url . '">' . $text . '</a>';
 });
 

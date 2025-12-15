@@ -46,5 +46,5 @@ add_shortcode('tariff-list', function ($atts, $content = null) {
 
 add_shortcode('tariff-btn', function ($atts, $content = null) {
     $text = trim($content);
-    return '<button class="tariff-btn">' . esc_html($text) . '</button>';
+    return '<button class="tariff-btn" id="wow-modal-id-1">' . esc_html($text) . '</button>';
 });

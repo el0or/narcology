@@ -584,3 +584,111 @@ function my_get_contacts() {
 
     return $cache;
 };
+
+function open_more_btn() {
+    ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.cat-quote-container').forEach(function (container) {
+                const btn = container.querySelector('.cat-quote-btn');
+                const more = container.querySelector('.cat-quote-text--more');
+
+                if (!btn || !more) return;
+
+                btn.addEventListener('click', function () {
+                    const isVisible = more.classList.toggle('is-visible');
+                    btn.textContent = isVisible ? 'скрыть' : 'читать полностью';
+                });
+            });
+        });
+    </script>
+    <?php
+};
+add_action('wp_footer', 'open_more_btn');
+
+function sumbit_lock_cf7() {
+    // Подключаем только если активен Contact Form 7
+    if ( function_exists( 'wpcf7' ) ) {
+        wp_enqueue_script(
+            'cf7-submit-lock',
+            get_stylesheet_directory_uri() . '/js/cf7-submit-lock.js',
+            array( 'jquery' ),
+            null,
+            true // грузить перед </body>
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'sumbit_lock_cf7' );
+
+function modal_form_fix() {
+    if (is_page()) {
+        ?>
+        <script>
+        jQuery(document).ready(function($) {
+            // ГЛОБАЛЬНАЯ ПЕРЕМЕННАЯ для блокировки закрытия
+            window.blockModalClose = false;
+            
+            // 1. ВАЛИДАЦИЯ ПРИ SUBMIT (остается)
+            $(document).on('submit', '.modal-window__wrapper .wpcf7-form', function(e) {
+                var $form = $(this);
+                var isValid = true;
+                
+                $form.find('.wpcf7-validates-as-required').each(function() {
+                    if ($(this).val().trim() === '') {
+                        isValid = false;
+                        $(this).addClass('error-shake');
+                    }
+                });
+                
+                if ($form.find('input[name="consent-1"]').length && !$form.find('input[name="consent-1"]').is(':checked')) {
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    window.blockModalClose = true;
+                    return false;
+                }
+            });
+            
+            // 2. ПЕРЕХВАТЫВАЕМ ВСЕ события CF7 и устанавливаем блокировку
+            $(document).on('wpcf7invalid wpcf7mailfailed wpcf7submit', '.modal-window__wrapper .wpcf7', function() {
+                // Проверяем наличие ошибок CF7
+                var hasC7Errors = $('.wpcf7-response-output').filter(function() {
+                    return $(this).html().trim() !== '';
+                }).length > 0;
+                
+                if (hasC7Errors) {
+                    window.blockModalClose = true;
+                }
+            });
+            
+            // 3. ГЛАВНЫЙ ХАК - ПЕРЕОПРЕДЕЛЯЕМ ФУНКЦИЮ v() плагина
+            const originalV = window.v;
+            window.v = function() {
+                if (window.blockModalClose) {
+                    console.log('Modal close BLOCKED - form has errors');
+                    return false; // БЛОКИРУЕМ ЗАКРЫТИЕ
+                }
+                if (originalV) originalV(); // Закрываем только при успехе
+            };
+            
+            // 4. Сброс блокировки при успехе
+            $(document).on('wpcf7mailsent', '.modal-window__wrapper .wpcf7', function() {
+                window.blockModalClose = false;
+                setTimeout(function() {
+                    window.v(); // Закрываем вручную
+                }, 3000);
+            });
+            
+            // 5. Очистка при вводе
+            $(document).on('input change', '.modal-window__wrapper input, .modal-window__wrapper textarea', function() {
+                $(this).removeClass('error-shake');
+            });
+        });
+        </script>
+        <?php
+    }
+}
+add_action('wp_head', 'modal_form_fix', 1); // ПРИОРИТЕТ 1 - САМЫЙ ПЕРВЫЙ

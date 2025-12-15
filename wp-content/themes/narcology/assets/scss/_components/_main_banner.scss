@@ -42,6 +42,15 @@
         text-transform: uppercase;
         font-weight: 700;
     }
+
+    .hero-btn:hover {
+        box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+        transition: all 0.3s ease;
+        background-color: var.$white;
+        cursor: pointer;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+        color: var.$purpleBase;
+    }
 }
 .banner-cards {
     position: relative;

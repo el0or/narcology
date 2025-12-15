@@ -68,11 +68,29 @@
       max-width: 320px;
     }
 
+    &--primary:hover {
+      box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+      transition: all 0.4s ease;
+      background-color: var.$white;
+      cursor: pointer;
+      border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+      color: var.$purpleBase;
+    }
+
     &--secondary {
       background-color: transparent;
       color: var.$purpleBase;
       border: 2px solid var.$purpleBase;
       margin-top: clamp-vw(18, 2, 26);
+    }
+
+    &--secondary:hover {
+      box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+      transition: all 0.3s ease;
+      background-color: var.$purpleBase;
+      cursor: pointer;
+      border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+      color: var.$white;
     }
   }
 
@@ -89,7 +107,7 @@
     }
 
     &__title {
-      text-align: left;
+      text-align: center;
     }
 
     &__btn--primary {

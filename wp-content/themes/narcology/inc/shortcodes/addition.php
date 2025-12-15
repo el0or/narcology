@@ -15,7 +15,7 @@ add_shortcode('addiction_title', function ($atts, $content = null) {
 
 add_shortcode('addiction_btn_primary', function ($atts, $content = null) {
     $text = trim($content);
-    return '<button class="addiction__btn addiction__btn--primary">' . esc_html($text) . '</button>';
+    return '<button class="addiction__btn addiction__btn--primary" id="wow-modal-id-1">' . esc_html($text) . '</button>';
 });
 
 add_shortcode('addiction_right', function ($atts, $content = null) {

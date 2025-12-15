@@ -32,7 +32,6 @@
 
             img {
                 border-radius: clamp(16px, 2.5vw, 20px);
-                box-shadow: 0 18px 30px rgba(21, 39, 88, 0.07);
                 max-width: min(330px, 90vw);
                 max-height: clamp(300px, 38vw, 400px);
                 width: 100%;
@@ -42,6 +41,82 @@
                 cursor: pointer;
             }
         }
+    }
+
+    &__lightbox-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &__lightbox-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: rgba(0, 0, 0, 0.7);
+        color: var.$white;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: rgba(0, 0, 0, 0.7);
+        color: var.$white;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__lightbox-nav--prev {
+        left: 16px;
+    }
+
+    &__lightbox-nav--next {
+        right: 16px; 
+    }
+
+    &__lightbox-thumbs {
+        display: flex;
+        gap: 8px;
+        max-width: 90vw;
+        overflow-x: auto;
+        padding: 8px 4px 0;
+    }
+
+    &__lightbox-thumb {
+        flex: 0 0 auto;
+        width: 60px;
+        height: 80px;
+        object-fit: cover;
+        opacity: 0.6;
+        cursor: pointer;
+        border-radius: 4px;
+        border: 2px solid transparent;
+    }
+
+    &__lightbox-thumb--active {
+        opacity: 1;
+        border-color: var.$white;
     }
 
     &__lightbox-overlay {
