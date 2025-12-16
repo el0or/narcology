@@ -146,11 +146,16 @@
                                 height: 40px;
                                 border-radius: 50%;
                                 text-decoration: none;
+                                transition: transform 0.3s ease;
 
                                 svg {
                                     width: 24px;
                                     height: 24px;
                                 }
+                            }
+
+                            .footer-social-icon:hover {
+                                transform: scale(1.2);
                             }
                         }
                     }
