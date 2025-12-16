@@ -179,6 +179,11 @@
                         color: var.$text;
                         text-decoration: none;
                     }
+
+                    .phone:hover {
+                        transition: color 0.2s;
+                        color: var.$yellowLight;
+                    }
                 }
 
                 .subnote {
@@ -343,6 +348,11 @@
                     .phone-img {
                         .phone {
                             font-size: clamp(14px, 1.6vw, 16px);
+                        }
+
+                        .phone:hover {
+                            transition: color 0.2s;
+                            color: var.$yellowLight;
                         }
                     }
 
@@ -769,6 +779,11 @@
                                 .phone {
                                     font-size: clamp(16px, 1.6vw, 18px);
                                     font-weight: 700;
+                                }
+
+                                .phone:hover {
+                                    transition: color 0.2s;
+                                    color: var.$yellowLight;
                                 }
                             }
 
