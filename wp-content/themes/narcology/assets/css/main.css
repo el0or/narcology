@@ -6770,7 +6770,7 @@ section.container_section .steps-help-title-subtitle {
 .modal-window__content-main .layout-shell .calculator .calculator__terms-link:hover {
   color: #000000;
 }
-@media (min-width: 1000px) {
+@media (min-width: 300px) {
   .modal-window__content-main {
     padding-top: clamp(24px, 4vw, 32px);
     padding-bottom: clamp(24px, 4vw, 32px);

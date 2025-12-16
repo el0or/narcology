@@ -364,7 +364,7 @@ section.container_section {
         }
     }
 
-    @media (min-width: 1000px) {
+    @media (min-width: 300px) {
         padding-top: clamp(24px, 4vw, 32px);
         padding-bottom: clamp(24px, 4vw, 32px);
         padding-left: clamp(12px, 2vw, 15px);
