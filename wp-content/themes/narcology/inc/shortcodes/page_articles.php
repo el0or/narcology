@@ -196,7 +196,4 @@ add_shortcode( 'circle_pagination', function ( $atts , $content = null ) {
     return $output;
 } );
 
-
-
-
 ?>

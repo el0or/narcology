@@ -620,75 +620,70 @@ function sumbit_lock_cf7() {
 }
 add_action( 'wp_enqueue_scripts', 'sumbit_lock_cf7' );
 
-function modal_form_fix() {
-    if (is_page()) {
-        ?>
-        <script>
-        jQuery(document).ready(function($) {
-            // ГЛОБАЛЬНАЯ ПЕРЕМЕННАЯ для блокировки закрытия
-            window.blockModalClose = false;
-            
-            // 1. ВАЛИДАЦИЯ ПРИ SUBMIT (остается)
-            $(document).on('submit', '.modal-window__wrapper .wpcf7-form', function(e) {
-                var $form = $(this);
-                var isValid = true;
-                
-                $form.find('.wpcf7-validates-as-required').each(function() {
-                    if ($(this).val().trim() === '') {
-                        isValid = false;
-                        $(this).addClass('error-shake');
-                    }
-                });
-                
-                if ($form.find('input[name="consent-1"]').length && !$form.find('input[name="consent-1"]').is(':checked')) {
-                    isValid = false;
-                }
-                
-                if (!isValid) {
-                    e.preventDefault();
-                    e.stopImmediatePropagation();
-                    window.blockModalClose = true;
-                    return false;
-                }
-            });
-            
-            // 2. ПЕРЕХВАТЫВАЕМ ВСЕ события CF7 и устанавливаем блокировку
-            $(document).on('wpcf7invalid wpcf7mailfailed wpcf7submit', '.modal-window__wrapper .wpcf7', function() {
-                // Проверяем наличие ошибок CF7
-                var hasC7Errors = $('.wpcf7-response-output').filter(function() {
-                    return $(this).html().trim() !== '';
-                }).length > 0;
-                
-                if (hasC7Errors) {
-                    window.blockModalClose = true;
-                }
-            });
-            
-            // 3. ГЛАВНЫЙ ХАК - ПЕРЕОПРЕДЕЛЯЕМ ФУНКЦИЮ v() плагина
-            const originalV = window.v;
-            window.v = function() {
-                if (window.blockModalClose) {
-                    console.log('Modal close BLOCKED - form has errors');
-                    return false; // БЛОКИРУЕМ ЗАКРЫТИЕ
-                }
-                if (originalV) originalV(); // Закрываем только при успехе
-            };
-            
-            // 4. Сброс блокировки при успехе
-            $(document).on('wpcf7mailsent', '.modal-window__wrapper .wpcf7', function() {
-                window.blockModalClose = false;
-                setTimeout(function() {
-                    window.v(); // Закрываем вручную
-                }, 3000);
-            });
-            
-            // 5. Очистка при вводе
-            $(document).on('input change', '.modal-window__wrapper input, .modal-window__wrapper textarea', function() {
-                $(this).removeClass('error-shake');
-            });
-        });
-        </script>
-        <?php
+function custom_search_posts_per_page( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+        $query->set( 'posts_per_page', 12 );
     }
 }
-add_action('wp_head', 'modal_form_fix', 1); // ПРИОРИТЕТ 1 - САМЫЙ ПЕРВЫЙ
+add_action( 'pre_get_posts', 'custom_search_posts_per_page' );
+
+add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) {
+    $atts = shortcode_atts(
+        array(
+            'total'   => 1,
+            'current' => 1,
+        ),
+        $atts,
+        'circle_pagination_search'
+    );
+
+    $total   = (int) $atts['total'];
+    $current = (int) $atts['current'];
+
+    if ( $total < 2 ) {
+        return '';
+    }
+
+    // Проверяем, находимся ли на странице поиска
+    if ( is_search() ) {
+        $base_url = home_url( '/' );
+        $search_query = get_search_query();
+    } else {
+        $base_url = get_permalink();
+        $base_url = preg_replace( '~/page/[0-9]+/?$~', '', $base_url );
+        $base_url = trailingslashit( $base_url );
+        $search_query = '';
+    }
+
+    $output = '<div class="circle-pagination">';
+
+    for ( $i = 1; $i <= $total; $i++ ) {
+        $classes = array( 'circle-pagination__item' );
+        if ( $i === $current ) {
+            $classes[] = 'circle-pagination__item--active';
+        }
+
+        // Формируем URL в зависимости от типа страницы
+        if ( is_search() ) {
+            if ( $i === 1 ) {
+                $url = add_query_arg( 's', $search_query, $base_url );
+            } else {
+                $url = add_query_arg( 's', $search_query, trailingslashit( $base_url . 'page/' . $i ) );
+            }
+        } else {
+            if ( $i === 1 ) {
+                $url = $base_url;                
+            } else {
+                $url = trailingslashit( $base_url . 'page/' . $i );
+            }
+        }
+
+        $output .= '<a class="' . esc_attr( implode( ' ', $classes ) ) . '" href="' . esc_url( $url ) . '">';
+        $output .= esc_html( $i );
+        $output .= '</a>';
+    }
+
+    $output .= '</div>';
+
+    return $output;
+} );

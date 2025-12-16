@@ -192,7 +192,7 @@
                 }
 
                 .calculator-form__submit {
-                    border: none;
+                    border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                     border-radius: 4px;
                     padding: 0px 40px;
                     font-weight: 600;

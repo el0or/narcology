@@ -96,7 +96,7 @@
                 left: 24px;
                 right: 24px;
                 bottom: 24px;
-                border: none;
+                border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                 border-radius: 8px;
                 background: var.$purpleBase;
                 color: var.$white;

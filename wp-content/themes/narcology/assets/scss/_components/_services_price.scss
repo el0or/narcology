@@ -61,7 +61,7 @@
     &__cta {
         margin-top: clamp(10px, 1.2vw, 12px);
         align-self: flex-start;
-        border: none;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
         border-radius: clamp(12px, 1.5vw, 14px);
         padding: clamp(18px, 2vw, 20.5px) clamp(24px, 3vw, 30px);
         background: var.$purpleBase;
