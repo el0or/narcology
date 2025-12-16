@@ -55,7 +55,7 @@
             }
 
             .btn {
-                border: 0;
+                border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                 padding: 22px 50px;
                 font-weight: 500;
                 border-radius: 6px;

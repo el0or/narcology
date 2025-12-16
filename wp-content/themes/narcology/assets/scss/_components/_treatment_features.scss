@@ -31,7 +31,7 @@
         margin: auto;
         box-sizing: border-box;
 
-        .treatment-card {
+        .treatment-card { 
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -97,7 +97,7 @@
             .treatment-card-btn {
                 padding: clamp(18px, 2.2vw, 22px) clamp(24px, 3vw, 30px);
                 background-color: var.$purpleBase;
-                border: none;
+                border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                 border-radius: clamp(6px, 0.8vw, 8px);
                 color: var.$white;
                 font-size: clamp(12px, 1.6vw, 18px);

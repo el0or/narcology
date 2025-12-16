@@ -198,7 +198,7 @@
 
 
                 .calculator-form__submit {
-                    border: none;
+                    border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                     border-radius: 4px;
                     padding: 0 clamp(28px, 6vw, 46px);
                     font-weight: 600;
@@ -218,7 +218,12 @@
                     flex: 0 0 auto;
 
                     &:hover {
-                        background-color: var.$purpleBase;
+                        box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+                        transition: all 0.4s ease;
+                        background-color: var.$white;
+                        cursor: pointer;
+                        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                        color: var.$purpleBase;
                     }
 
                     &:active {

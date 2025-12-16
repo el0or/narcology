@@ -32,7 +32,19 @@ $q = get_search_query();
             <?php endwhile; ?>
             </div>
 
-            <?php the_posts_pagination(); ?>
+            <?php
+                global $wp_query;
+
+                // Получаем текущую страницу
+                $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+
+                // Получаем общее количество страниц
+                $max_pages = $wp_query->max_num_pages;
+
+                // Выводим пагинацию с параметрами
+                echo do_shortcode('[circle_pagination_search total="' . $max_pages . '" current="' . $paged . '"]');
+            ?>
+
         <?php else : ?>
             <p>По вашему запросу ничего не найдено.</p>
         <?php endif; ?>

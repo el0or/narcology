@@ -66,6 +66,7 @@
       color: var.$white;
       width: 100%;
       max-width: 320px;
+      border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
     }
 
     &--primary:hover {

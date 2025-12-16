@@ -1,11 +1,28 @@
 window.addEventListener('DOMContentLoaded', () => {
-  const container = document.querySelector('.sertificates');
-  if (!container) return;
+  // Ищем оба контейнера
+  const certsContainer = document.querySelector('.sertificates');
+  const docsContainer = document.querySelector('.main-doctor-docs');
+  
+  // Если ни один контейнер не найден, выходим
+  if (!certsContainer && !docsContainer) return;
 
-  // Берём все картинки из слайдов (в т.ч. дубликаты Swiper)
-  const rawImages = Array.from(
-    container.querySelectorAll('.block-sertificates-item img')
-  );
+  // Собираем картинки из обоих источников
+  const rawImages = [];
+  
+  if (certsContainer) {
+    const certsImages = Array.from(
+      certsContainer.querySelectorAll('.block-sertificates-item img')
+    );
+    rawImages.push(...certsImages);
+  }
+  
+  if (docsContainer) {
+    const docsImages = Array.from(
+      docsContainer.querySelectorAll('.doc-card img')
+    );
+    rawImages.push(...docsImages);
+  }
+
   if (!rawImages.length) return;
 
   // Оставляем только уникальные по src
@@ -25,19 +42,18 @@ window.addEventListener('DOMContentLoaded', () => {
   let overlay = null;
   let bigImg = null;
   let thumbItems = [];
-  let currentIndex = 0
+  let currentIndex = 0;
 
   function showImage(index) {
     if (!bigImg) return;
 
     const total = images.length;
-    currentIndex = (index + total) % total; // зацикливание
+    currentIndex = (index + total) % total;
 
     const srcImg = images[currentIndex];
     bigImg.src = srcImg.currentSrc || srcImg.src;
     bigImg.alt = srcImg.alt || '';
 
-    // активный thumbnail
     thumbItems.forEach((thumb, i) => {
       thumb.classList.toggle(
         'sertificates__lightbox-thumb--active',
@@ -67,8 +83,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function openLightbox(startIndex) {
-    closeLightbox(); // на всякий случай
-
+    closeLightbox();
     currentIndex = startIndex;
 
     overlay = document.createElement('div');
@@ -77,11 +92,9 @@ window.addEventListener('DOMContentLoaded', () => {
     const content = document.createElement('div');
     content.className = 'sertificates__lightbox-content';
 
-    // большая картинка
     bigImg = document.createElement('img');
     bigImg.className = 'sertificates__lightbox-image';
 
-    // крестик
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sertificates__lightbox-close';
@@ -91,7 +104,6 @@ window.addEventListener('DOMContentLoaded', () => {
       closeLightbox();
     });
 
-    // кнопки навигации
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'sertificates__lightbox-nav sertificates__lightbox-nav--prev';
@@ -110,7 +122,6 @@ window.addEventListener('DOMContentLoaded', () => {
       showImage(currentIndex + 1);
     });
 
-    // лента превью снизу
     const thumbsContainer = document.createElement('div');
     thumbsContainer.className = 'sertificates__lightbox-thumbs';
     thumbItems = [];
@@ -128,7 +139,6 @@ window.addEventListener('DOMContentLoaded', () => {
       thumbItems.push(thumb);
     });
 
-    // сборка DOM
     content.appendChild(closeBtn);
     content.appendChild(prevBtn);
     content.appendChild(nextBtn);
@@ -138,49 +148,24 @@ window.addEventListener('DOMContentLoaded', () => {
     overlay.appendChild(content);
     document.body.appendChild(overlay);
 
-    // клик по фону — закрытие
     overlay.addEventListener('click', () => {
       closeLightbox();
     });
 
-    // клик внутри контента — не закрывать
     content.addEventListener('click', (e) => {
       e.stopPropagation();
     });
 
     document.addEventListener('keydown', onKeyDown);
-
-    // показать стартовую картинку
     showImage(currentIndex);
   }
 
-    function showImage(index) {
-        if (!bigImg) return;
-
-        const total = images.length;
-        currentIndex = (index + total) % total;
-
-        const srcImg = images[currentIndex];
-        bigImg.src = srcImg.currentSrc || srcImg.src;
-        bigImg.alt = srcImg.alt || '';
-
-        thumbItems.forEach((thumb, i) => {
-        thumb.classList.toggle(
-            'sertificates__lightbox-thumb--active',
-            i === currentIndex
-        );
-        });
-    }
-
-
-  // Открытие по клику на любую картинку
-  container.addEventListener('click', (e) => {
-    const img = e.target.closest('.block-sertificates-item img');
+  // Обработка кликов для обоих типов изображений
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('.block-sertificates-item img, .doc-card img');
     if (!img) return;
 
     const src = img.currentSrc || img.src;
-
-    // Ищем индекс по src среди уникальных
     const index = images.findIndex(
       (el) => (el.currentSrc || el.src) === src
     );
