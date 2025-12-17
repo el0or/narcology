@@ -158,7 +158,7 @@ add_shortcode('doctor_profile_excerpt_text', function ($atts, $content = null) {
 });
 
 add_shortcode('doctor_profile_button', function ($atts, $content = null) {
-    return '<button type="button" class="doctor-profile__button">' .
+    return '<button type="button" class="doctor-profile__button" id="wow-modal-id-1">' .
         esc_html(trim($content)) .
         '</button>';
 });
