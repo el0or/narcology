@@ -150,6 +150,7 @@
             padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
             margin-top: clamp(15px, 2vw, 20px);
             margin-bottom: 0;
+            box-sizing: border-box;
         }
 
         &__visual {

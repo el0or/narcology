@@ -97,23 +97,25 @@ section.container_section {
 .breadcrumbs {
     font-size: clamp(14px, 1.6vw, 16px);
     margin: 20px 0 25px;
-    color: #777;
+    color: var.$grayLight;
     margin: 0 auto;
     max-width: 1380px;
     padding-top: 30px;
+    padding-left: 20px;
 
     a {
-        color: #555;
+        color: var.$grayLight;
         text-decoration: none;
         font-weight: 500;
+        transition: all 0.3 ease;
 
         &:hover {
-            color: #000;
+            color: var.$text;
         }
     }
 
     span {
-        color: #000;
+        color: var.$text;
         font-weight: 600;
     }
 }
@@ -338,6 +340,21 @@ section.container_section {
                 }
             }
 
+            .wpcf7-form-control-wrap {
+                .wpcf7-form-control {
+                    .wpcf7-list-item {
+                        margin: 0;
+                        .wpcf7-list-item-label {
+                            margin: 0;
+                            font-size: clamp(12px, 1.6vw, 16px);
+                            color: var.$text;
+                            line-height: 1.6;
+                            letter-spacing: 1.5px;
+                        }
+                    }                        
+                }
+            }
+
             .calculator__terms {
                 margin: 0;
                 font-size: clamp(12px, 1.6vw, 16px);
@@ -425,7 +442,7 @@ section.container_section {
 @media (max-width: 1400px) {
     .modal-window__content {
         margin: 0 auto;
-        max-width: clamp(250px, 70vw, 1000px);
+        max-width: clamp(270px, 70vw, 1000px);
     }
 }
 .modal-window__close {
