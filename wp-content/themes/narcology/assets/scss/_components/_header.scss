@@ -599,18 +599,29 @@
                             }
 
                             .search-suggestions {
-                                position: absolute;
+                                // position: absolute;
                                 left: 0;
                                 right: 0;
                                 top: 100%;
                                 background: white;
                                 border-radius: clamp(8px, 1vw, 10px);
                                 margin-top: clamp(4px, 0.5vw, 5px);
-                                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                                // box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
                                 list-style: none;
                                 padding: clamp(8px, 1vw, 10px) 0;
                                 display: none;
                                 z-index: 20;
+                                max-width: 200px;
+                                width: 100vw;
+
+                                li {
+                                    margin: 10px 0px;
+                                }
+
+                                li:hover {
+                                    transition: color 0.2s;
+                                    color: var.$yellowLight;
+                                }
                             }
 
                             .search-icon {
