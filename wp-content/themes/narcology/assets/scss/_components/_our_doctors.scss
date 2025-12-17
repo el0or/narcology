@@ -262,6 +262,21 @@
                 }
             }
 
+            .wpcf7-form-control-wrap {
+                .wpcf7-form-control {
+                    .wpcf7-list-item {
+                        margin: 0;
+                        .wpcf7-list-item-label {
+                            margin: 0;
+                            font-size: clamp(12px, 1.6vw, 16px);
+                            color: var.$text;
+                            line-height: 1.6;
+                            letter-spacing: 1.5px;
+                        }
+                    }                        
+                }
+            }
+
             .calculator__terms {
                 margin: 0;
                 font-size: clamp(12px, 1.6vw, 16px);
