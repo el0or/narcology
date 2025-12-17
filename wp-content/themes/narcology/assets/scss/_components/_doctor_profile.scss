@@ -137,7 +137,7 @@
     &__accent {
         width: 6px;
         height: clamp(40px, 5vw, 60px);
-        background: #5b4cd8;
+        background: var.$purpleBase;
         border-radius: 5px;
         display: inline-block;
     }
@@ -222,9 +222,9 @@
     &__button {
         margin-top: clamp(8px, 1vw, 14px);
         align-self: flex-start;
-        background: #5b4cd8;
-        color: #fff;
-        border: none;
+        background: var.$purpleBase;
+        color: var.$white;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
         border-radius: clamp(12px, 1.5vw, 15px);
         padding: clamp(14px, 1.5vw, 18px) clamp(24px, 2.5vw, 32px);
         font-size: clamp(16px, 1.6vw, 24px);
@@ -249,7 +249,7 @@
     &__schedule {
         background: #ffffff;
         border-radius: clamp(20px, 2.2vw, 35px);
-        border-left: 10px solid #ffe073;
+        border-left: 10px solid var.$yellowLight;
         box-shadow: 3.6px 3.6px 27px rgba(0, 0, 0, 0.25);
         padding: clamp(16px, 2vw, 32px);
     }
@@ -275,7 +275,7 @@
         flex-direction: column;
         align-items: center;
         gap: clamp(6px, 0.8vw, 8px);
-        background: #5b4cd8;
+        background: var.$purpleBase;
         padding: clamp(16px, 2vw, 24px) clamp(8px, 1vw, 14px);
         color: #fff;
         flex: 1;
@@ -336,12 +336,12 @@
         grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: clamp(10px, 1.2vw, 12px);
         align-items: center;
-        border-bottom: 10px solid #ffe073;
+        border-bottom: 10px solid var.$yellowLight;
     }
 
     &__tab {
         text-transform: uppercase;
-        font-size: clamp(24px, 2.5vw, 36px);
+        font-size: clamp(24px, 2.3vw, 32px);
         font-weight: 400;
         line-height: 1.6;
         letter-spacing: -0.0867em;
@@ -360,7 +360,7 @@
     }
 
     &__tab--active {
-        color: #5b4cd8;
+        color: var.$purpleBase;
         font-weight: 700;
     }
 
@@ -393,8 +393,8 @@
         height: 60px;
         padding: 17px 20px;
         background: transparent;
-        color: #5b4cd8;
-        border: 1px solid #5b4cd8;
+        color: var.$purpleBase;
+        border: 1px solid var.$purpleBase;
         border-radius: 10px;
         font-family: 'Nunito Sans', sans-serif;
         font-size: 24px;
@@ -408,7 +408,7 @@
             height: 0;
             border-left: 7px solid transparent;
             border-right: 7px solid transparent;
-            border-top: 8px solid #5b4cd8;
+            border-top: 8px solid var.$purpleBase;
         }
     }
 
@@ -510,7 +510,7 @@
         flex-direction: column;
         gap: 12px;
         box-shadow: none;
-        border: 2px solid #5b4cd8;
+        border: 2px solid var.$purpleBase;
         position: relative;
     }
 
@@ -527,7 +527,7 @@
             right: 0;
             bottom: 0;
             height: 5px;
-            background: #ffe073;
+            background: var.$yellowLight;
             border-radius: 6px;
         }
     }

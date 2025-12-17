@@ -69,7 +69,7 @@ $contacts = my_get_contacts();
             <div class="contact">
               <div class="phone-img">
                 <img src="\wp-content\themes\narcology\assets\images\header_icons\phone.svg" alt="">
-                <div class="phone">
+                <div class="phone" href="<?php echo esc_url( $contacts['phone1_href'] ); ?>">
                     <?php echo esc_html( $contacts['phone1'] ); ?>
                 </div>
               </div>
