@@ -226,7 +226,17 @@ function custom_search_script()
       searchBlocks.forEach(block => {
         const input = block.querySelector('.live-search');
         const box = block.querySelector('.search-suggestions');
+        const searchIcon = block.querySelector('.search-icon');
 
+        // Обработчик клика на иконку поиска
+        searchIcon.addEventListener('click', function() {
+          const searchValue = input.value.trim();
+          if (searchValue.length > 0) {
+            window.location.href = '<?php echo home_url('/'); ?>?s=' + encodeURIComponent(searchValue);
+          }
+        });
+
+        // Живой поиск (автодополнение)
         input.addEventListener('input', function () {
           let q = this.value.trim();
 
@@ -256,6 +266,7 @@ function custom_search_script()
             });
         });
 
+        // Закрытие подсказок при клике вне формы
         document.addEventListener('click', (e) => {
           if (!e.target.closest('.search')) {
             box.style.display = "none";
@@ -267,6 +278,7 @@ function custom_search_script()
   <?php
 }
 add_action('wp_footer', 'custom_search_script');
+
 
 function custom_breadcrumbs()
 {
@@ -454,6 +466,17 @@ function my_contacts_page_html() {
                 </tr>
 
                 <tr>
+                    <th scope="row"><label for="my_map">Ссылка на карту</label></th>
+                    <td>
+                        <input type="url" id="my_map"
+                            name="my_contacts[map]"
+                            value="<?php echo esc_attr( $options['map'] ?? '' ); ?>"
+                            class="regular-text">
+                        <p class="description">Вставьте ссылку на Яндекс.Карты или Google Maps</p>
+                    </td>
+                </tr>
+
+                <tr>
                     <th scope="row"><label for="my_vk">VK</label></th>
                     <td>
                         <input type="url" id="my_vk"
@@ -536,7 +559,12 @@ function my_contacts_sanitize( $input ) {
             $output[ $key ] = esc_url_raw( $input[ $key ] );
         }
     }
-
+    
+    foreach ( [ 'vk', 'youtube', 'ok', 'telegram', 'messenger', 'map' ] as $key ) {
+        if ( isset( $input[ $key ] ) ) {
+            $output[ $key ] = esc_url_raw( $input[ $key ] );
+        }
+    }
     return $output;
 };
 
@@ -580,7 +608,9 @@ function my_get_contacts() {
         'ok'           => $contacts['ok']       ?? '#',
         'telegram'     => $contacts['telegram'] ?? '#',
         'messenger'    => $contacts['messenger'] ?? '#',
+        'map'          => $contacts['map']      ?? '#',
     ];
+
 
     return $cache;
 };

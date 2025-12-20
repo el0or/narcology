@@ -39,15 +39,8 @@ $contacts = my_get_contacts();
 
       <div class="nav-social">
           <nav class="navbar">
-              <!-- <label class="search">
-                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"></path>
-                </svg>
-                <input type="search" class="live-search" placeholder="Поиск по сайту" aria-label="Поиск по сайту">
-                <ul class="search-suggestions"></ul>
-              </label> -->
               <form class="search" role="search" method="get" action="<?php echo home_url( '/' ); ?>">
-                  <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" role="button">
                     <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"></path>
                   </svg>
                   <input type="search"
@@ -75,18 +68,46 @@ $contacts = my_get_contacts();
               </div>
               <div class="subnote">Анонимно 24/7</div>
             </div>
-            <div class="adress-img">
-              <img src="\wp-content\themes\narcology\assets\images\header_icons\mark.svg" alt="">
-              <p><?php echo esc_html( $contacts['address'] ); ?></p>
-            </div>
+            <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+              <a href="<?php echo esc_url( $contacts['map'] ); ?>" 
+                class="adress-img" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Открыть адрес на карте">
+            <?php else: ?>
+              <div class="adress-img">
+            <?php endif; ?>
+            
+                <img src="\wp-content\themes\narcology\assets\images\header_icons\mark.svg" alt="">
+                <p><?php echo esc_html( $contacts['address'] ); ?></p>
+                
+            <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+              </a>
+            <?php else: ?>
+              </div>
+            <?php endif; ?>
             <button class="btn" id="wow-modal-id-1">Заказать звонок</button>
           </div>
       </div>
 
-      <div class="adress-img">
-        <img src="\wp-content\themes\narcology\assets\images\header_icons\mark.svg" alt="">
-        <p><?php echo esc_html( $contacts['address'] ); ?></p>
-      </div>
+      <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+        <a href="<?php echo esc_url( $contacts['map'] ); ?>" 
+          class="adress-img" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          aria-label="Открыть адрес на карте">
+      <?php else: ?>
+        <div class="adress-img">
+      <?php endif; ?>
+      
+          <img src="\wp-content\themes\narcology\assets\images\header_icons\mark.svg" alt="">
+          <p><?php echo esc_html( $contacts['address'] ); ?></p>
+          
+      <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+        </a>
+      <?php else: ?>
+        </div>
+      <?php endif; ?>
     </div>
 
     <div class="middlebar">
@@ -100,15 +121,8 @@ $contacts = my_get_contacts();
         </a>
       <?php endif; ?>
 
-      <!-- <label class="search">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"/>
-        </svg>
-        <input type="search" class="live-search" placeholder="Поиск по сайту" aria-label="Поиск по сайту">
-        <ul class="search-suggestions"></ul>
-      </label> -->
       <form class="search" role="search" method="get" action="<?php echo home_url( '/' ); ?>">
-          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" role="button">
             <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"></path>
           </svg>
           <input type="search"
