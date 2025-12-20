@@ -22,6 +22,13 @@
                 display: flex;
                 flex-direction: row;
                 gap: clamp(12px, 1.5vw, 15px);
+                text-decoration: none;
+                color: var.$text;
+
+                p:hover {
+                    transition: color 0.2s;
+                    color: var.$yellowLight;
+                }
             }
 
             .mobile-logo {
@@ -681,12 +688,12 @@
                                 }
 
                                 &:hover {
-                                    color: var.$purpleBase;
+                                    color: var.$yellowLight;
                                     background-color: rgba(91, 76, 216, 0.05);
                                 }
 
                                 &.active {
-                                    color: var.$purpleBase;
+                                    color: var.$yellowLight;
 
                                     .menu-arrow {
                                         transform: rotate(180deg);
@@ -736,7 +743,7 @@
                                         top: 0;
                                         width: 3px;
                                         height: 100%;
-                                        background: var.$purpleBase;
+                                        background: var.$yellowLight;
                                         transform: scaleY(0);
                                         transform-origin: bottom;
                                         transition: transform 0.2s ease;
@@ -759,7 +766,7 @@
                                             background-color 0.2s ease;
 
                                         &:hover {
-                                            color: var.$purpleBase;
+                                            color: var.$yellowLight;
                                             padding-left: clamp(18px, 2vw, 22px);
                                             background-color: rgba(91, 76, 216, 0.05);
                                         }

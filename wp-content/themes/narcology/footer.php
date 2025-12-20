@@ -37,14 +37,29 @@ $contacts = my_get_contacts();
             </div>
 
             <div class="footer-contact-item">
-              <div class="footer-contact-item-address">
-                <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span><?php echo esc_html( $contacts['address'] ); ?></span>
-              </div>
+              <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+                <a href="<?php echo esc_url( $contacts['map'] ); ?>" 
+                  class="footer-contact-item-address" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  aria-label="Открыть адрес на карте">
+              <?php else: ?>
+                <div class="footer-contact-item-address">
+              <?php endif; ?>
+              
+                  <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span><?php echo esc_html( $contacts['address'] ); ?></span>
+                  
+              <?php if ( !empty($contacts['map']) && $contacts['map'] !== '#' ): ?>
+                </a>
+              <?php else: ?>
+                </div>
+              <?php endif; ?>
             </div>
+
 
             <div class="footer-contact-item">
               <div class="footer-contact-item-email">
@@ -52,7 +67,7 @@ $contacts = my_get_contacts();
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
-                <a href="mailto:">
+                <a href="mailto:<?php echo esc_attr( $contacts['email'] ); ?>">
                     <?php echo esc_html( $contacts['email'] ); ?>
                 </a>
               </div>
@@ -63,19 +78,10 @@ $contacts = my_get_contacts();
               <h4 class="footer-title">СОЦИАЛЬНЫЕ СЕТИ</h4>
               <div class="footer-social-icons">
                 <a href="<?php echo esc_url( $contacts['vk'] ); ?>" class="footer-social-icon" aria-label="VK">
-                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link.svg" alt="">
-                </a>
-                <a href="<?php echo esc_url( $contacts['youtube'] ); ?>" class="footer-social-icon" aria-label="YouTube">
-                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-1.svg" alt="">
-                </a>
-                <a href="<?php echo esc_url( $contacts['ok'] ); ?>" class="footer-social-icon" aria-label="OK">
-                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-2.svg" alt="">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\vk.svg" alt="">
                 </a>
                 <a href="<?php echo esc_url( $contacts['telegram'] ); ?>" class="footer-social-icon" aria-label="Telegram">
-                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-3.svg" alt="">
-                </a>
-                <a href="<?php echo esc_url( $contacts['messenger'] ); ?>" class="footer-social-icon" aria-label="Messenger">
-                  <img src="\wp-content\themes\narcology\assets\images\header_icons\Link-4.svg" alt="">
+                  <img src="\wp-content\themes\narcology\assets\images\header_icons\tg.svg" alt="">
                 </a>
               </div>
             </div>
@@ -99,7 +105,7 @@ $contacts = my_get_contacts();
           <div class="footer-col footer-right">
             <div class="footer-search">
               <form class="search" role="search" method="get" action="<?php echo home_url( '/' ); ?>">
-                  <svg class="footer-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg class="footer-search-icon" viewBox="0 0 24 24" aria-hidden="true" role="button">
                     <path fill="#6b7280" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"></path>
                   </svg>
                   <input type="search"
