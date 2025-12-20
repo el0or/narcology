@@ -911,7 +911,7 @@
                                 position: relative;
 
                                 &:hover {
-                                    color: var.$purpleBase;
+                                    color: var.$yellowLight;
                                 }
                             }
 
@@ -955,7 +955,7 @@
                                     top: 0;
                                     width: 3px;
                                     height: 100%;
-                                    background: var.$purpleBase;
+                                    background: var.$yellowLight;
                                     transform: scaleY(0);
                                     transform-origin: bottom;
                                     transition: transform 0.2s ease;
@@ -982,7 +982,7 @@
 
                                 &:hover {
                                     background-color: rgba(91, 76, 216, 0.08);
-                                    color: var.$purpleBase;
+                                    color: var.$yellowLight;
                                     padding-left: clamp(20px, 2.2vw, 24px);
                                 }
                             }
