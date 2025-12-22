@@ -44,10 +44,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const submenu = toggle.nextElementSibling;
 
         if (submenu && submenu.classList.contains('sub-menu')) {
+            // Если подменю уже открыто и мы на мобилке - редирект
+            if (isExpanded && window.innerWidth < 769) {
+                window.location.href = '/catalog/';
+                return;
+            }
+
             const newExpandedState = !isExpanded;
             toggle.setAttribute('aria-expanded', newExpandedState);
 
             if (newExpandedState) {
+                // Закрываем другие подменю
                 menuToggles.forEach((otherToggle) => {
                     if (otherToggle !== toggle) {
                         const otherIsExpanded =
@@ -93,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }
+
 
     menuToggles.forEach((toggle) => {
         const handleToggle = function (e) {

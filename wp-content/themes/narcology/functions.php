@@ -42,7 +42,17 @@ add_action('wp_enqueue_scripts', function () {
         NARCOLOGY_VERSION,
         true,
     );
+
+    // Подключаем слайдер main-doctor
+    wp_enqueue_script(
+        'main-doctor-slider',
+        get_stylesheet_directory_uri() . '/assets/js/main-doctor-slider.js',
+        ['narcology-main'], // зависимость от main.js (если там Swiper)
+        NARCOLOGY_VERSION,
+        true
+    );
 });
+
 
 require_once get_template_directory() . '/inc/shortcodes.php';
 
@@ -717,35 +727,3 @@ add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) 
 
     return $output;
 } );
-
-function second_click_on_topmenu() {
-    ?>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggle = document.querySelector('li.menu-item-178');
-            if (!toggle) return;
-
-            let clickedOnce = false;
-
-            toggle.addEventListener('click', function (e) {
-                // первый клик — просто пометили, что был
-                if (!clickedOnce) {
-                    clickedOnce = true;
-
-                    // через небольшое время сбрасываем, если второй клик не последовал
-                    setTimeout(function () {
-                        clickedOnce = false;
-                    }, 800); // окно между кликами, мс
-
-                    return;
-                }
-
-                // второй клик в пределах таймера — переходим
-                e.preventDefault();
-                window.location.href = '/catalog/';
-            });
-        });
-    </script>
-    <?php
-}
-add_action('wp_footer', 'second_click_on_topmenu');
