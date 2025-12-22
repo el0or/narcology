@@ -717,3 +717,35 @@ add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) 
 
     return $output;
 } );
+
+function second_click_on_topmenu() {
+    ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.querySelector('li.menu-item-278');
+            if (!toggle) return;
+
+            let clickedOnce = false;
+
+            toggle.addEventListener('click', function (e) {
+                // первый клик — просто пометили, что был
+                if (!clickedOnce) {
+                    clickedOnce = true;
+
+                    // через небольшое время сбрасываем, если второй клик не последовал
+                    setTimeout(function () {
+                        clickedOnce = false;
+                    }, 800); // окно между кликами, мс
+
+                    return;
+                }
+
+                // второй клик в пределах таймера — переходим
+                e.preventDefault();
+                window.location.href = '/catalog/';
+            });
+        });
+    </script>
+    <?php
+}
+add_action('wp_footer', 'second_click_on_topmenu');
