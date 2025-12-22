@@ -38,6 +38,8 @@ require_once get_template_directory() . '/inc/shortcodes/page_articles.php';
 require_once get_template_directory() . '/inc/shortcodes/clinic_text.php';
 require_once get_template_directory() . '/inc/shortcodes/our_doctors.php';
 require_once get_template_directory() . '/inc/shortcodes/page_article.php';
+require_once get_template_directory() . '/inc/shortcodes/table_price.php';
+require_once get_template_directory() . '/inc/shortcodes/photos.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(
