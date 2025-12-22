@@ -51,6 +51,15 @@ add_action('wp_enqueue_scripts', function () {
         NARCOLOGY_VERSION,
         true
     );
+
+    // Подключаем лайтбокс для блока photos
+    wp_enqueue_script(
+        'photos-lightbox',
+        get_stylesheet_directory_uri() . '/assets/js/photos-lightbox.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
 });
 
 
