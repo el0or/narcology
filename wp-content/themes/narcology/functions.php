@@ -722,7 +722,7 @@ function second_click_on_topmenu() {
     ?>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const toggle = document.querySelector('li.menu-item-278');
+            const toggle = document.querySelector('li.menu-item-178');
             if (!toggle) return;
 
             let clickedOnce = false;
