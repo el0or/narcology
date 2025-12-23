@@ -10,6 +10,30 @@
         font-size: clamp(20px, 3vw, 30px);
     }
 
+    &__tabs {
+        @media (max-width: 800px) {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+
+    &__tab {
+        @media (max-width: 800px) {
+            flex: 0 0 auto;
+            min-width: 130px;
+            scroll-snap-align: start;
+            white-space: nowrap;
+        }
+    }
+
     .table-price {
         border-radius: clamp(6px, 1vw, 10px);
 

@@ -591,14 +591,14 @@
     }
 
     @media (max-width: 768px) {
-        // &__tabs {
-        //     display: flex;
-        //     flex-wrap: nowrap;
-        //     justify-content: space-between;
-        //     gap: 2px;
-        //     padding-bottom: 6px;
-        //     margin: 0;
-        // }
+        &__tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            gap: 2px;
+            padding-bottom: 6px;
+            margin: 0;
+        }
 
         &__tab {
             flex: 1 1 0;
