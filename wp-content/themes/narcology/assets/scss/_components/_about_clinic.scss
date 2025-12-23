@@ -1,0 +1,71 @@
+@use 'variables' as var;
+
+.about-clinic {
+    margin-top: clamp(20px, 4vw, 40px);
+    padding-top: 20px;
+    padding-bottom: 0px;
+    background-color: var.$white;
+
+    &__text {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding-left: clamp(15px, 2vw, 20px);
+        padding-right: clamp(15px, 2vw, 20px);
+
+        ul {
+            list-style: none;
+            padding-left: clamp(14px, 1.6vw, 20px);
+            margin: 20px 0;
+            
+            a {
+                color: var.$text;
+            }
+
+            a:hover {
+                transition: color 0.2s;
+                color: var.$purpleBase;
+            }
+
+            li {
+                position: relative;
+                padding-left: clamp(20px, 3vw, 35px);
+                margin-bottom: 12px;
+                line-height: 1.6;
+                font-size: clamp(16px, 1.8vw, 22px);
+                
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 8px;
+                    width: 25px;
+                    height: 25px;
+                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235B4CD8'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                }
+            }
+        }
+    }
+
+    &__text_bg {
+        background-color: var.$purpleLightest;
+    }
+
+    &__text_main_title {
+        text-align: center;
+        font-size: clamp(24px, 3.4vw, 48px);
+        margin: 0 0 20px;
+    }
+
+    &__text_second_title {
+        padding-top: clamp(20px, 3vw, 40px);
+        text-align: center;
+        font-size: clamp(20px, 3vw, 35px);
+        margin: 0 0 20px;
+    }
+
+    &__text_subtitle {
+        font-size: clamp(18px, 2.5vw, 30px);
+    }
+}
