@@ -27,14 +27,14 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: clamp(330px, 70vw, 1100px);
+            max-width: clamp(280px, 70vw, 1100px);
             text-align: center;
             color: var.$white;
             z-index: 5;
             transition: all 0.3s ease;
 
             .hero-alcogolizm-title {
-                font-size: clamp(30px, 3vw, 50px);
+                font-size: clamp(22px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
@@ -43,7 +43,7 @@
 
             .alcogolizm-subtitle {
                 max-width: clamp(250px, 60vw,850px);
-                font-size: clamp(14px, 1.4vw, 16px);
+                font-size: clamp(13px, 1.4vw, 16px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
@@ -61,7 +61,7 @@
                 }
 
                 .aclogolizm-services-subtitle {
-                    font-size: clamp(14px, 1.4vw, 16px);
+                    font-size: clamp(13px, 1.4vw, 16px);
                     margin: 0;
                 }
             }
@@ -568,7 +568,7 @@
       .banner-cards-alcogolizm {
         top: 39%;
         .banner-card {
-          max-width: 270px;
+          max-width: 230px;
         }
       }
     }
