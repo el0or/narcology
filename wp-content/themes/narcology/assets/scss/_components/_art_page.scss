@@ -3,9 +3,10 @@
 .hero-article {
     position: relative;
     text-align: center;
+    padding: 0 12px;
 
     .art-banner {
-        padding-top: clamp(30px, 3vw,50px);
+        padding-top: clamp(22px, 3vw,50px);
         margin: 0 auto;
         text-align: center;
 
@@ -27,14 +28,14 @@
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: clamp(330px, 70vw, 1100px);
+            max-width: clamp(280px, 70vw, 1100px);
             text-align: center;
             color: var.$white;
             z-index: 5;
             transition: all 0.3s ease;
 
             .hero-article-title {
-                font-size: clamp(30px, 3vw, 50px);
+                font-size: clamp(22px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
@@ -128,7 +129,7 @@
                 margin: 0;
 
                 .banner-card {
-                    max-width: 300px;
+                    max-width: 230px;
                 }
             }
         }
