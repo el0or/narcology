@@ -126,7 +126,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    box-shadow: 0 5px 10px rgba(16, 24, 40, 0.08);
 
     &__image {
         position: relative;
@@ -259,7 +259,7 @@
             max-width: 100%;
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+            padding: 8px;
 
             .swiper-slide {
                 width: 100% !important;
