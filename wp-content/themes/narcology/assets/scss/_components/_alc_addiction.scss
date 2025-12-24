@@ -46,6 +46,15 @@
     font-size: clamp-vw(12, 1.1, 16);
   }
 
+  &__text--more {
+      display: none;
+  }
+
+  &__text--more.is-visible {
+      display: block;
+  }
+
+
   &__btn {
     display: inline-flex;
     align-items: center;

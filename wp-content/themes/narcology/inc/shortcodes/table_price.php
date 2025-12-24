@@ -71,7 +71,7 @@ add_shortcode('price_row', function ($atts, $content = null) {
         </div>
         <div class="table-price__cell table-price__cell--cta">
             <div class="table-price__amount">'. $price .'</div>
-            <a class="table-price__button" href="'. $href .'">'. $btn .'</a>
+            <a class="table-price__button" id="wow-modal-id-1">'. $btn .'</a>
         </div>
     </div>';
 });

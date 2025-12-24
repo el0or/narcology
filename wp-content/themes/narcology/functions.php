@@ -658,6 +658,18 @@ function open_more_btn() {
                     btn.textContent = isVisible ? 'скрыть' : 'читать полностью';
                 });
             });
+
+            document.querySelectorAll('.addiction__right').forEach(function (container) {
+                const btn = container.querySelector('.addiction__btn--secondary');
+                const more = container.querySelector('.addiction__text--more');
+
+                if (!btn || !more) return;
+
+                btn.addEventListener('click', function () {
+                    const isVisible = more.classList.toggle('is-visible');
+                    btn.textContent = isVisible ? 'Скрыть' : 'Читать подробнее';
+                });
+            });
         });
     </script>
     <?php

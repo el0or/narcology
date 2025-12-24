@@ -595,8 +595,6 @@
 
         .footer-bottom {
             .footer-container {
-                padding: 0 15px;
-
                 .footer-disclaimer {
                     padding: 10px 15px;
                     font-size: 12px;
@@ -649,7 +647,6 @@
 
         .footer-bottom {
             .footer-container {
-                padding: 0 12px;
 
                 .footer-disclaimer {
                     font-size: 12px;
@@ -659,6 +656,7 @@
                 .footer-partner,
                 .footer-legal {
                     font-size: 11px;
+                    padding: 0 12px;
                 }
             }
         }
