@@ -30,3 +30,7 @@ add_shortcode('addiction_btn_secondary', function ($atts, $content = null) {
     $text = trim($content);
     return '<button class="addiction__btn addiction__btn--secondary">' . esc_html($text) . '</button>';
 });
+
+add_shortcode('addiction_text_more', function ($atts, $content = null) {
+    return '<p class="addiction__text addiction__text--more">' . esc_html($content) . '</p>';
+});
