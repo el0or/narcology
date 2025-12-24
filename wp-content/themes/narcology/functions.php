@@ -60,6 +60,15 @@ add_action('wp_enqueue_scripts', function () {
         NARCOLOGY_VERSION,
         true
     );
+
+    // Подключаем js файл для профиля врача
+    wp_enqueue_script(
+        'doctor-profile-documents',
+        get_stylesheet_directory_uri() . '/assets/js/doctor-profile-documents.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
 });
 
 
