@@ -32,6 +32,7 @@
     .articlesSwiper {
         width: 100%;
         overflow: hidden;
+        padding: 14px;
 
         .swiper-wrapper {
             display: flex;
@@ -93,7 +94,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    box-shadow: 0 5px 10px rgba(16, 24, 40, 0.08);
 
     &__image {
         position: relative;
