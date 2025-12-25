@@ -133,6 +133,10 @@ section.container_section {
     }
 }
 
+.no-scroll {
+    position: fixed !important;
+}
+
 @media (max-width: 768px) {
     .site-main {
         .container {
