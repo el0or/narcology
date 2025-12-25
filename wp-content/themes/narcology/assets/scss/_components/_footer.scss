@@ -82,6 +82,11 @@
                             color: var.$text;
                             text-decoration: none;
                             transition: opacity 0.2s;
+                            
+                            span:hover {
+                                transition: color 0.2s;
+                                color: var.$yellowLight;
+                            }
                         }
                     }
 
@@ -103,6 +108,11 @@
 
                             span {
                                 max-width: 230px;
+                            }
+
+                            span:hover {
+                                transition: color 0.2s;
+                                color: var.$yellowLight;
                             }
                         }
 
@@ -429,6 +439,11 @@
                         text-decoration: underline;
                         text-underline-offset: 3px;
                         transition: color 0.2s;
+                    }
+
+                    a:hover {
+                        transition: color 0.2s;
+                        color: var.$yellowLight;
                     }
                 }
             }
