@@ -1068,11 +1068,6 @@
                 transform: translateX(-50%);
             }
             
-            // Компенсация для middlebar и mainnav
-            .middlebar {
-                margin-top: clamp(35px, 4.5vw, 45px); // Высота topbar + padding
-            }
-            
             .mainnav {
                 margin-top: clamp(10px, 1.2vw, 15px); // Относительно middlebar
             }

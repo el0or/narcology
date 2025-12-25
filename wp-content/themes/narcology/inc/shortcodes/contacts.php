@@ -54,7 +54,7 @@ add_shortcode('screen_contacts_text', function ($atts, $content = null) {
 
     return '
         <div class="contactsText">
-            '. $content .'
+            <a>'. $content .'</a>
         </div>';
 });
 
