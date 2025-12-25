@@ -139,6 +139,12 @@
         box-shadow: 0 18px 30px rgba(21, 39, 88, 0.4);
     }
 
+    @media (min-width: 769px) {
+        &__control {
+            display: none;
+        }
+    }
+
     @media (min-width: 769px) and (max-width: 1400px) {
         .certificatesSwiper {
             max-width: min(1100px, 85vw);
@@ -176,6 +182,56 @@
                     object-fit: contain;
                     border-radius: clamp(16px, 2.5vw, 20px);
                     display: block;
+                }
+            }
+        }
+
+        &__control {
+            display: none !important;
+        }
+
+        &__nav-container {
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(15px, 2vw, 20px);
+            margin-top: clamp(20px, 3vw, 30px);
+            width: 100%;
+
+            .sertificates__control {
+                position: static !important;
+                transform: none !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                display: flex !important;
+                width: clamp(40px, 5vw, 50px);
+                height: clamp(40px, 5vw, 50px);
+                margin: 0;
+                border-radius: 50%;
+                background: var.$purpleBase;
+                box-shadow: 0 18px 25px rgba(96, 77, 255, 0.35);
+                flex-shrink: 0;
+                border: 0;
+                justify-content: center;
+
+                &:hover {
+                    transform: scale(1.05) !important;
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+
+                span {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transform: none;
+                    color: var.$white;
+                    font-size: clamp(20px, 3vw, 24px);
+                    line-height: 1;
                 }
             }
         }

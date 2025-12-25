@@ -10,7 +10,7 @@ add_shortcode('screen_services_price', function ($atts, $content = null) {
 
 add_shortcode('screen_services_price_list', function ($atts, $content = null) {
     $content = do_shortcode($content);
-    return '<div class="service-price__price-list">' . $content . '</div>';
+    return '<div class="service-price__price-list">' . alc_clean($content) . '</div>';
 });
 
 add_shortcode('screen_services_price_item', function ($atts, $content = null) {
@@ -36,7 +36,7 @@ add_shortcode('screen_services_price_button', function ($atts, $content = null) 
      $atts = shortcode_atts([
         'src'  => '',
         'alt'  => '',
-        'link' => '/catalog/',
+        'link' => '/uslugi/',
     ], $atts);
 
     $url = esc_url($atts['link']);

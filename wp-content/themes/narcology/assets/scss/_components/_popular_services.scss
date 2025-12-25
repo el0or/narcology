@@ -1,6 +1,6 @@
 @use 'variables' as var;
 .popular-services {
-    padding: 0;
+    padding-top: clamp(20px, 3vw, 40px);
 
     .services-grid {
         display: grid;

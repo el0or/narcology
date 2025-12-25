@@ -1,8 +1,6 @@
 @use 'variables' as var;
 
 .guarantees {
-    padding-bottom: clamp(30px, 4vw, 50px);
-
     .guarantees-grid-img {
         max-width: clamp(600px, 90vw, 1350px);
         margin: 0 auto;

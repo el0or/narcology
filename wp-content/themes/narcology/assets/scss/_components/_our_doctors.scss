@@ -1,7 +1,7 @@
 @use 'variables' as var;
 
 .our_doctors {
-  padding-top: clamp(60px, 6.25vw, 100px);
+  padding-top: clamp(40px, 4vw, 60px);
   padding-bottom: clamp(60px, 6.25vw, 100px);
 
   &_grid {
@@ -371,7 +371,7 @@
             display: block;
             width: 100%;
             height: clamp(160px, 20vw, 250px);
-            object-fit: cover;
+            object-fit: contain;
         }
 
         .footer-rating {
@@ -474,12 +474,13 @@
     // box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     max-width: 250px;
     text-decoration: none;
+    transition: all 0.3s ease;
 
     img {
       width: 100%;
-      height: clamp(200px, 20vw, 250px);
+      height: clamp(200px, 21vw, 320px);
       border-radius: clamp(16px, 2.5vw, 20px);
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       margin-bottom: clamp(8px, 1vw, 10px);
     }
@@ -496,6 +497,11 @@
       font-size: clamp(16px, 1.6vw, 18px);
       color: var.$text;
     }
+
+    &:hover {
+        background-color: var.$white;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
   }
 
   .our_doctors_rating_card {
@@ -506,7 +512,7 @@
     img {
       width: 100%;
       height: clamp(400px, 65vh, 500px);
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
   }
@@ -625,6 +631,21 @@
     &_grid {
         .our_doctors_right_column {
             grid-template-columns: 1fr;
+
+            .our_doctors_card {
+                flex-direction: row;
+                gap: 0;
+                padding: 0;
+
+                img {
+                    width: 150px;
+                }
+
+                .doctors_card_text {
+                    bottom: 0;
+                    padding-top: 20px;
+                }
+            }
         }
     }
   }

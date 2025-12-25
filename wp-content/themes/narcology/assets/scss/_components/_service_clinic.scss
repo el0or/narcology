@@ -1,7 +1,7 @@
 @use 'variables' as var;
 .services-clinic {
     .services-section {
-        padding: clamp(24px, 3vw, 40px) 0;
+        padding-top: clamp(24px, 3vw, 40px);
         gap: clamp(15px, 2vw, 20px);
         width: 100%;
 

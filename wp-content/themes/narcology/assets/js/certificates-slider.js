@@ -1,9 +1,7 @@
 window.addEventListener('DOMContentLoaded', () => {
     const certificatesSwiperEl = document.querySelector('.certificatesSwiper');
 
-    if (!certificatesSwiperEl) {
-        return;
-    }
+    if (!certificatesSwiperEl) return;
 
     let certificatesSwiper = null;
     let originalSlidesData = null;
@@ -15,9 +13,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         const wrapper = document.querySelector('.certificatesSwiper .swiper-wrapper');
-        if (!wrapper) {
-            return;
-        }
+        if (!wrapper) return;
 
         if (!originalSlidesData) {
             const slides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
@@ -25,10 +21,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
 
         const originalCount = originalSlidesData.length;
-
-        if (originalCount === 0) {
-            return;
-        }
+        if (originalCount === 0) return;
 
         let minSlidesForLoop = 5;
         if (window.innerWidth <= 768) {
@@ -75,6 +68,7 @@ window.addEventListener('DOMContentLoaded', () => {
             centeredSlides = true;
         }
 
+        // === Основная инициализация Swiper ===
         certificatesSwiper = new Swiper('.certificatesSwiper', {
             slidesPerView: slidesPerView,
             spaceBetween: spaceBetween,
@@ -82,6 +76,10 @@ window.addEventListener('DOMContentLoaded', () => {
             loop: true,
             speed: 500,
             grabCursor: true,
+            navigation: {
+                nextEl: '.certificates-swiper-button-next',
+                prevEl: '.certificates-swiper-button-prev',
+            },
             breakpoints: {
                 320: {
                     slidesPerView: 1,
