@@ -69,6 +69,22 @@ add_action('wp_enqueue_scripts', function () {
         NARCOLOGY_VERSION,
         true
     );
+
+    wp_enqueue_script(
+        'phone-mask',
+        get_template_directory_uri() . '/assets/js/phone-mask.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
+    
+    wp_enqueue_script(
+        'block-form',
+        get_template_directory_uri() . '/assets/js/block-form.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );   
 });
 
 

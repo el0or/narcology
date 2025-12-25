@@ -231,6 +231,26 @@
                                 height: 18px;
                             }
 
+                            .live-search::-webkit-search-cancel-button {
+                                -webkit-appearance: none;
+                                display: none;
+                            }
+
+                            .live-search::-webkit-search-decoration {
+                                -webkit-appearance: none;
+                            }
+
+                            .live-search::-moz-search-cancel-button {
+                                display: none;
+                            }
+
+                            .live-search::-ms-clear {
+                                display: none;
+                                width: 0;
+                                height: 0;
+                            }
+
+
                             .search-suggestions {
                                 position: absolute;
                                 left: 0;
