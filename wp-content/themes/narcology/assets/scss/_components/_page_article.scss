@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px);
+    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px) 0px;
 
     &__wrapper {
         width: 100%;

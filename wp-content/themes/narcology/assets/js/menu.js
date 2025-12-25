@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (submenu && submenu.classList.contains('sub-menu')) {
             // Если подменю уже открыто и мы на мобилке - редирект
             if (isExpanded && window.innerWidth < 769) {
-                window.location.href = '/catalog/';
+                window.location.href = '/uslugi/';
                 return;
             }
 
@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.menu-toggle, .menu-item-has-children > a, .menu-arrow').forEach(toggle => {
         toggle.onclick = function(e) {
             e.preventDefault();
-            window.location.href = '/catalog/';
+            window.location.href = '/uslugi/';
         };
     });
 

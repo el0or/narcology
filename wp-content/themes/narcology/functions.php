@@ -773,3 +773,106 @@ add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) 
 
     return $output;
 } );
+
+
+function add_modal_form_script() {
+?>
+    <script>
+        (function () {
+
+        function formatPhone(value) {
+            let numbers = value.replace(/\D/g, '');
+            if (numbers.length > 11) numbers = numbers.slice(0, 11);
+
+            let result = '+7';
+            if (numbers.length > 1) {
+            result += ' (' + numbers.substring(1, 4);
+            if (numbers.length >= 4) result += ') ' + numbers.substring(4, 7);
+            if (numbers.length >= 7) result += '-' + numbers.substring(7, 9);
+            if (numbers.length >= 9) result += '-' + numbers.substring(9, 11);
+            }
+            return result;
+        }
+
+        function initPhoneMask(form) {
+            const phoneInput = form.querySelector('input[type="tel"].input-field:not([data-mask-init])');
+            if (!phoneInput) return;
+
+            phoneInput.dataset.maskInit = 'true';
+
+            phoneInput.addEventListener('beforeinput', function (e) {
+            if (e.inputType === 'insertText' && !/^\d$/.test(e.data)) {
+                e.preventDefault();
+            }
+            });
+
+            phoneInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Backspace') {
+                e.preventDefault();
+                let numbers = this.value.replace(/\D/g, '');
+                numbers = numbers.slice(0, -1);
+                this.value = formatPhone(numbers);
+            }
+            });
+
+            phoneInput.addEventListener('input', function () {
+            const numbers = this.value.replace(/\D/g, '');
+            this.value = formatPhone(numbers);
+            });
+
+            phoneInput.addEventListener('focus', function () {
+            if (!this.value) this.value = '+7 (';
+            });
+
+            phoneInput.addEventListener('blur', function () {
+            if (this.value === '+7 (') this.value = '';
+            });
+        }
+
+        function initCheckboxLock(form) {
+            const checkbox = form.querySelector('input[name="consent-1"]:not([data-checkbox-init])');
+            if (!checkbox) return;
+
+            const submitButton = form.querySelector('.calculator-form__submit, input[type="submit"], button[type="submit"]');
+            if (!submitButton) return;
+
+            checkbox.dataset.checkboxInit = 'true';
+
+            function toggleButton() {
+            if (checkbox.checked) {
+                submitButton.disabled = false;
+                submitButton.style.opacity = '1';
+                submitButton.style.cursor = 'pointer';
+                submitButton.classList.remove('disabled');
+            } else {
+                submitButton.disabled = true;
+                submitButton.style.opacity = '0.5';
+                submitButton.style.cursor = 'not-allowed';
+                submitButton.classList.add('disabled');
+            }
+            }
+
+            toggleButton();
+            checkbox.addEventListener('change', toggleButton);
+        }
+
+        function initForms() {
+            document.querySelectorAll('.wpcf7-form').forEach(form => {
+            initPhoneMask(form);
+            initCheckboxLock(form);
+            });
+        }
+
+        // Первичная инициализация
+        initForms();
+
+        // Для модалок / динамического DOM
+        const interval = setInterval(initForms, 150);
+
+        setTimeout(() => clearInterval(interval), 10000);
+
+        })();
+    </script>
+<?php
+}
+add_action('wp_footer', 'add_modal_form_script');

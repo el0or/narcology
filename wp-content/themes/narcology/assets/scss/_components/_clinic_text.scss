@@ -3,6 +3,7 @@
 .clinic_block {
     background-color: var.$purpleLightest;
     margin: clamp(60px, 6.25vw, 100px) 0px;
+    padding-top: 20px;
 
     &_text {
         max-width: 1380px;

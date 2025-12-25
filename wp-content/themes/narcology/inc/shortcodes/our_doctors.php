@@ -40,7 +40,9 @@ add_shortcode('our_doctors_card', function($atts, $content = null) {
     return '
         <a class="our_doctors_card" href="'. $url .'">
             <img src="' . esc_url($atts['src']) . '" alt="' . esc_attr($atts['alt']) . '">
+            <div class="doctors_card_text">
             '. do_shortcode($content) .'
+            </div>
         </a>
     ';
 });

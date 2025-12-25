@@ -5,14 +5,15 @@
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
+        padding-top: clamp(30px, 3vw,50px);
 
         .topbar {
-            max-width: min(1380px, 95vw);
+            // max-width: min(1380px, 95vw);
             position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: clamp(4px, 0.5vw, 5px) clamp(15px, 2vw, 20px);
+            padding: clamp(4px, 0.5vw, 5px) clamp(30px, 4vw, 50px);
             font-size: clamp(16px, 2vw, 20px);
             margin: 0 auto;
             width: 100%;
@@ -344,7 +345,6 @@
     @media (min-width: 769px) and (max-width: 1200px) {
         .container {
             .topbar {
-                padding: clamp(4px, 0.5vw, 5px) clamp(12px, 1.5vw, 16px);
                 font-size: clamp(14px, 1.6vw, 16px);
 
                 .adress-img {
@@ -434,6 +434,7 @@
 
     @media (max-width: 768px) {
         .container {
+            padding-top: 0px;
             .topbar {
                 padding: clamp(4px, 0.5vw, 5px) clamp(12px, 1.5vw, 16px);
                 font-size: clamp(14px, 1.6vw, 16px);
@@ -1074,6 +1075,36 @@
             
             .mainnav {
                 margin-top: clamp(10px, 1.2vw, 15px); // Относительно middlebar
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        .topbar {
+            position: relative;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transform: translateY(0);
+            will-change: transform;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+
+            &.fixed {
+                max-width: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                transform: translateY(0);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+                background-color: var.$bg;
+                transform: translateY(0);
+            }
+            &:not(.fixed) {
+                transform: translateY(-100%);
             }
         }
     }

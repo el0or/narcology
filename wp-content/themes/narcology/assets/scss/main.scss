@@ -34,6 +34,7 @@
 @use '_components/table_price';
 @use '_components/photos';
 @use '_components/about_clinic';
+@use '_components/contacts';
 
 html,
 body {
@@ -62,6 +63,14 @@ body {
                 font-size: clamp(14px, 1.7vw, 20px);
             }
         }
+    }
+
+    .container-politic {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 1380px;
+        padding: 0;
+        box-sizing: border-box;
     }
 }
 
@@ -127,7 +136,7 @@ section.container_section {
 @media (max-width: 768px) {
     .site-main {
         .container {
-            padding: 0;
+            padding-top: 40px;
         }
     }
 
