@@ -205,6 +205,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    document.querySelectorAll('.menu-toggle, .menu-item-has-children > a, .menu-arrow').forEach(toggle => {
+        toggle.onclick = function(e) {
+            e.preventDefault();
+            window.location.href = '/catalog/';
+        };
+    });
+
     document.addEventListener('click', function (e) {
         if (window.innerWidth < 769) {
             if (!e.target.closest('.menu-item-has-children')) {
