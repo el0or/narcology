@@ -1068,8 +1068,12 @@
                 transform: translateX(-50%);
             }
             
+            .middlebar {
+                margin-top: clamp(35px, 4.5vw, 45px);
+            }
+            
             .mainnav {
-                margin-top: clamp(10px, 1.2vw, 15px); // Относительно middlebar
+                margin-top: clamp(10px, 1.2vw, 15px);
             }
         }
     }
