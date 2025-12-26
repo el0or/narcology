@@ -84,7 +84,15 @@ add_action('wp_enqueue_scripts', function () {
         ['narcology-main'],
         NARCOLOGY_VERSION,
         true
-    );   
+    );  
+    
+    wp_enqueue_script(
+        'accordion-faq',
+        get_template_directory_uri() . '/assets/js/accordion-faq.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
 });
 
 
