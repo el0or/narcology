@@ -480,8 +480,9 @@ section.container_section {
 .cookie-popup {
   position: fixed;
   left: 50%;
+  bottom: clamp(10px, 2vw, 20px);
   transform: translateX(-50%);
-  width: min(900px, 100%);
+  width: min(95%, 900px);
   background: var.$white;
   color: var.$text;
   padding: clamp(10px, 2vw, 20px) clamp(15px, 3vw, 30px);
@@ -494,8 +495,8 @@ section.container_section {
   font-size: clamp(10px, 1.4vw, 16px);
   font-family: "Inter", sans-serif;
   z-index: 1000;
+  margin: 0 clamp(10px, 2vw, 15px);
   box-sizing: border-box;
-  margin: 0 15px;
 
   .cookie-btn {
     color: var.$purpleBase;
@@ -516,10 +517,10 @@ section.container_section {
 
 @media (max-width: 768px) {
   .cookie-popup {
-    inset: auto 15px 15px;
-    transform: none;
-    left: auto;
+    left: 50%;
     right: auto;
-    width: auto;
+    transform: translateX(-50%);
+    margin-left: 0;
+    margin-right: 0;
   }
 }
