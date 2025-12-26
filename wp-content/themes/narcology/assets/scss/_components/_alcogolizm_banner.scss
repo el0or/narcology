@@ -324,10 +324,16 @@
                         margin: 0;
                         .wpcf7-list-item-label {
                             margin: 0;
-                            font-size: clamp(12px, 1.6vw, 16px);
-                            color: var.$text;
+                            font-size: clamp(10px, 1.6vw, 16px);
+                            color: var.$grayBase;
                             line-height: 1.6;
                             letter-spacing: 1.5px;
+
+                            a {
+                                color: var.$grayBase;
+                                text-decoration: underline;
+                                text-underline-offset: 4px;
+                            }
                         }
                     }                        
                 }
