@@ -1,27 +1,14 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const faqItems = document.querySelectorAll('.faq__item');
+document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('.faq__item');
 
-    faqItems.forEach(item => {
+    items.forEach(item => {
         const header = item.querySelector('.faq__header');
-        const body   = item.querySelector('.faq__body');
 
         header.addEventListener('click', () => {
-            const isOpen = item.classList.contains('is-open');
+            if (item.classList.contains('is-open')) return;
 
-            faqItems.forEach(i => {
-                i.classList.remove('is-open');
-                const b = i.querySelector('.faq__body');
-                if (b) {
-                    b.style.maxHeight = null;
-                }
-            });
-
-            if (!isOpen) {
-                item.classList.add('is-open');
-                body.style.maxHeight = body.scrollHeight + 'px';
-            } else {
-                body.style.maxHeight = null;
-            }
+            items.forEach(i => i.classList.remove('is-open'));
+            item.classList.add('is-open');
         });
     });
 });
