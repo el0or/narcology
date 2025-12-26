@@ -187,6 +187,29 @@ $contacts = my_get_contacts();
       </div>
     </div>
   </footer>
+
+  <div id="cookie-popup" class="cookie-popup">
+    <div class="cookie-text">
+      Для улучшения работы сайта мы используем файлы cookie. Вы всегда можете отключить файлы cookie в настройках браузера.
+    </div>
+    <button id="cookie-accept" class="cookie-btn">Хорошо</button>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const cookiePopup = document.getElementById('cookie-popup');
+    const cookieAccept = document.getElementById('cookie-accept');
+
+    if (localStorage.getItem('cookieAccepted') === 'true') {
+      cookiePopup.style.display = 'none';
+    }
+
+    cookieAccept.addEventListener('click', function () {
+      cookiePopup.style.display = 'none';
+      localStorage.setItem('cookieAccepted', 'true');
+    });
+  });
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>

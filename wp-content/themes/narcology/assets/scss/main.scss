@@ -476,3 +476,50 @@ section.container_section {
 .modal-window__close.-image:after {
     font-size: 34px;
 }
+
+.cookie-popup {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 100%);
+  background: var.$white;
+  color: var.$text;
+  padding: clamp(10px, 2vw, 20px) clamp(15px, 3vw, 30px);
+  border-radius: clamp(8px, 1.5vw, 12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 2vw, 20px);
+  font-size: clamp(10px, 1.4vw, 16px);
+  font-family: "Inter", sans-serif;
+  z-index: 1000;
+  box-sizing: border-box;
+  margin: 0 15px;
+
+  .cookie-btn {
+    color: var.$purpleBase;
+    border: 1.5px solid var.$purpleBase;
+    padding: clamp(7px, 1.6vw, 12px) clamp(15px, 2.5vw, 24px);
+    font-size: clamp(12px, 1.6vw, 16px);
+    border-radius: clamp(8px, 1.7vw, 10px);
+    background-color: var.$white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: var.$purpleBase;
+      color: var.$white;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .cookie-popup {
+    inset: auto 15px 15px;
+    transform: none;
+    left: auto;
+    right: auto;
+    width: auto;
+  }
+}
