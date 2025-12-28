@@ -11,7 +11,7 @@ add_shortcode('faq_block', function($atts, $content = null){
     $class = esc_attr($atts['class']);
 
     $html  = '<div class="faq '.$class.'">';
-    $html .= do_shortcode($content);
+    $html .= alc_clean($content);
     $html .= '</div>';
 
     return $html;
