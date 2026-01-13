@@ -23,7 +23,7 @@ add_shortcode('addiction_right', function ($atts, $content = null) {
 });
 
 add_shortcode('addiction_text', function ($atts, $content = null) {
-    return '<p class="addiction__text">' . wp_kses_post($content) . '</p>';
+    return '<p class="addiction__text">' . do_shortcode($content) . '</p>';
 });
 
 add_shortcode('addiction_btn_secondary', function ($atts, $content = null) {
@@ -32,5 +32,5 @@ add_shortcode('addiction_btn_secondary', function ($atts, $content = null) {
 });
 
 add_shortcode('addiction_text_more', function ($atts, $content = null) {
-    return '<p class="addiction__text addiction__text--more">' . esc_html($content) . '</p>';
+    return '<p class="addiction__text addiction__text--more">' . do_shortcode($content) . '</p>';
 });

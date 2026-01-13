@@ -3668,7 +3668,7 @@ section.container_section:has(.doctors-cards) {
 }
 .hero .alc-banner .banner-cards-alcogolizm {
   position: absolute;
-  top: 46%;
+  top: 49%;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
