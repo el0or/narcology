@@ -19,7 +19,7 @@ add_shortcode('addiction_btn_primary', function ($atts, $content = null) {
 });
 
 add_shortcode('addiction_right', function ($atts, $content = null) {
-    return '<div class="addiction__right">' . alc_clean($content) . '</div>';
+    return '<div class="addiction__right">' . do_shortcode($content) . '</div>';
 });
 
 add_shortcode('addiction_text', function ($atts, $content = null) {
