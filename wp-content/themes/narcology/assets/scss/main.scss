@@ -95,7 +95,6 @@ section.container_section {
     font-size: clamp(27px, 2.3vw, 40px);
     font-weight: 700;
     margin: 0;
-    text-transform: uppercase;
     text-align: center;
     margin-bottom: 20px;
 }
@@ -182,7 +181,6 @@ section.container_section {
                 font-weight: 700;
                 letter-spacing: 0.01em;
                 color: var.$text;
-                text-transform: uppercase;
             }
 
             .calculator__subtitle {

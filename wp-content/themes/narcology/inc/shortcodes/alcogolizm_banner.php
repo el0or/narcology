@@ -24,7 +24,7 @@ add_shortcode('alc_banner_text', function ($atts, $content = null) {
 });
 
 add_shortcode('alc_banner_title', function ($atts, $content = null) {
-    return '<p class="hero-alcogolizm-title">' . esc_html(trim($content)) . '</p>';
+    return '<h1 class="hero-alcogolizm-title">' . esc_html(trim($content)) . '</h1>';
 });
 
 add_shortcode('alc_banner_subtitle', function ($atts, $content = null) {
@@ -36,7 +36,7 @@ add_shortcode('alc_banner_service', function ($atts, $content = null) {
 });
 
 add_shortcode('alc_service_price', function ($atts, $content = null) {
-    return '<h4 class="aclogolizm-services-title">' . esc_html(trim($content)) . '</h4>';
+    return '<span class="aclogolizm-services-title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('alc_service_time', function ($atts, $content = null) {

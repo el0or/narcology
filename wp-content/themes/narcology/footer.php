@@ -8,7 +8,7 @@ $contacts = my_get_contacts();
           <div class="footer-col footer-company">
           <div class="footer-placeholder-block"></div>
 
-            <h3 class="footer-title-large">Действуют мобильные медицинские бригады</h3>
+            <span class="footer-title-large">Действуют мобильные медицинские бригады</span>
             <div class="footer-details">
               <p class="footer-description">Официальный сайт наркологической клиники первой помощи при алкоголизме и наркомании «Детокс»</p>
               <p>ООО «Детокс»</p>
@@ -19,7 +19,7 @@ $contacts = my_get_contacts();
           </div>
 
           <div class="footer-col footer-contacts">
-            <h3 class="footer-title">КОНТАКТЫ</h3>
+            <span class="footer-title">КОНТАКТЫ</span>
             <p class="footer-availability">Ежедневно, круглосуточно</p>
             <div class="footer-phone-list">
               <a href="tel:<?php echo esc_attr( $contacts['phone1_href'] ); ?>" class="footer-phone">
@@ -75,7 +75,7 @@ $contacts = my_get_contacts();
             </div>
 
             <div class="footer-social">
-              <h4 class="footer-title">СОЦИАЛЬНЫЕ СЕТИ</h4>
+              <span class="footer-title">СОЦИАЛЬНЫЕ СЕТИ</span>
               <div class="footer-social-icons">
                 <a href="<?php echo esc_url( $contacts['vk'] ); ?>" class="footer-social-icon" aria-label="VK">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\vk.svg" alt="">
@@ -88,7 +88,7 @@ $contacts = my_get_contacts();
           </div>
 
           <div class="footer-col footer-links">
-            <h3 class="footer-title">ПОЛЕЗНЫЕ ССЫЛКИ</h3>
+            <span class="footer-title">ПОЛЕЗНЫЕ ССЫЛКИ</span>
             <ul class="footer-link-list">
               <?php
                 wp_nav_menu([
@@ -118,7 +118,7 @@ $contacts = my_get_contacts();
             </div>
 
             <div class="footer-payment">
-              <h4 class="footer-payment-title">ОНЛАЙН ОПЛАТА УСЛУГ</h4>
+              <span class="footer-payment-title">ОНЛАЙН ОПЛАТА УСЛУГ</span>
               <div class="footer-payment-logos">
                 <div class="footer-payment-logo">MasterCard</div>
                 <div class="footer-payment-logo">Visa</div>
@@ -157,7 +157,7 @@ $contacts = my_get_contacts();
         </div>
 
         <div class="footer-services">
-          <h3 class="footer-title">ОСНОВНЫЕ УСЛУГИ</h3>
+          <span class="footer-title">ОСНОВНЫЕ УСЛУГИ</span>
           <ul class="footer-services-list">
             <?php
                 wp_nav_menu([

@@ -72,7 +72,7 @@ add_shortcode('screen_article_card_body', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_article_card_title', function ($atts, $content = null) {
-    return '<h3 class="article-card__title">' . esc_html(trim($content)) . '</h3>';
+    return '<span class="article-card__title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('screen_article_card_excerpt', function ($atts, $content = null) {
