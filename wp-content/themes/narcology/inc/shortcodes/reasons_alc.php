@@ -81,7 +81,7 @@ add_shortcode('alc_reasons_card', function($atts, $content = null) {
             <div class="reasons-card-img-text">
                 <img src="' . esc_url($atts['img']) . '" alt="">
                 <div class="reasons-card-text">
-                    ' . do_shortcode($content) . '
+                    ' . alc_clean($content) . '
                 </div>
             </div>
         </div>
@@ -89,7 +89,7 @@ add_shortcode('alc_reasons_card', function($atts, $content = null) {
 });
 
 add_shortcode('alc_reasons_card_title', function($atts, $content = null) {
-    return '<h4 class="reasons-card-title">' . esc_html(trim($content)) . '</h4>';
+    return '<span class="reasons-card-title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('alc_reasons_card_subtitle', function($atts, $content = null) {

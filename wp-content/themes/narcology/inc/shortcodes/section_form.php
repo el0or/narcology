@@ -31,7 +31,7 @@ add_shortcode('screen_cf_background', function ($atts, $content = null) {
 
 add_shortcode('screen_cf_title', function ($atts, $content = null) {
     $title = esc_html(trim($content));
-    return '<h1 id="calculator-title" class="calculator__title">' . $title . '</h1>';
+    return '<p id="calculator-title" class="calculator__title">' . $title . '</p>';
 });
 
 add_shortcode('screen_cf_text', function ($atts, $content = null) {

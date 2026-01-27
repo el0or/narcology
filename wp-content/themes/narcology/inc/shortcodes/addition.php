@@ -34,3 +34,4 @@ add_shortcode('addiction_btn_secondary', function ($atts, $content = null) {
 add_shortcode('addiction_text_more', function ($atts, $content = null) {
     return '<p class="addiction__text addiction__text--more">' . do_shortcode($content) . '</p>';
 });
+

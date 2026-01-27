@@ -29,7 +29,7 @@ add_shortcode('screen_cards_card_header', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_cards_card_title', function ($atts, $content = null) {
-    return '<h2>' . esc_html(trim($content)) . '</h2>';
+    return '<h3>' . esc_html(trim($content)) . '</h3>';
 });
 
 add_shortcode('screen_cards_card_content', function ($atts, $content = null) {
