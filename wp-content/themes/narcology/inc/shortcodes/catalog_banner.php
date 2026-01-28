@@ -16,7 +16,7 @@ add_shortcode('cat_banner_text', function ($atts, $content = null) {
 });
 
 add_shortcode('cat_banner_title', function ($atts, $content = null) {
-    return '<h2 class="catalog-title">' . esc_html(trim($content)) . '</h2>';
+    return '<h1 class="catalog-title">' . esc_html(trim($content)) . '</h1>';
 });
 
 add_shortcode('cat_banner_list', function ($atts, $content = null) {
