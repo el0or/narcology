@@ -28,8 +28,18 @@ add_shortcode('doctor_slide', function ($atts, $content = null) {
     ';
 });
 
+add_shortcode('doctors_slider_title', function ($atts, $content = null) {
+    return '<!--DOCTORS_SLIDER_TITLE-->' . do_shortcode($content) . '<!--/DOCTORS_SLIDER_TITLE-->';
+});
+
 
 add_shortcode('doctors_slider', function ($atts, $content = null) {
+    $title = 'Врачи клиники';
+    if (preg_match('/<!--DOCTORS_SLIDER_TITLE-->(.*?)<!--\/DOCTORS_SLIDER_TITLE-->/s', $content, $matches)) {
+        $title = trim($matches[1]);
+        $content = str_replace($matches[0], '', $content);
+    }
+
     $slides_html = do_shortcode($content);
 
     if (trim($slides_html) === '') {
@@ -39,7 +49,12 @@ add_shortcode('doctors_slider', function ($atts, $content = null) {
     ob_start();
     ?>
     <section class="container_section">
-        <h2 class="section-title-h2">ВРАЧИ КЛИНИКИ</h2>
+
+        <?php if (!empty($title)) : ?>
+            <h2 class="section-title-h2">
+                <?php echo esc_html($title); ?>
+            </h2>
+        <?php endif; ?>
 
         <div class="doctors-cards">
             <div class="swiper doctorsSwiper">
@@ -49,5 +64,7 @@ add_shortcode('doctors_slider', function ($atts, $content = null) {
             </div>
         </div>
     </section>
-    <?php return ob_get_clean();
+    <?php
+    return ob_get_clean();
 });
+
