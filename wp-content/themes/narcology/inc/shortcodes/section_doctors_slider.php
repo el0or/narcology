@@ -28,13 +28,10 @@ add_shortcode('doctor_slide', function ($atts, $content = null) {
     ';
 });
 
-add_shortcode('doctors_slider_title', function ($atts, $content = null) {
-    return '<!--DOCTORS_SLIDER_TITLE-->' . do_shortcode($content) . '<!--/DOCTORS_SLIDER_TITLE-->';
-});
-
 
 add_shortcode('doctors_slider', function ($atts, $content = null) {
-    $title = 'Врачи клиники';
+
+    $title = '';
     if (preg_match('/<!--DOCTORS_SLIDER_TITLE-->(.*?)<!--\/DOCTORS_SLIDER_TITLE-->/s', $content, $matches)) {
         $title = trim($matches[1]);
         $content = str_replace($matches[0], '', $content);
