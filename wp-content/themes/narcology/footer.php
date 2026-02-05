@@ -65,7 +65,7 @@ $contacts = my_get_contacts();
 
 
             <div class="footer-contact-item">
-            <?php if ( ! empty( $contacts['phone2'] ) ) : ?>              
+            <?php if ( ! empty( $contacts['email'] ) ) : ?>              
               <div class="footer-contact-item-email">
                 <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -79,15 +79,19 @@ $contacts = my_get_contacts();
             <?php endif; ?>
             </div>
 
-            <div class="footer-social">
+            <div class="footer-social">              
               <span class="footer-title">СОЦИАЛЬНЫЕ СЕТИ</span>
               <div class="footer-social-icons">
+            <?php if ( ! empty( $contacts['vk'] ) ) : ?>
                 <a href="<?php echo esc_url( $contacts['vk'] ); ?>" class="footer-social-icon" aria-label="VK">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\vk.svg" alt="">
                 </a>
+            <?php endif; ?>
+            <?php if ( ! empty( $contacts['telegram'] ) ) : ?>
                 <a href="<?php echo esc_url( $contacts['telegram'] ); ?>" class="footer-social-icon" aria-label="Telegram">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\tg.svg" alt="">
                 </a>
+            <?php endif; ?>
               </div>
             </div>
           </div>
