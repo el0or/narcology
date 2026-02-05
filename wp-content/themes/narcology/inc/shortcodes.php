@@ -43,6 +43,7 @@ require_once get_template_directory() . '/inc/shortcodes/photos.php';
 require_once get_template_directory() . '/inc/shortcodes/about_clinic.php';
 require_once get_template_directory() . '/inc/shortcodes/contacts.php';
 require_once get_template_directory() . '/inc/shortcodes/faq.php';
+require_once get_template_directory() . '/inc/shortcodes/disclaimer.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(

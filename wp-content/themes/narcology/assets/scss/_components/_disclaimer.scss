@@ -1,0 +1,77 @@
+@use 'variables' as var;
+
+.disclaimer-wrap {
+  background: var.$white;
+  border-left: clamp(4px, 0.5vw, 6px) solid var.$purpleLight;
+  border-radius: clamp(12px, 1.2vw, 18px);
+  padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 28px);
+  box-shadow: 0 clamp(6px, 0.8vw, 10px) clamp(18px, 2vw, 28px) rgba(0, 0, 0, 0.06);
+  max-width: 1052px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw, 14px);
+  margin: clamp(30px, 6vw, 60px) auto 0;
+
+  .disclaimer-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.2vw, 14px);
+    min-width: 0;
+  }
+
+  .disclaimer-icon {
+    width: clamp(26px, 2.4vw, 34px);
+    height: clamp(26px, 2.4vw, 34px);
+    border-radius: 50%;
+    background: var.$yellowLight;
+    color: var.$text;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    svg {
+      width: 62%;
+      height: 62%;
+      display: block;
+    }
+  }
+
+  .disclaimer-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(16px, 1.7vw, 20px);
+    line-height: 1.25;
+    color: var.$purpleLight;
+    letter-spacing: 0.01em;
+    min-width: 0;
+  }
+
+  .disclaimer-body {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.8vw, 8px);
+
+    p {
+      margin: 0;
+      font-size: clamp(14px, 1.35vw, 16px);
+      line-height: 1.55;
+      color: var.$text;
+
+      .disclaimer-strong {
+        font-weight: 700;
+        color: var.$text;
+      }
+    }
+  }
+  
+  @media (max-width: 1200px) {
+    margin: clamp(30px, 6vw, 60px) 16px 0;
+  }
+
+  @media (max-width: 420px) {
+    .disclaimer-header {
+      align-items: flex-start;
+    }
+  }
+}
