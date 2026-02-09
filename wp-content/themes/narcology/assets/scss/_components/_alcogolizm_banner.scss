@@ -461,20 +461,13 @@
 
 .container {
   .hero {
-    @media (max-width: 1200px) {
-
-      .hero-btn {
-        top: 52%;
-      }
-    }
-
     @media (max-width: 992px) {
       .hero-title {
         top: 16%;
       }
 
       .hero-btn {
-        top: 48%;
+        top: 65%;
       }
     }
 
@@ -484,7 +477,7 @@
       }
 
       .hero-btn {
-        top: 30%;
+        top: 48%;
       }
     }
     @media (max-width: 768px) {

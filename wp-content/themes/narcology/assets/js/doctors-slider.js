@@ -16,7 +16,10 @@ window.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const reordered = customOrder.map(num => slides[num - 1]).filter(Boolean);
+  const reordered = [
+    ...customOrder.map(n => slides[n - 1]).filter(Boolean),
+    ...slides.filter((_, i) => !customOrder.includes(i + 1))
+  ];
   const totalSlides = reordered.length;
 
   wrapper.innerHTML = "";

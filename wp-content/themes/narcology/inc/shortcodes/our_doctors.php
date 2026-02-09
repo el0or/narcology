@@ -130,11 +130,20 @@ add_shortcode('our_doctors_rating', function($atts, $content = null) {
 });
 
 add_shortcode('our_doctors_banner', function($atts, $content = null) {
+    $atts = shortcode_atts([
+        'img' => '',
+    ], $atts);
+
+    $img = $atts['img'] ?: get_theme_mod(
+        'our_doctors_banner_image',
+        get_template_directory_uri() . '/assets/images/banner-doctor.png'
+    );
+
+    $style = $img ? ' style="background-image: url(' . esc_url($img) . ');"' : '';
+
     return '
-        <div class="our_doctors_banner">
+        <div class="our_doctors_banner"' . $style . '>
             <h2 class="section-title-h2 background_color">' . esc_html(trim($content)) . '</h2>
         </div>
     ';
 });
-
-

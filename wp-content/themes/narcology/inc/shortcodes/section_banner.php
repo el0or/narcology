@@ -17,6 +17,10 @@ add_shortcode('screen_banner_title', function ($atts, $content = null) {
     return '<h1 class="hero-title">' . esc_html(trim($content)) . '</h1>';
 });
 
+add_shortcode('screen_banner_subtitle', function ($atts, $content = null) {
+    return '<p class="hero-subtitle">' . esc_html(trim($content)) . '</p>';
+});
+
 add_shortcode('screen_banner_button', function ($atts, $content = null) {
     return '<button class="hero-btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });

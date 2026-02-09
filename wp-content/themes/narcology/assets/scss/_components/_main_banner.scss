@@ -12,6 +12,7 @@
         img {
             width: 100%;
             max-width: min(1375px, 95vw);
+            height: 40vh;
         }
     }
 
@@ -28,6 +29,34 @@
         width: 100%;
     }
 
+    .hero-subtitle {
+        position: absolute;
+        font-size: clamp(11px, 2.3vw, 18px);
+        text-align: center;
+        top: 42%;
+        left: 50%;
+        font-weight: 400;
+        color: var.$white;
+        transform: translateX(-50%);
+        max-width: 900px;
+        width: 100%;
+        
+        @media (max-width: 1200px) {
+            top: 37%;
+            max-width: 500px;
+        }
+
+        @media (max-width: 768px) {
+            top: 25%;
+            max-width: 400px;
+        }
+
+        @media (max-width: 500px) {
+            top: 25%;
+            max-width: 280px;
+        }
+    }
+
     .hero-btn {
         position: absolute;
         border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
@@ -37,7 +66,7 @@
         background-color: var.$purpleBase;
         color: var.$white;
         transform: translateX(-50%);
-        top: 60%;
+        top: 65%;
         text-transform: uppercase;
         font-weight: 700;
     }
