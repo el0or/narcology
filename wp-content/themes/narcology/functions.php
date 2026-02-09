@@ -775,77 +775,82 @@ add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) 
 } );
 
 
-function add_modal_form_script() {
-?>
+function add_modal_form_script() { ?>
     <script>
         (function () {
-
         function formatPhone(value) {
-            let numbers = value.replace(/\D/g, '');
+            let numbers = (value || '').replace(/\D/g, '');
             if (numbers.length > 11) numbers = numbers.slice(0, 11);
 
             let result = '+7';
             if (numbers.length > 1) {
-            result += ' (' + numbers.substring(1, 4);
-            if (numbers.length >= 4) result += ') ' + numbers.substring(4, 7);
-            if (numbers.length >= 7) result += '-' + numbers.substring(7, 9);
-            if (numbers.length >= 9) result += '-' + numbers.substring(9, 11);
+                result += ' (' + numbers.substring(1, 4);
+                if (numbers.length >= 4) result += ') ' + numbers.substring(4, 7);
+                if (numbers.length >= 7) result += '-' + numbers.substring(7, 9);
+                if (numbers.length >= 9) result += '-' + numbers.substring(9, 11);
             }
             return result;
         }
 
-        function initPhoneMask(form) {
-            const phoneInput = form.querySelector('input[type="tel"].input-field:not([data-mask-init])');
-            if (!phoneInput) return;
+        function initPhoneMask(root) {
+            const inputs = (root || document).querySelectorAll('input[type="tel"].input-field:not([data-mask-init])');
+            if (!inputs.length) return;
 
-            phoneInput.dataset.maskInit = 'true';
+            inputs.forEach(phoneInput => {
+                phoneInput.dataset.maskInit = 'true';
 
-            phoneInput.addEventListener('beforeinput', function (e) {
-            if (e.inputType === 'insertText' && !/^\d$/.test(e.data)) {
-                e.preventDefault();
-            }
+                phoneInput.addEventListener('beforeinput', function(e) {
+                    if (e.inputType === 'insertText' && e.data && !/^\d$/.test(e.data)) {
+                        e.preventDefault();
+                    }
             });
 
-            phoneInput.addEventListener('keydown', function (e) {
-            if (e.key === 'Backspace') {
-                e.preventDefault();
-                let numbers = this.value.replace(/\D/g, '');
-                numbers = numbers.slice(0, -1);
+            phoneInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    let numbers = this.value.replace(/\D/g, '');
+                    numbers = numbers.slice(0, -1);
+                    this.value = formatPhone(numbers);
+                }
+            });
+
+            phoneInput.addEventListener('input', function() {
+                const numbers = this.value.replace(/\D/g, '');
                 this.value = formatPhone(numbers);
+            });
+
+            phoneInput.addEventListener('focus', function() {
+                if (!this.value) this.value = '+7 (';
+            });
+
+            phoneInput.addEventListener('blur', function() {
+                if (this.value === '+7 (') this.value = '';
+            });
+            });
+        }
+
+        function initAll() {
+            initPhoneMask(document);
+            if (typeof window.initCheckboxLock === 'function') {
+            document.querySelectorAll('.wpcf7-form').forEach(form => window.initCheckboxLock(form));
             }
-            });
-
-            phoneInput.addEventListener('input', function () {
-            const numbers = this.value.replace(/\D/g, '');
-            this.value = formatPhone(numbers);
-            });
-
-            phoneInput.addEventListener('focus', function () {
-            if (!this.value) this.value = '+7 (';
-            });
-
-            phoneInput.addEventListener('blur', function () {
-            if (this.value === '+7 (') this.value = '';
-            });
         }
 
-        function initForms() {
-            document.querySelectorAll('.wpcf7-form').forEach(form => {
-            initPhoneMask(form);
-            initCheckboxLock(form);
-            });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll);
+        } else {
+            initAll();
         }
 
-        // Первичная инициализация
-        initForms();
+        document.addEventListener('wpcf7init', initAll);
+        document.addEventListener('wpcf7mailsent', initAll);
+        document.addEventListener('wpcf7invalid', initAll);
+        document.addEventListener('wpcf7submit', initAll);
 
-        // Для модалок / динамического DOM
-        const interval = setInterval(initForms, 150);
-
-        setTimeout(() => clearInterval(interval), 10000);
+        const observer = new MutationObserver(() => initAll());
+        observer.observe(document.documentElement, { childList: true, subtree: true });
 
         })();
     </script>
-<?php
-}
-add_action('wp_footer', 'add_modal_form_script');
+<?php }
+add_action('wp_footer', 'add_modal_form_script', 100);
