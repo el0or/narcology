@@ -79,14 +79,6 @@ add_action('wp_enqueue_scripts', function () {
     );
     
     wp_enqueue_script(
-        'block-form',
-        get_template_directory_uri() . '/assets/js/block-form.js',
-        ['narcology-main'],
-        NARCOLOGY_VERSION,
-        true
-    );  
-    
-    wp_enqueue_script(
         'accordion-faq',
         get_template_directory_uri() . '/assets/js/accordion-faq.js',
         ['narcology-main'],
@@ -835,33 +827,6 @@ function add_modal_form_script() {
             phoneInput.addEventListener('blur', function () {
             if (this.value === '+7 (') this.value = '';
             });
-        }
-
-        function initCheckboxLock(form) {
-            const checkbox = form.querySelector('input[name="consent-1"]:not([data-checkbox-init])');
-            if (!checkbox) return;
-
-            const submitButton = form.querySelector('.calculator-form__submit, input[type="submit"], button[type="submit"]');
-            if (!submitButton) return;
-
-            checkbox.dataset.checkboxInit = 'true';
-
-            function toggleButton() {
-            if (checkbox.checked) {
-                submitButton.disabled = false;
-                submitButton.style.opacity = '1';
-                submitButton.style.cursor = 'pointer';
-                submitButton.classList.remove('disabled');
-            } else {
-                submitButton.disabled = true;
-                submitButton.style.opacity = '0.5';
-                submitButton.style.cursor = 'not-allowed';
-                submitButton.classList.add('disabled');
-            }
-            }
-
-            toggleButton();
-            checkbox.addEventListener('change', toggleButton);
         }
 
         function initForms() {
