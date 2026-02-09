@@ -6,6 +6,12 @@ $contacts = my_get_contacts();
 <head>
   <meta charset="<?php bloginfo('charset'); ?>" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="/wp-content/themes/narcology/assets/favicon/manifest.json">
+  <link rel="shortcut icon" href="/wp-content/themes/narcology/assets/favicon/favicon.ico" type="image/x-icon" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/wp-content/themes/narcology/assets/favicon/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/wp-content/themes/narcology/assets/favicon/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/wp-content/themes/narcology/assets/favicon/favicon-512x512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/wp-content/themes/narcology/assets/favicon/apple-touch-icon.png" />
   <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
