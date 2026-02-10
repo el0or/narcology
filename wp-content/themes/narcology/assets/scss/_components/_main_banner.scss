@@ -11,20 +11,21 @@
         img {
             width: 100%;
             max-width: min(1375px, 95vw);
-            height: 50vh;
+            height: 40vw;
+            max-height: 700px;
             object-fit: cover;
             border-radius: 15px;
 
             @media (max-width: 1250px) {
-                height: 60vh;
+                height: 55vw;
             }
 
             @media (max-width: 1050px) {
-                height: 70vh;
+                height: 70vw;
             }
 
             @media (max-width: 850px) {
-                height: 90vh;
+                height: 90vw;
             }
         }
     }
