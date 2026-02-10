@@ -59,7 +59,7 @@ add_shortcode('screen_contacts_text', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_contacts_title', function($atts, $content = null) {
-    return '<h5 class="contactsTitle">'. esc_html($content) .'</h5>';
+    return '<h2 class="contactsTitle">'. esc_html($content) .'</h2>';
 });
 
 add_shortcode('screen_contacts_subtitle', function($atts, $content = null) {

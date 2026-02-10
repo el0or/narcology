@@ -1,31 +1,39 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const tabs = document.querySelectorAll('.doctor-profile__tab');
-    const panels = document.querySelectorAll('.doctor-profile__tab-panel');
+  const blocks = document.querySelectorAll('.doctor-profile');
 
-    if (tabs.length === 0 || panels.length === 0) {
-        return;
-    }
+  if (!blocks.length) return;
+
+  blocks.forEach(function (block) {
+    const tabs = block.querySelectorAll('.doctor-profile__tab');
+    const panels = block.querySelectorAll('.doctor-profile__tab-panel');
+
+    if (!tabs.length || !panels.length) return;
 
     tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            const targetTab = this.getAttribute('data-tab');
+      tab.addEventListener('click', function (e) {
+        e.preventDefault();
 
-            tabs.forEach(function (t) {
-                t.classList.remove('doctor-profile__tab--active');
-            });
+        const targetTab = this.getAttribute('data-tab');
+        if (!targetTab) return;
 
-            panels.forEach(function (panel) {
-                panel.classList.remove('doctor-profile__tab-panel--active');
-            });
-
-            this.classList.add('doctor-profile__tab--active');
-
-            const targetPanel = document.querySelector(
-                '.doctor-profile__tab-panel[data-panel="' + targetTab + '"]'
-            );
-            if (targetPanel) {
-                targetPanel.classList.add('doctor-profile__tab-panel--active');
-            }
+        tabs.forEach(function (t) {
+          t.classList.remove('doctor-profile__tab--active');
         });
+
+        panels.forEach(function (p) {
+          p.classList.remove('doctor-profile__tab-panel--active');
+        });
+
+        this.classList.add('doctor-profile__tab--active');
+
+        const targetPanel = block.querySelector(
+          '.doctor-profile__tab-panel[data-panel="' + targetTab + '"]'
+        );
+
+        if (targetPanel) {
+          targetPanel.classList.add('doctor-profile__tab-panel--active');
+        }
+      });
     });
+  });
 });

@@ -21,6 +21,12 @@
         gap: clamp(14px, 1.8vw, 18px);
     }
 
+    &__price-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.8vw, 15px);;
+    }
+
     &__item {
         background: var.$white;
         border-radius: clamp(20px, 2.5vw, 24px);
@@ -92,6 +98,31 @@
             height: clamp(346px, 40vw, 508px);
             object-fit: cover;
             border-radius: clamp(16px, 2.5vw, 20px);
+        }
+    }
+
+    &__price-list--scroll {
+        max-height: calc(
+        (6 * clamp(68px, 7.5vw, 86px)) + (5 * clamp(14px, 1.8vw, 18px))
+        );
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 10px;
+        -webkit-overflow-scrolling: touch;
+
+        &::-webkit-scrollbar {
+            width: 8px;
+            color: var.$yellowLight;
+        }
+        &::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.18);
+            background-color: var.$yellowLight;
+        }
+        &::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
         }
     }
 }
