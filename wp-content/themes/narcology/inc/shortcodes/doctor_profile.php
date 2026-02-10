@@ -242,7 +242,7 @@ add_shortcode('doctor_profile_schedule', function ($atts, $content = null) {
 
     return '
         <div class="doctor-profile__schedule">
-            <div class="doctor-profile__schedule-title">Часы приемы</div>
+            <div class="doctor-profile__schedule-title">Режим работы</div>
             <div class="doctor-profile__schedule-card">
                 ' .
         $rows_html .

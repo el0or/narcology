@@ -92,6 +92,22 @@ section.container_section {
     }
 }
 
+.section-title-h1 {
+    font-size: clamp(27px, 2.3vw, 40px);
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-title-h1.background_color {
+    background-color: #ffe073;
+    max-width: 810px;
+    margin: auto;
+    margin-bottom: 20px;
+    padding: 0px 20px;
+}
+
 .section-title-h2 {
     font-size: clamp(27px, 2.3vw, 40px);
     font-weight: 700;

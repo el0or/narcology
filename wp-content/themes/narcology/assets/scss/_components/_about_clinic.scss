@@ -67,6 +67,10 @@
     }
 
     &__text_subtitle {
-        font-size: clamp(18px, 2.5vw, 30px);
+        font-size: clamp(12px, 2.5vw, 20px);
+    }
+
+    p {
+        font-size: clamp(12px, 2.5vw, 20px);
     }
 }

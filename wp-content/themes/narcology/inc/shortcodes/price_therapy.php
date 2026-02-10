@@ -42,3 +42,19 @@ add_shortcode('pricing_item', function ($atts) {
            $price_html .
            '</li>';
 });
+
+add_shortcode('screen_pricing_buttons_wrap', function ($atts, $content = null) {
+    return '<div class="pricing__buttons-wrap">' . alc_clean($content) . '</div>';
+});
+
+add_shortcode('screen_pricing_button', function ($atts, $content = null) {
+     $atts = shortcode_atts([
+        'src'  => '',
+        'alt'  => '',
+        'link' => '/uslugi/',
+    ], $atts);
+
+    $url = esc_url($atts['link']);
+    $text = esc_html(trim($content));
+    return '<a class="pricing__cta" href="'. $url .'">' . $text . '</a>';
+});

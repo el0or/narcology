@@ -73,5 +73,5 @@ add_shortcode('about_text_second_title', function($atts, $content = null) {
 });
 
 add_shortcode('about_text_subtitle', function($atts, $content = null) {
-    return '<p class="about-clinic__text_subtitle">'. esc_html($content) .'</p>';
+    return '<p class="about-clinic__text_subtitle">'. do_shortcode($content) .'</p>';
 });

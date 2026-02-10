@@ -9,8 +9,30 @@ add_shortcode('screen_services_price', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_services_price_list', function ($atts, $content = null) {
+    $items_count = 0;
+    if ($content) {
+        preg_match_all('/\[screen_services_price_item\b/i', $content, $m);
+        $items_count = isset($m[0]) ? count($m[0]) : 0;
+    }
+
+    $classes = ['service-price__price-list'];
+    if ($items_count > 6) {
+        $classes[] = 'service-price__price-list--scroll';
+    }
+
     $content = do_shortcode($content);
-    return '<div class="service-price__price-list">' . alc_clean($content) . '</div>';
+
+    return sprintf(
+        '<div class="%s" data-items="%d">%s</div>',
+        esc_attr(implode(' ', $classes)),
+        (int) $items_count,
+        alc_clean($content)
+    );
+});
+
+add_shortcode('screen_services_price_wrap', function ($atts, $content = null) {
+    $content = do_shortcode($content);
+    return '<div class="service-price__price-wrap">' . alc_clean($content) . '</div>';
 });
 
 add_shortcode('screen_services_price_item', function ($atts, $content = null) {
