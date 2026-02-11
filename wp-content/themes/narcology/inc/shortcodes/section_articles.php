@@ -79,3 +79,18 @@ add_shortcode('screen_article_card_excerpt', function ($atts, $content = null) {
     return '<p class="article-card__excerpt">' . esc_html(trim($content)) . '</p>';
 });
 
+add_shortcode('screen_article_card_cta', function ($atts, $content = null) {
+    $atts = shortcode_atts(
+        array(
+            'url' => '',
+            'base_path' => '/articles/', 
+        ),
+        $atts,
+        'screen_page_article_card_cta'
+    );
+
+    $full_url = esc_url( $atts['base_path'] . $atts['url'] );
+    $text = esc_html( trim( $content ) );
+
+    return '<a class="article-card__cta" href="' . $full_url . '">' . $text . '</a>';
+});
