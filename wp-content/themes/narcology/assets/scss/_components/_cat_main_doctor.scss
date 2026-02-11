@@ -90,10 +90,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 
     img {
-      width: clamp(230px, 30vw, 420px);
-      height: clamp(340px, 45vw, 600px);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 32px;
     }
   }
 
@@ -109,6 +112,13 @@
     .main-doctor-content {
       display: flex;
       flex-direction: column;
+
+      .main-doctor-photo {
+          img {
+              width: 270px;
+              height: 100%;
+          }
+      }
     }
   }
 
