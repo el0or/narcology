@@ -79,6 +79,3 @@ add_shortcode('screen_article_card_excerpt', function ($atts, $content = null) {
     return '<p class="article-card__excerpt">' . esc_html(trim($content)) . '</p>';
 });
 
-add_shortcode('screen_article_card_cta', function ($atts, $content = null) {
-    return '<button class="article-card__cta">' . esc_html(trim($content)) . '</button>';
-});
