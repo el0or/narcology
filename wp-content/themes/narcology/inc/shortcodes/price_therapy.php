@@ -19,8 +19,25 @@ add_shortcode('pricing_header', function ($atts) {
 });
 
 add_shortcode('pricing_list', function ($atts, $content = null) {
-    return '<ul class="pricing__list">' . do_shortcode($content) . '</ul>';
+    $items_count = 0;
+    if ($content) {
+        preg_match_all('/\[pricing_item\b/i', $content, $m);
+        $items_count = isset($m[0]) ? count($m[0]) : 0;
+    }
+
+    $classes = ['pricing__list'];
+    if ($items_count > 10) {
+        $classes[] = 'pricing__list--scroll';
+    }
+
+    return sprintf(
+        '<ul class="%s" data-items="%d">%s</ul>',
+        esc_attr(implode(' ', $classes)),
+        (int) $items_count,
+        do_shortcode($content)
+    );
 });
+
 
 add_shortcode('pricing_item', function ($atts) {
     $atts = shortcode_atts(array(
