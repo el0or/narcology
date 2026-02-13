@@ -7135,7 +7135,7 @@ section.container_section:has(.doctors-cards) {
 }
 .hero-article .art-banner .article-banner-text {
   position: absolute;
-  top: 4%;
+  top: 3%;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
