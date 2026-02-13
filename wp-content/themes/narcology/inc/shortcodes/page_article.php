@@ -18,7 +18,7 @@ add_shortcode('art_banner_text', function ($atts, $content = null) {
 });
 
 add_shortcode('art_banner_title', function ($atts, $content = null) {
-    return '<p class="hero-article-title">' . esc_html(trim($content)) . '</p>';
+    return '<h1 class="hero-article-title">' . esc_html(trim($content)) . '</h1>';
 });
 
 add_shortcode('art_banner_subtitle', function ($atts, $content = null) {
