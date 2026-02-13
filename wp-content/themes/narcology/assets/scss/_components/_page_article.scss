@@ -131,13 +131,13 @@
     &__image {
         position: relative;
         height: clamp(160px, 20vw, 200px);
-        background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        background-image: url('');
         background-size: cover;
         background-position: center;
 
-        &--alt {
-            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
-        }
+        // &--alt {
+        //     background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        // }
     }
 
     &__tag {
