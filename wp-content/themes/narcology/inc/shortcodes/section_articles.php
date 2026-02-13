@@ -60,10 +60,18 @@ add_shortcode('screen_article_card', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_article_card_image', function ($atts, $content = null) {
-    $tag = trim($content);
-    return '<div class="article-card__image"><span class="article-card__tag">' .
-        esc_html($tag) .
-        '</span></div>';
+    $atts = shortcode_atts([
+        'url' => '',
+    ], $atts);
+
+    $url = trim($atts['url']);
+    $tag = trim((string) $content);
+
+    $style = $url ? ' style="background-image: url(' . esc_url($url) . ');"' : '';
+
+    return '<div class="article-card__image"' . $style . '>'
+        . '<span class="article-card__tag">' . esc_html($tag) . '</span>'
+        . '</div>';
 });
 
 add_shortcode('screen_article_card_body', function ($atts, $content = null) {
