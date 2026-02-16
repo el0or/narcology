@@ -72,6 +72,11 @@
         width: 100%;
         overflow: hidden;
 
+        .swiper-slide {
+            display: flex;
+            height: auto;
+        }
+
         .swiper-wrapper {
             display: flex;
             align-items: stretch;
@@ -265,8 +270,6 @@
                 width: 100% !important;
                 max-width: 100%;
                 box-sizing: border-box;
-                display: flex;
-                height: auto;
             }
         }
 

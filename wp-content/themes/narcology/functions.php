@@ -553,7 +553,7 @@ function my_contacts_page_html() {
                 <tr>
                     <th scope="row"><label for="my_telegram">Telegram</label></th>
                     <td>
-                        <input type="url" id="my_telegram"
+                        <input type="text" id="my_telegram"
                                name="my_contacts[telegram]"
                                value="<?php echo esc_attr( $options['telegram'] ?? '' ); ?>"
                                class="regular-text">
