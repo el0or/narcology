@@ -18,7 +18,7 @@
             width: 100%;
             max-width: 1375px;
             height: 650px;
-            
+            filter: brightness(60%);
         }
 
         .alcogolizm-banner-text {
@@ -96,7 +96,7 @@
                     padding: 10px 0px;
 
                     p {
-                        font-size: clamp(12px, 1.4vw, 18px);
+                        font-size: clamp(12px, 1.4vw, 16px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
