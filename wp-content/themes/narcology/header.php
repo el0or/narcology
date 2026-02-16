@@ -21,11 +21,11 @@ $contacts = my_get_contacts();
       <div class="topbar">
         <?php if ( is_front_page() ) : ?>
           <div class="mobile-logo">
-            <div class="logo">Логотип</div>
+            <div class="logo">Наркология</div>
           </div>
         <?php else : ?>
           <a class="mobile-logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
-            <div class="logo">Логотип</div>
+            <div class="logo">Наркология</div>
           </a>
         <?php endif; ?>
 
@@ -121,11 +121,11 @@ $contacts = my_get_contacts();
     <div class="middlebar">
       <?php if ( is_front_page() ) : ?>
         <div class="mobile-logo">
-          <div class="logo">Логотип</div>
+          <div class="logo">Наркология</div>
         </div>
       <?php else : ?>
         <a class="mobile-logo" href="<?php echo esc_url( home_url('/') ); ?>" rel="home">
-          <div class="logo">Логотип</div>
+          <div class="logo">Наркология</div>
         </a>
       <?php endif; ?>
 

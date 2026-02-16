@@ -6,7 +6,7 @@ $contacts = my_get_contacts();
       <div class="footer-container">
         <div class="footer-grid">
           <div class="footer-col footer-company">
-          <div class="footer-placeholder-block"></div>
+            <p class="footer-logo">Наркология</p>
 
             <span class="footer-title-large">Действуют мобильные медицинские бригады</span>
             <div class="footer-details">
