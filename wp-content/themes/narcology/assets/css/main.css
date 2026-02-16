@@ -7704,7 +7704,7 @@ section.container_section:has(.doctors-cards) {
 }
 .contacts .contactsInfoItem .contactsSubtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
   color: #000000;
