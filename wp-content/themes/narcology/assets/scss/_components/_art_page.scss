@@ -19,7 +19,7 @@
             width: 100%;
             max-width: 1375px;
             height: 560px;
-            
+            filter: brightness(60%);
         }
 
         .article-banner-text {
@@ -93,10 +93,9 @@
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    padding: 10px 0px;
 
                     p {
-                        font-size: clamp(12px, 1.4vw, 18px);
+                        font-size: clamp(12px, 1.4vw, 16px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
