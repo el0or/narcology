@@ -581,7 +581,7 @@ function my_contacts_sanitize( $input ) {
     $output = [];
 
     // телефоны
-    foreach ( [ 'phone1', 'phone2' ] as $key ) {
+    foreach ( [ 'phone1', 'phone2', 'telegram' ] as $key ) {
         if ( isset( $input[ $key ] ) ) {
             $output[ $key ] = sanitize_text_field( $input[ $key ] );
         }
@@ -597,14 +597,7 @@ function my_contacts_sanitize( $input ) {
         $output['address'] = sanitize_text_field( $input['address'] );
     }
 
-    // соцсети (URL)
-    foreach ( [ 'vk', 'youtube', 'ok', 'telegram', 'messenger' ] as $key ) {
-        if ( isset( $input[ $key ] ) ) {
-            $output[ $key ] = esc_url_raw( $input[ $key ] );
-        }
-    }
-    
-    foreach ( [ 'vk', 'youtube', 'ok', 'telegram', 'messenger', 'map' ] as $key ) {
+    foreach ( [ 'vk', 'youtube', 'ok', 'messenger', 'map' ] as $key ) {
         if ( isset( $input[ $key ] ) ) {
             $output[ $key ] = esc_url_raw( $input[ $key ] );
         }
@@ -643,15 +636,14 @@ function my_get_contacts() {
     $cache = [
         'phone1'       => $phone1,
         'phone2'       => $phone2,
+        'telegram'     => $contacts['telegram'] ?? '#',
         'phone1_href'  => my_tel_href( $phone1 ),
         'phone2_href'  => my_tel_href( $phone2 ),
-        'phonetg_href' => my_tel_href( $telegram ),
         'email'        => $contacts['email']    ?? '',
         'address'      => $contacts['address']  ?? 'Адрес клиники',
         'vk'           => $contacts['vk']       ?? '#',
         'youtube'      => $contacts['youtube']  ?? '#',
         'ok'           => $contacts['ok']       ?? '#',
-        'telegram'     => $contacts['telegram'] ?? '#',
         'messenger'    => $contacts['messenger'] ?? '#',
         'map'          => $contacts['map']      ?? '#',
     ];
