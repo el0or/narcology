@@ -645,6 +645,7 @@ function my_get_contacts() {
         'phone2'       => $phone2,
         'phone1_href'  => my_tel_href( $phone1 ),
         'phone2_href'  => my_tel_href( $phone2 ),
+        'phonetg_href' => my_tel_href( $telegram ),
         'email'        => $contacts['email']    ?? '',
         'address'      => $contacts['address']  ?? 'Адрес клиники',
         'vk'           => $contacts['vk']       ?? '#',

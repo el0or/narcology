@@ -88,7 +88,7 @@ $contacts = my_get_contacts();
                 </a>
             <?php endif; ?>
             <?php if ( ! empty( $contacts['telegram'] ) ) : ?>
-                <a href="tel:<?php echo esc_attr( $contacts['telegram'] ); ?>" class="footer-social-icon" aria-label="Telegram">
+                <a href="tel:<?php echo esc_attr( $contacts['phonetg_href'] ); ?>" class="footer-social-icon" aria-label="Telegram">
                   <img src="\wp-content\themes\narcology\assets\images\header_icons\tg.svg" alt="">
                 </a>
             <?php endif; ?>
