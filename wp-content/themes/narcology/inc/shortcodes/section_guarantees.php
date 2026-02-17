@@ -9,7 +9,7 @@ add_shortcode('screen_guarantees', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_guarantees_img', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="guarantees-img"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
@@ -24,7 +24,7 @@ add_shortcode('screen_guarantees_quadrant', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_guarantees_quadrant_icon', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="guarantee-icon"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 

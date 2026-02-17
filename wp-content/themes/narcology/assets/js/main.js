@@ -1,133 +1,59 @@
 (function () {
-    console.log('narcology theme');
+  const topbar = document.querySelector('.site-header .topbar');
+  if (!topbar) return;
 
-    function initCertificatesSlider() {
-        if (window.innerWidth <= 768) {
-            const blockSertificates = document.querySelector('.sertificates .block-sertificates');
-            if (blockSertificates) {
-                blockSertificates.style.cssText = `
-          display: flex !important;
-          flex-direction: row !important;
-          flex-wrap: nowrap !important;
-          gap: 0 !important;
-          overflow-x: auto !important;
-          overflow-y: hidden !important;
-          -webkit-overflow-scrolling: touch !important;
-          scroll-snap-type: x mandatory !important;
-          padding-bottom: 10px !important;
-          justify-content: flex-start !important;
-          width: 100% !important;
-          max-width: 100% !important;
-          align-items: stretch !important;
-        `;
+  let lastScrollTop = 0;
 
-                const allItems = blockSertificates.querySelectorAll('.block-sertificates-item');
-                allItems.forEach((item) => {
-                    item.style.cssText = `
-            flex-shrink: 0 !important;
-            flex-grow: 0 !important;
-            scroll-snap-align: start !important;
-            min-width: 345px !important;
-            max-width: 345px !important;
-            width: 345px !important;
-            margin-right: 20px !important;
-            box-sizing: border-box !important;
-          `;
-
-                    const img = item.querySelector('img');
-                    if (img) {
-                        img.style.cssText = `
-              max-width: 345px !important;
-              width: 345px !important;
-              height: auto !important;
-              object-fit: cover !important;
-              border-radius: 20px !important;
-              display: block !important;
-            `;
-                    }
-                });
-            }
-        }
+  function updateHeaderState() {
+    // Только мобилка
+    if (window.innerWidth >= 769) {
+      topbar.classList.remove('fixed');
+      return;
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initCertificatesSlider);
-    } else {
-        initCertificatesSlider();
+    // Если меню открыто — фиксируем
+    if (document.body.classList.contains('menu-open')) {
+      topbar.classList.add('fixed');
+      return;
     }
 
-    let resizeTimer;
-    window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(initCertificatesSlider, 250);
-    });
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-    function initArticlesSlider() {
-        const articlesGrid = document.querySelector('.articles__grid');
-        const allPrevBtns = document.querySelectorAll('.articles__control--prev');
-        const allNextBtns = document.querySelectorAll('.articles__control--next');
-
-        if (!articlesGrid || allPrevBtns.length === 0 || allNextBtns.length === 0) return;
-
-        function updateButtons() {
-            const scrollLeft = articlesGrid.scrollLeft;
-            const scrollWidth = articlesGrid.scrollWidth;
-            const clientWidth = articlesGrid.clientWidth;
-            const maxScroll = scrollWidth - clientWidth;
-
-            allPrevBtns.forEach((btn) => {
-                btn.disabled = scrollLeft <= 0;
-            });
-            allNextBtns.forEach((btn) => {
-                btn.disabled = scrollLeft >= maxScroll - 1;
-            });
-        }
-
-        function scrollArticles(direction) {
-            const cards = articlesGrid.querySelectorAll('.article-card');
-            if (cards.length === 0) return;
-
-            const firstCard = cards[0];
-            const cardRect = firstCard.getBoundingClientRect();
-            const cardWidth = cardRect.width;
-            const gap = window.getComputedStyle(articlesGrid).gap;
-            const gapValue = gap ? parseInt(gap) : 24;
-            const scrollAmount = cardWidth + gapValue;
-
-            if (direction === 'prev') {
-                articlesGrid.scrollBy({
-                    left: -scrollAmount,
-                    behavior: 'smooth',
-                });
-            } else {
-                articlesGrid.scrollBy({
-                    left: scrollAmount,
-                    behavior: 'smooth',
-                });
-            }
-        }
-
-        allPrevBtns.forEach((btn) => {
-            btn.addEventListener('click', () => scrollArticles('prev'));
-        });
-        allNextBtns.forEach((btn) => {
-            btn.addEventListener('click', () => scrollArticles('next'));
-        });
-
-        articlesGrid.addEventListener('scroll', updateButtons);
-
-        updateButtons();
-
-        let articlesResizeTimer;
-        window.addEventListener('resize', function () {
-            clearTimeout(articlesResizeTimer);
-            articlesResizeTimer = setTimeout(updateButtons, 250);
-        });
+    // Если наверху страницы — показываем
+    if (scrollTop <= 0) {
+      topbar.classList.add('fixed');
+      lastScrollTop = 0;
+      return;
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initArticlesSlider);
-    } else {
-        initArticlesSlider();
+    // Скролл вверх — показываем
+    if (scrollTop < lastScrollTop) {
+      topbar.classList.add('fixed');
     }
+
+    // Скролл вниз — убираем
+    if (scrollTop > lastScrollTop && scrollTop > topbar.offsetHeight) {
+      topbar.classList.remove('fixed');
+    }
+
+    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  }
+
+  // Следим за скроллом
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+  // Вызовем сразу при загрузке, чтобы хедер был корректно отображён
+  window.addEventListener('DOMContentLoaded', updateHeaderState);
+  window.addEventListener('load', updateHeaderState);
 })();
+
+
+new Swiper('.certificatesSwiper', {
+  navigation: {
+    nextEl: '.certificates-swiper-button-next',
+    prevEl: '.certificates-swiper-button-prev',
+  },
+  slidesPerView: 'auto',
+  spaceBetween: 20,
+  loop: true,
+});

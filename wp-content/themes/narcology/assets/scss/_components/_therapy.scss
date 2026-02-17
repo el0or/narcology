@@ -1,0 +1,137 @@
+@use 'variables' as var; 
+
+.therapy-program {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
+
+    .tariff-cards-grid {
+        padding-top: 30px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 30px 0px;
+        gap: 24px;
+
+        .tariff-card {
+            background: var.$white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            padding: 24px 24px 80px;
+            position: relative;
+
+            .tariff-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: var.$purpleBase;
+                color: var.$white;
+                border-radius: 16px 16px 0px 0px;
+                padding: 16px 10px;
+                margin: -24px -24px 24px;
+
+                .tariff-title {
+                    font-weight: 700;
+                    letter-spacing: 0.03em;
+                    font-size: clamp(20px, 2vw, 29px);
+                }
+
+                .tariff-price {
+                    // background: var.$white;
+                    // color: var.$purpleBase;
+                    // border-radius: 999px;
+                    // padding: 8px 16px;
+                    // font-weight: 700;
+                    // font-size: clamp(16px, 1.6vw, 24px);
+                    position: relative;
+
+                    .tariff-price__inner {
+                        background: var.$white;
+                        color: var.$purpleBase;
+                        border-radius: 999px;
+                        padding: 8px 16px;
+                        font-weight: 700;
+                        font-size: clamp(14px, 1.6vw, 24px);
+                        display: inline-block;
+                    }
+
+                    /* белый «язычок» справа */
+                    // .tariff-price__inner::after {
+                    //     content: "";
+                    //     position: absolute;
+                    //     right: -24px;              // подбираете под высоту
+                    //     top: 0;
+                    //     width: 48px;               // ширина полукруга
+                    //     height: 100%;
+                    //     background: var.$purpleBase;
+                    //     border-radius: 0 999px 999px 0;
+                    // }
+                }
+            }
+
+            .tariff-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    position: relative;
+                    padding-left: 40px;
+                    margin-bottom: 8px;
+                    font-size: clamp(16px, 1.4vw, 22px);
+                }
+
+                li::before {
+                    content: "✔";
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    color: var.$purpleBase;
+                    font-size: 30px;
+                }
+            }
+
+            .tariff-btn {
+                position: absolute;
+                left: 24px;
+                right: 24px;
+                bottom: 24px;
+                border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                border-radius: 8px;
+                background: var.$purpleBase;
+                color: var.$white;
+                padding: 14px 0;
+                font-size: 14px;
+                font-weight: 600;
+                text-transform: uppercase;
+                cursor: pointer;
+                max-width: 225px;
+                margin: 0 auto;
+            }
+
+            .tariff-btn:hover {
+                box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+                transition: all 0.4s ease;
+                background-color: var.$white;
+                cursor: pointer;
+                border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                color: var.$purpleBase;
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .therapy-program {
+        .tariff-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .therapy-program {
+        .tariff-cards-grid {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+}

@@ -4,8 +4,8 @@
     position: relative;
     text-align: center;
 
-    .main-banner {
-        padding-top: 50px;
+    .alc-banner {
+        padding-top: clamp(30px, 3vw,50px);
         margin: 0 auto;
         text-align: center;
 
@@ -18,47 +18,50 @@
             width: 100%;
             max-width: 1375px;
             height: 650px;
-            
+            filter: brightness(60%);
         }
 
         .alcogolizm-banner-text {
             position: absolute;
-            top: 4%;       
+            top: 5%;       
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
-            max-width: 1000px;
+            max-width: clamp(280px, 70vw, 1100px);
             text-align: center;
             color: var.$white;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .hero-alcogolizm-title {
-                font-size: 50px;
+                font-size: clamp(22px, 3vw, 50px);
                 font-weight: 700;
                 text-transform: uppercase;
                 margin-bottom: 20px;
+                transition: all 0.3s ease;
             }
 
             .alcogolizm-subtitle {
-                max-width: 850px;
-                font-size: 16px;
+                max-width: clamp(250px, 60vw,850px);
+                font-size: clamp(13px, 1.4vw, 16px);
                 margin-bottom: 25px;
                 line-height: 1.4;
                 margin: 0 auto;
+                transition: all 0.3s ease;
             }
 
             .aclogolizm-services {
                 padding-top: 30px;
 
                 .aclogolizm-services-title {
-                    font-size: 30px;
+                    font-size: clamp(14px, 1.4vw, 30px);
                     font-weight: 700;
                     color: var.$yellowLight;
                     margin: 0;
                 }
 
                 .aclogolizm-services-subtitle {
-                    font-size: 16px;
+                    font-size: clamp(13px, 1.4vw, 16px);
                     margin: 0;
                 }
             }
@@ -66,7 +69,7 @@
 
         .banner-cards-alcogolizm {
             position: absolute;
-            top: 50%;
+            top: 49%;
             left: 50%;
             transform: translateX(-50%);
             width: 100%;
@@ -75,14 +78,16 @@
             justify-content: center;
             gap: 25px;
             z-index: 5;
+            transition: all 0.3s ease;
 
             .banner-card {
                 max-width: 370px;
                 width: 100%;
-                padding: 20px 40px;
+                padding: clamp(16px, 2vw, 20px) clamp(24px, 3vw, 40px);
                 background-color: var.$white;
                 border-radius: 10px;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
 
                 .text-icon {
                     display: flex;
@@ -91,7 +96,7 @@
                     padding: 10px 0px;
 
                     p {
-                        font-size: 18px;
+                        font-size: clamp(12px, 1.4vw, 16px);
                         font-weight: 700;
                         color: var.$text;
                         text-align: start;
@@ -113,35 +118,36 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-top: -70px;
-        
-
+        margin-top: -60px;
 
         .calculator {
-            width: 1034px;
+            width: min(940px, 100%);
             background: var.$white;
             border-radius: 20px;
-            padding: 30px 56px;
+            padding: clamp(32px, 6vw, 56px);
             text-align: center;
             display: flex;
             flex-direction: column;
             gap: 40px;
             backdrop-filter: blur(12px);
             border-top: 10px solid var.$yellowLight;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+
+            br {
+                display: none;
+            }
 
             .calculator__title {
                 margin: 0;
-                font-size: clamp(28px, 4vw, 40px);
+                font-size: clamp(24px, 4vw, 34px);
                 font-weight: 700;
                 letter-spacing: 0.01em;
                 color: var.$text;
                 text-transform: uppercase;
             }
 
-                .calculator__subtitle {
+            .calculator__subtitle {
                 margin: 0 auto;
-                font-size: 18px;
+                font-size: clamp(16px, 1.6vw, 18px);
                 line-height: 1.5;
                 letter-spacing: 1.5px;
                 color: var.$text;
@@ -154,10 +160,29 @@
                 gap: clamp(12px, 2vw, 20px);
                 flex-wrap: wrap;
 
+                .wpcf7 {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
+
+                form {
+                    width: 100%;
+                    display: flex;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 20px);
+                    flex-wrap: wrap;
+                }
+
                 p {
-                    margin: 0 !important;
-                    padding: 0 !important;
-                    line-height: 0 !important;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    align-items: stretch;
                 }
 
                 .form-field {
@@ -165,12 +190,30 @@
                     display: flex;
                     align-items: center;
                     gap: 12px;
+                    padding: 0 clamp(16px, 3vw, 24px);
                     border-radius: 4px;
                     background-color: var.$grayLightest;
                     color: var.$grayBase;
                     border: 1px solid var.$grayBase;
+                    max-width: 240px;
                     min-height: 64px;
-                    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+                    box-sizing: border-box;
+                    transition:
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease;
+                    width: 100%;
+
+                    .wpcf7-form-control-wrap {
+                        display: flex;
+                        align-items: center;
+                        flex: 1 1 auto;
+                        width: 100%;
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
 
                     .form-field__icon {
                         display: inline-flex;
@@ -189,39 +232,83 @@
                         box-shadow: 0 10px 24px -18px rgba(30, 60, 180, 0.75);
                     }
 
-                    input {
+                    input,
+                    input.input-field {
                         flex: 1 1 auto;
                         background: none !important;
-                        border: none;
+                        border: none !important;
                         outline: none;
                         font: inherit;
                         color: var.$text;
                         font-size: clamp(16px, 2.5vw, 18px);
-                        max-width: 300px;
-                        padding: 0px 15px;
+                        width: 100%;
+                        min-width: 0;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
 
                         &::placeholder {
                             color: var.$grayLight;
                         }
                     }
+
+                    .wpcf7-not-valid-tip {
+                        position: absolute !important;
+                        top: -55px !important;
+                        left: 0 !important;
+                        right: 0 !important;
+                        background: var.$purpleBase !important;
+                        color: var.$white !important;
+                        padding: 6px 10px !important;
+                        font-size: 12px !important;
+                        font-weight: 500 !important;
+                        border-radius: 10px !important;
+                        text-align: center !important;
+                        white-space: nowrap !important;
+                        box-shadow: 0 4px 12px rgba(30, 60, 180, 0.3) !important;
+                        z-index: 10 !important;
+                        opacity: 1 !important;
+                        transform: none !important;
+                        margin: 0 !important;
+                        display: block !important;
+                        max-width: none !important;
+                        }
+
+                        &.wpcf7-not-valid {
+                        input {
+                            border-color: var.$purpleBase !important;
+                            background-color: rgba(30, 60, 180, 0.08) !important;
+                        }
+                    }
                 }
 
                 .calculator-form__submit {
-                    border: none;
+                    border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
                     border-radius: 4px;
-                    padding: 0px 40px;
+                    padding: 0 clamp(28px, 6vw, 46px);
                     font-weight: 600;
-                    font-size: 18px;
+                    font-size: clamp(16px, 1.6vw, 18px);
                     letter-spacing: 0.015em;
                     background-color: var.$purpleBase;
                     color: var.$white;
                     cursor: pointer;
-                    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+                    transition:
+                        transform 0.2s ease,
+                        box-shadow 0.25s ease,
+                        background-color 0.25s ease;
                     min-height: 64px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                     flex: 0 0 auto;
 
                     &:hover {
-                        background-color: var.$purpleBase;
+                        box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+                        transition: all 0.4s ease;
+                        background-color: var.$white;
+                        cursor: pointer;
+                        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+                        color: var.$purpleBase;
                     }
 
                     &:active {
@@ -231,29 +318,106 @@
                 }
             }
 
-            .calculator__terms {
-                    margin: 0;
-                    font-size: 16px;
-                    color: var.$text;
-                    line-height: 1.6;
-                    letter-spacing: 1.5px;
+            .wpcf7-form-control-wrap {
+                .wpcf7-form-control {
+                    .wpcf7-list-item {
+                        margin: 0;
+                        .wpcf7-list-item-label {
+                            margin: 0;
+                            font-size: clamp(10px, 1.6vw, 16px);
+                            color: var.$grayBase;
+                            line-height: 1.6;
+                            letter-spacing: 1.5px;
 
-                    &-accent {
-                        font-weight: 600;
-                        color: var.$text;
-                    }
-
-                    &-link {
-                        color: var.$text;
-                        text-decoration: underline;
-                        text-underline-offset: 4px;
-                        transition: color 0.25s ease;
-
-                        &:hover {
-                        color: var.$text;
+                            a {
+                                color: var.$grayBase;
+                                text-decoration: underline;
+                                text-underline-offset: 4px;
+                            }
                         }
+                    }                        
+                }
+            }
+
+            .calculator__terms {
+                margin: 0;
+                font-size: clamp(12px, 1.6vw, 16px);
+                color: var.$text;
+                line-height: 1.6;
+                letter-spacing: 1.5px;
+
+                &-accent {
+                    font-weight: 600;
+                    color: var.$text;
+                }
+
+                &-link {
+                    color: var.$text;
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                    transition: color 0.25s ease;
+
+                    &:hover {
+                        color: var.$text;
                     }
                 }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        padding-top: clamp(24px, 4vw, 32px);
+        padding-bottom: clamp(24px, 4vw, 32px);
+        padding-left: clamp(12px, 2vw, 15px);
+        padding-right: clamp(12px, 2vw, 15px);
+        background-position: right;
+        background-size: cover;
+
+        .layout-shell {
+            .calculator {
+                padding: clamp(24px, 4vw, 32px) clamp(18px, 3vw, 24px);
+                gap: clamp(15px, 2.5vw, 20px);
+                border-radius: clamp(12px, 2vw, 16px);
+
+                .calculator__subtitle {
+                    max-width: 320px;
+                    letter-spacing: 1px;
+                }
+
+                .calculator-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+
+                    .wpcf7,
+                    form {
+                        flex-direction: column;
+                        align-items: stretch;
+                        gap: 12px;
+                    }
+
+                    .form-field {
+                        width: 100%;
+                        max-width: 100%;
+                        min-height: 52px;
+                        padding: 0 16px;
+
+                        &:has(.wpcf7-not-valid-tip) {
+                            margin-top: 30px !important;
+                        }
+
+                        .wpcf7-not-valid-tip {
+                            top: -50px !important;
+                        }
+                    }
+
+                    .calculator-form__submit {
+                        width: 100%;
+                        min-height: 52px;
+                        padding: 0 24px;
+                    }
+                }
+            }
         }
     }
 }
@@ -297,82 +461,25 @@
 
 .container {
   .hero {
-    @media (max-width: 1400px) {
-      .hero-title {
-        font-size: 40px;
-        top: 18%;
-      }
-
-      .hero-btn {
-        top: 55%;
-        font-size: 18px;
-        padding: 25px 50px;
-      }
-
-      .banner-cards {
-        // .banner-card {
-        //   padding: 10px 130px;
-        // }
-      }
-
-      .main-banner {
-        padding: 50px 16px 0px 16px;
-      }
-    }
-
-    @media (max-width: 1200px) {
-      .hero-title {
-        font-size: 34px;
-        max-width: 800px;
-      }
-
-      .hero-btn {
-        font-size: 18px;
-        // padding: 22px 45px;
-        top: 52%;
-      }
-    }
-
     @media (max-width: 992px) {
       .hero-title {
-        font-size: 30px;
         top: 16%;
       }
 
       .hero-btn {
-        top: 48%;
-        // padding: 20px 40px;
-        font-size: 16px;
+        top: 65%;
       }
     }
 
     @media (max-width: 768px) {
       .hero-title {
-        font-size: 26px;
         top: 14%;
       }
 
       .hero-btn {
-        top: 30%;
-        padding: 16px 32px;
-        font-size: 15px;
+        top: 48%;
       }
     }
-
-
-    @media (max-width: 1200px) {
-      .banner-cards .banner-card p {
-        font-size: 18px;
-      }
-    }
-
-    @media (max-width: 992px) {
-
-      .banner-cards .banner-card p {
-        font-size: 16px;
-      }
-    }
-
     @media (max-width: 768px) {
       .banner-cards {
         flex-direction: column;
@@ -383,52 +490,25 @@
 
       .banner-cards .banner-card {
         width: 80%;
-        padding: 15px 40px;
-      }
-
-      .banner-cards .banner-card p {
-        font-size: 18px;
       }
     }
   }
 }
 
-@media (max-width: 1400px) {
-  .hero {
-    .main-banner {
-      padding: 50px 16px 0px;
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          font-size: 45px;
-        }
-      }
-    }
-  }
-}
 
 @media (max-width: 1200px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       padding: 50px 16px 0px;
       
       .alcogolizm-banner-text {
         .hero-alcogolizm-title {
-          font-size: 40px;
-          max-width: 800px;
           margin: 40px auto 20px;
         }
       }
 
       .banner-cards-alcogolizm {
         max-width: 900px;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -436,18 +516,10 @@
 
 @media (max-width: 1100px) {
   .hero {
-    .main-banner {
+    .alc-banner {
       .banner-cards-alcogolizm {
         max-width: 900px;
         top: 42%;
-
-        .banner-card {
-          .text-icon {
-            p {
-              font-size: 16px;
-            }
-          }
-        }
       }
     }
   }
@@ -455,19 +527,11 @@
 
 @media (max-width: 1000px) {
   .hero {
-    .main-banner {
-      .img-banner {
-        height: 1000px;
+    .alc-banner {
+      img {
+        height: 800px;
       }
-
-      .alcogolizm-banner-text {
-        .alcogolizm-subtitle {
-          max-width: 600px;
-        }
-      }
-
       .banner-cards-alcogolizm {
-        max-width: 900px;
         top: 34%;
         flex-direction: column;
         align-items: center;
@@ -478,28 +542,19 @@
 
 @media (max-width: 768px) {
   .hero {
-    .main-banner {
-      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          font-size: 32px;
-          max-width: 500px;
-        }
+    .alc-banner {
+      img {
+          height: clamp(940px, 65vh, 500px);
+      }
+    }
+  }
+}
 
-        .alcogolizm-subtitle {
-          max-width: 400px;
-          font-size: 15px;
-        }
-
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
-          }
-        }
+@media (max-width: 550px) {
+  .hero {
+    .alc-banner {      
+      .banner-cards-alcogolizm {
+        top: 39%;
       }
     }
   }
@@ -507,80 +562,14 @@
 
 @media (max-width: 500px) {
   .hero {
-    .main-banner {      
-      .alcogolizm-banner-text {
-        .hero-alcogolizm-title {
-          max-width: 300px;
-          font-size: 28px;
-        }
-
-        .alcogolizm-subtitle {
-          max-width: 300px;
-        }
-        
-        .aclogolizm-services {
-          .aclogolizm-services-title {
-            font-size: 24px;
-          }
-
-          .aclogolizm-services-subtitle {
-            font-size: 15px;
-          }
-        }
-      }
-
+    .alc-banner {  
+      padding: 50px 0px 0px;
       .banner-cards-alcogolizm {
-        top: 38%;
+        top: 39%;
         .banner-card {
-          padding: 10px 20px;
-          max-width: 310px;
+          max-width: 230px;
         }
       }
-    }
-  }
-}
-
-@media (max-width: 500px) {
-  .hero {
-    .main-banner {  
-      padding: 50px 0px 0px;    
-
-      .banner-cards-alcogolizm {
-        top: 40%;
-        .banner-card {
-          max-width: 270px;
-        }
-      }
-    }
-
-    .layout-shell {
-      max-width: 400px;
-      margin: -70px auto 0px;
-      .calculator {
-        padding: 30px 10px;
-        .calculator__title {
-          font-size: 24px;
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 420px) {
-  .layout-shell {
-    max-width: 350px !important;
-
-    .calculator {
-      .calculator__title {
-        font-size: 24px;
-      }
-
-      .form-field {
-        max-width: 250px;
-      }
-    }
-    .calculator__terms {
-      font-size: 14px;
     }
   }
 }

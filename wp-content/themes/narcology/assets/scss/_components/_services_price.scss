@@ -1,47 +1,53 @@
 @use 'variables' as var;
 
 .service-price {
-    padding-top: 50px;
+    padding-top: clamp(30px, 4vw, 50px);
 
     &__panel {
-        padding-top: 50px;
+        padding-top: clamp(30px, 4vw, 50px);
         width: 100%;
-        max-width: 1380px;
-        border-radius: 32px;
+        max-width: min(1380px, 95vw);
+        border-radius: clamp(24px, 3vw, 30px);
         display: grid;
         grid-template-columns: 2.3fr 1fr;
         justify-content: space-between;
-        gap: 40px;
+        gap: clamp(25px, 3.5vw, 40px);
         margin: auto;
     }
 
     &__price-list {
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: clamp(14px, 1.8vw, 18px);
+    }
+
+    &__price-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.8vw, 15px);;
     }
 
     &__item {
         background: var.$white;
-        border-radius: 24px;
-        padding: 20px 28px;
+        border-radius: clamp(20px, 2.5vw, 24px);
+        padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: clamp(12px, 1.5vw, 16px);
         box-shadow: 0 18px 30px rgba(21, 39, 88, 0.07);
-        border-left: 6px solid var.$yellowLight;
+        border-left: clamp(4px, 0.6vw, 6px) solid var.$yellowLight;
     }
 
     &__info {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: clamp(18px, 2.5vw, 24px);
         flex: 1;
     }
 
     &__title {
-        font-size: 20px;
+        font-size: clamp(16px, 2vw, 20px);
         font-weight: 600;
     }
 
@@ -52,74 +58,91 @@
     }
 
     &__price {
-        font-size: 18px;
+        font-size: clamp(16px, 1.6vw, 18px);
         font-weight: 600;
         color: var.$grayBase;
         white-space: nowrap;
     }
 
     &__cta {
-        margin-top: 12px;
+        margin-top: clamp(10px, 1.2vw, 12px);
         align-self: flex-start;
-        border: none;
-        border-radius: 14px;
-        padding: 20.5px 30px;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+        border-radius: clamp(12px, 1.5vw, 14px);
+        padding: clamp(18px, 2vw, 20.5px) clamp(24px, 3vw, 30px);
         background: var.$purpleBase;
         color: var.$white;
-        font-size: 16px;
-        font-weight: 600;
+        font-size: clamp(16px, 1.6vw, 18px);
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.02em;
         cursor: pointer;
+        text-decoration: none;
         transition:
             transform 0.2s ease,
             box-shadow 0.2s ease;
         box-shadow: 0 16px 30px rgba(86, 68, 246, 0.25);
 
         &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+            transition: all 0.4s ease;
+            background-color: var.$white;
+            cursor: pointer;
+            border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+            color: var.$purpleBase;
         }
     }
 
     &__visual {
         img {
-            height: 508px;
-            width: 410px;
+            width: clamp(280px, 32vw, 410px);
+            height: clamp(346px, 40vw, 508px);
             object-fit: cover;
-            border-radius: 20px;
+            border-radius: clamp(16px, 2.5vw, 20px);
         }
     }
-}
 
-@media (max-width: 1024px) {
-    .service-price {
-        padding: 24px;
+    &__price-list--scroll {
+        max-height: calc(
+        (6 * clamp(68px, 7.5vw, 86px)) + (5 * clamp(14px, 1.8vw, 18px))
+        );
 
-        &__panel {
-            grid-template-columns: 1fr;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 10px;
+        -webkit-overflow-scrolling: touch;
+
+        &::-webkit-scrollbar {
+            width: 8px;
+            color: var.$yellowLight;
         }
-
-        &__visual {
-            min-height: 400px;
+        &::-webkit-scrollbar-thumb {
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.18);
+            background-color: var.$yellowLight;
+        }
+        &::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
         }
     }
 }
 
 @media (max-width: 768px) {
     .service-price {
-        padding: 60px 15px 0 15px;
+        padding-top: clamp(40px, 6vw, 60px);
+        padding-left: 0;
+        padding-right: 0;
 
         &__panel {
-            padding: 0 15px;
             box-sizing: border-box;
             gap: 0;
             display: flex !important;
             flex-direction: column !important;
+            padding: 0;
         }
 
         &__price-list {
-            gap: 18px;
+            gap: clamp(14px, 1.8vw, 18px);
             margin-top: 0;
             order: 1;
             display: flex;
@@ -129,17 +152,17 @@
         &__item {
             flex-direction: column !important;
             align-items: flex-start !important;
-            padding: 20px 28px;
-            border-radius: 24px;
-            border-left: 6px solid var.$yellowLight;
-            gap: 12px !important;
+            padding: clamp(16px, 2vw, 20px) clamp(22px, 2.8vw, 28px);
+            border-radius: clamp(20px, 2.5vw, 24px);
+            border-left: clamp(4px, 0.6vw, 6px) solid var.$yellowLight;
+            gap: clamp(10px, 1.2vw, 12px) !important;
         }
 
         &__info {
             width: 100%;
             flex-direction: row;
             align-items: center;
-            gap: 12px;
+            gap: clamp(10px, 1.2vw, 12px);
         }
 
         &__line {
@@ -151,22 +174,14 @@
             white-space: normal;
         }
 
-        &__title {
-            font-size: 20px;
-        }
-
-        &__price {
-            font-size: 18px;
-        }
-
         &__cta {
             width: 100%;
             max-width: 100%;
             text-align: center;
-            font-size: 15px;
-            padding: 20.5px 30px;
-            margin-top: 20px;
+            padding: clamp(18px, 2.05vw, 20.5px) clamp(24px, 3vw, 30px);
+            margin-top: clamp(15px, 2vw, 20px);
             margin-bottom: 0;
+            box-sizing: border-box;
         }
 
         &__visual {
@@ -176,47 +191,18 @@
             right: auto !important;
             order: 2;
             width: 100%;
-            margin-top: 20px;
+            margin-top: clamp(15px, 2vw, 20px);
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
 
             img {
                 width: 100%;
-                max-width: 345px;
+                max-width: 100%;
                 height: auto;
                 object-fit: cover;
-                border-radius: 20px;
+                border-radius: clamp(16px, 2.5vw, 20px);
                 display: block;
             }
-        }
-    }
-}
-
-@media (max-width: 480px) {
-    .service-price {
-        padding: 12px;
-
-        &__panel {
-            padding: 0 12px;
-            box-sizing: border-box;
-            gap: 16px;
-        }
-
-        &__item {
-            padding: 12px 16px;
-        }
-
-        &__title {
-            font-size: 16px;
-        }
-
-        &__price {
-            font-size: 14px;
-        }
-
-        &__cta {
-            font-size: 13px;
-            padding: 16px 20px;
         }
     }
 }

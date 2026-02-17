@@ -1,0 +1,94 @@
+@use 'variables' as var;
+
+.site-main {
+    background-color: var.$bg;
+    .search-container {
+        padding-top: clamp(60px, 6.25vw, 100px);
+        padding-bottom: clamp(60px, 6.25vw, 100px);
+        padding-left: 16px;
+        padding-right: 16px;
+        max-width: 1380px;
+        margin: 0 auto;
+
+        .search__title {
+            font-size: clamp(18px, 2.4vw, 26px);
+            font-weight: 500;
+        }
+
+        .search__list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(10px, 2vw, 20px);
+
+            .search__item {
+                background-color: var.$white;
+                min-height: clamp(100px, 12vw, 120px);
+                border-radius: clamp(10px, 1.6vw, 15px);
+                padding: clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                
+                .search__content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+
+                    .search__link {
+                        text-decoration: none;
+                        font-size: clamp(15px, 2vw, 24px);
+                        color: var.$grayBase;
+                    }
+
+                    .search__link:hover {
+                        transition: color 0.3;
+                        color: var.$purpleBase;
+                    }
+                }
+  
+                .search__more {
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    color: var.$purpleBase;
+                    margin-left: auto;
+                    white-space: nowrap;
+                    font-size: clamp(13px, 1.7vw, 20px); 
+                }
+            }
+        }
+
+        .circle-pagination {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding-top: clamp(15px, 1.6vw, 25px);
+
+            .circle-pagination__item {
+                width: clamp(32px, 4vw, 40px); 
+                height: clamp(32px, 4vw, 40px);
+                border-radius: 50%;
+                border: none;
+                background: var.$purpleBase;
+                color: var.$white;
+                font-weight: 600;
+                font-size: clamp(10px, 1.6vw, 16px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                padding: 0;
+                transition: transform 0.15s ease, opacity 0.15s ease;
+                text-decoration: none;
+            }
+
+            .circle-pagination__item--active {
+                transform: scale(1.1);
+            }
+
+            .circle-pagination__item:not(.circle-pagination__item--active) {
+                opacity: 0.6;
+            }
+        }
+    }
+}

@@ -1,0 +1,68 @@
+@use 'variables' as var;
+
+.faq {
+    max-width: min(1000px, 91vw);
+    margin: 0 auto;
+    padding: clamp(25px, 3vw, 40px) clamp(15px, 1.7vw, 20px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.8vw, 10px);
+
+    &__item {
+        border: 2px solid var.$yellowLight;
+        border-radius: 18px;
+        background: var.$white;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+        &.is-open {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px rgba(0, 0, 0, 0.08);
+
+        .faq__icon {
+            &::after {
+            transform: translate(-50%, -50%) rotate(0deg);
+            }
+        }
+        }
+    }
+
+    &__header {
+        padding: 18px 24px;
+        background: transparent;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        .faq__title {
+        font-weight: 700;
+        font-size: clamp(14px, 2.3vw, 26px);
+        text-align: left;
+        }
+    }
+
+    &__body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: all 0.3s ease;
+        
+        &-inner {
+        padding: 0 24px 18px;
+        font-size: clamp(12px, 2vw, 20px);
+        line-height: 1.5;
+        color: var.$text;
+        text-align: justify;
+        }
+    }
+
+    .faq__body > * {
+        overflow: hidden;
+    }
+
+    .faq__item.is-open .faq__body {
+        grid-template-rows: 1fr;
+    }
+}

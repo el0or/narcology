@@ -27,6 +27,23 @@ require_once get_template_directory() . '/inc/shortcodes/we_offer.php';
 require_once get_template_directory() . '/inc/shortcodes/addition.php';
 require_once get_template_directory() . '/inc/shortcodes/section_doctors_slider.php';
 require_once get_template_directory() . '/inc/shortcodes/section_form.php';
+require_once get_template_directory() . '/inc/shortcodes/catalog_banner.php';
+require_once get_template_directory() . '/inc/shortcodes/healthy.php';
+require_once get_template_directory() . '/inc/shortcodes/therapy.php';
+require_once get_template_directory() . '/inc/shortcodes/price_therapy.php';
+require_once get_template_directory() . '/inc/shortcodes/cat_main_doctor.php';
+require_once get_template_directory() . '/inc/shortcodes/cat_quote.php';
+require_once get_template_directory() . '/inc/shortcodes/doctor_profile.php';
+require_once get_template_directory() . '/inc/shortcodes/page_articles.php';
+require_once get_template_directory() . '/inc/shortcodes/clinic_text.php';
+require_once get_template_directory() . '/inc/shortcodes/our_doctors.php';
+require_once get_template_directory() . '/inc/shortcodes/page_article.php';
+require_once get_template_directory() . '/inc/shortcodes/table_price.php';
+require_once get_template_directory() . '/inc/shortcodes/photos.php';
+require_once get_template_directory() . '/inc/shortcodes/about_clinic.php';
+require_once get_template_directory() . '/inc/shortcodes/contacts.php';
+require_once get_template_directory() . '/inc/shortcodes/faq.php';
+require_once get_template_directory() . '/inc/shortcodes/disclaimer.php';
 
 add_shortcode('narcology_info', function ($atts = [], $content = null) {
     $atts = shortcode_atts(

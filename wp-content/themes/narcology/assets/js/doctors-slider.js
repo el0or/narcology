@@ -1,8 +1,7 @@
-// сортировка слайдов
 const customOrder = [6, 4, 2, 1, 3, 5, 7,];
 
 let swiper = null;
-let isTransitioning = false; // Флаг для предотвращения конфликтов
+let isTransitioning = false;
 
 window.addEventListener("DOMContentLoaded", () => {
   const wrapper = document.querySelector(".doctorsSwiper .swiper-wrapper");
@@ -17,13 +16,14 @@ window.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // переставляем карточки
-  const reordered = customOrder.map(num => slides[num - 1]).filter(Boolean);
+  const reordered = [
+    ...customOrder.map(n => slides[n - 1]).filter(Boolean),
+    ...slides.filter((_, i) => !customOrder.includes(i + 1))
+  ];
   const totalSlides = reordered.length;
 
   wrapper.innerHTML = "";
   
-  // Дублируем слайды для бесшовной прокрутки (3 копии)
   const copies = 3;
   for (let i = 0; i < copies; i++) {
     reordered.forEach(sl => {
@@ -32,20 +32,18 @@ window.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Инициализируем swiper БЕЗ loop, но с большим количеством слайдов
   if (!swiper) {
     swiper = new Swiper(".doctorsSwiper", {
       slidesPerView: "auto",
       centeredSlides: true,
-      loop: false, // Отключаем встроенный loop
+      loop: false,
       spaceBetween: -120,
       speed: 600,
       grabCursor: true,
       slideToClickedSlide: true,
       on: {
         init(sw) {
-          // Ставим на среднюю копию
-          const startIndex = totalSlides; // начало второй копии
+          const startIndex = totalSlides;
           sw.slideTo(startIndex + 3, 0);
           updateDepthEffect(sw);
         },
@@ -53,29 +51,25 @@ window.addEventListener("DOMContentLoaded", () => {
           updateDepthEffect(sw);
         },
         transitionEnd(sw) {
-          // Проверяем границы только после завершения анимации
           if (isTransitioning) return;
           
           const currentIndex = sw.activeIndex;
-          const minIndex = totalSlides; // Начало средней копии
-          const maxIndex = totalSlides * 2 - 1; // Конец средней копии
+          const minIndex = totalSlides;
+          const maxIndex = totalSlides * 2 - 1;
           
           let targetIndex = null;
           
           if (currentIndex < minIndex) {
-            // Перескок вперед (ближе к началу)
             targetIndex = currentIndex + totalSlides;
           } else if (currentIndex > maxIndex) {
-            // Перескок назад (ближе к концу)
             targetIndex = currentIndex - totalSlides;
           }
           
           if (targetIndex !== null) {
             isTransitioning = true;
-            // Перескакиваем без анимации для незаметного перехода
             sw.allowSlidePrev = false;
             sw.allowSlideNext = false;
-            sw.slideTo(targetIndex, 0); // speed: 0 для мгновенного перехода
+            sw.slideTo(targetIndex, 0);
             
             setTimeout(() => {
               sw.allowSlidePrev = true;
@@ -104,7 +98,6 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// функция визуального эффекта
 function updateDepthEffect(swiper) {
   const activeIndex = swiper.activeIndex;
   

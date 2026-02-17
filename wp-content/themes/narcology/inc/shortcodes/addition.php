@@ -15,18 +15,23 @@ add_shortcode('addiction_title', function ($atts, $content = null) {
 
 add_shortcode('addiction_btn_primary', function ($atts, $content = null) {
     $text = trim($content);
-    return '<button class="addiction__btn addiction__btn--primary">' . esc_html($text) . '</button>';
+    return '<button class="addiction__btn addiction__btn--primary" id="wow-modal-id-1">' . esc_html($text) . '</button>';
 });
 
 add_shortcode('addiction_right', function ($atts, $content = null) {
-    return '<div class="addiction__right">' . alc_clean($content) . '</div>';
+    return '<div class="addiction__right">' . do_shortcode($content) . '</div>';
 });
 
 add_shortcode('addiction_text', function ($atts, $content = null) {
-    return '<p class="addiction__text">' . wp_kses_post($content) . '</p>';
+    return '<p class="addiction__text">' . do_shortcode($content) . '</p>';
 });
 
 add_shortcode('addiction_btn_secondary', function ($atts, $content = null) {
     $text = trim($content);
     return '<button class="addiction__btn addiction__btn--secondary">' . esc_html($text) . '</button>';
 });
+
+add_shortcode('addiction_text_more', function ($atts, $content = null) {
+    return '<p class="addiction__text addiction__text--more">' . do_shortcode($content) . '</p>';
+});
+

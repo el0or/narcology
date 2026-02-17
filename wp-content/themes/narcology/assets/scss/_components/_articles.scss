@@ -3,15 +3,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px) 0px;
 
     &__wrapper {
         width: 100%;
-        max-width: 1380px;
+        max-width: min(1380px, 95vw);
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 32px;
+        gap: clamp(24px, 3vw, 30px);
     }
 
     &__nav-container {
@@ -22,17 +22,28 @@
         text-align: center;
 
         h1 {
-            font-size: clamp(32px, 4vw, 48px);
+            font-size: clamp(24px, 4vw, 48px);
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
         }
     }
 
-    &__grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px;
+    .articlesSwiper {
+        width: 100%;
+        overflow: hidden;
+        padding: 14px;
+
+        .swiper-wrapper {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .articles__grid {
+            display: flex !important;
+            align-items: stretch;
+            gap: 0;
+        }
     }
 
     &__control {
@@ -40,18 +51,19 @@
         top: 65%;
         transform: translateY(-50%);
         border: none;
-        width: 54px;
-        height: 54px;
+        width: clamp(40px, 5vw, 54px);
+        height: clamp(40px, 5vw, 54px);
         border-radius: 50%;
         background: var.$purpleBase;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-size: 24px;
+        font-size: clamp(18px, 2.5vw, 24px);
         cursor: pointer;
         box-shadow: 0 18px 25px rgba(96, 77, 255, 0.35);
         transition: transform 0.2s ease;
+        z-index: 5;
 
         &:hover {
             transform: translateY(-50%) scale(1.05);
@@ -67,44 +79,44 @@
         }
 
         &--prev {
-            left: -27px;
+            left: clamp(-30px, -2.5vw, -27px);
         }
 
         &--next {
-            right: -27px;
+            right: clamp(-54px, -5vw, -27px);
         }
     }
 }
 
 .article-card {
     background: var.$white;
-    border-radius: 28px;
+    border-radius: clamp(24px, 3vw, 30px);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    box-shadow: 0 5px 10px rgba(16, 24, 40, 0.08);
 
     &__image {
         position: relative;
-        height: 200px;
-        background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        height: clamp(160px, 20vw, 200px);
+        background-image: url('');
         background-size: cover;
         background-position: center;
 
-        &--alt {
-            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
-        }
+        // &--alt {
+        //     background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        // }
     }
 
     &__tag {
         position: absolute;
-        left: 24px;
-        bottom: -18px;
-        padding: 8px 18px;
+        left: clamp(18px, 2.5vw, 24px);
+        bottom: clamp(-20px, -1.8vw, -18px);
+        padding: clamp(6px, 0.8vw, 8px) clamp(14px, 1.8vw, 18px);
         background: var.$yellowLight;
         border-radius: 999px;
         text-transform: uppercase;
-        font-size: 14px;
+        font-size: clamp(16px, 1.6vw, 18px);
         font-weight: 600;
         letter-spacing: 0.04em;
         color: var.$text;
@@ -115,21 +127,21 @@
     }
 
     &__body {
-        padding: 32px 28px 36px;
+        padding: clamp(24px, 3vw, 30px) clamp(22px, 2.8vw, 28px) clamp(28px, 3.5vw, 36px);
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: clamp(12px, 1.5vw, 16px);
         flex: 1;
     }
 
     &__title {
-        font-size: 22px;
+        font-size: clamp(16px, 2.2vw, 22px);
         font-weight: 600;
         margin: 0;
     }
 
     &__excerpt {
-        font-size: 16px;
+        font-size: clamp(16px, 1.6vw, 18px);
         line-height: 1.5;
         color: var.$grayBase;
         margin: 0;
@@ -137,12 +149,12 @@
 
     &__cta {
         margin-top: auto;
-        border: 2px solid var.$purpleBase;
-        border-radius: 12px;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+        border-radius: clamp(10px, 1.2vw, 12px);
         background: transparent;
         color: var.$purpleBase;
         font-weight: 600;
-        padding: 14px 22px;
+        padding: clamp(12px, 1.4vw, 14px) clamp(18px, 2.2vw, 22px);
         text-transform: uppercase;
         letter-spacing: 0.04em;
         cursor: pointer;
@@ -159,44 +171,36 @@
     }
 }
 
-@media (max-width: 1200px) {
-    .articles {
-        &__grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        &__control {
-            display: none;
-        }
-    }
-}
-
 @media (max-width: 768px) {
     .articles {
-        padding: 60px 15px 0 15px;
+        padding: clamp(20px, 3vw, 30px) clamp(10px, 1.5vw, 12px);
+        box-sizing: border-box;
 
         &__wrapper {
-            gap: 60px;
+            gap: 0px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         &__header {
             text-align: left;
             padding: 0;
-
-            h1 {
-                font-size: 30px;
-            }
         }
 
-        &__grid {
-            grid-template-columns: 1fr;
-            gap: 0;
-            overflow-x: auto;
-            display: flex;
-            flex-direction: row;
-            padding-bottom: 10px;
-            -webkit-overflow-scrolling: touch;
-            scroll-snap-type: x mandatory;
+        .articlesSwiper {
+            overflow: hidden;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+
+            .swiper-slide {
+                width: 100% !important;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
         }
 
         &__control {
@@ -207,8 +211,8 @@
             display: flex !important;
             justify-content: center;
             align-items: center;
-            gap: 20px;
-            margin-top: 30px;
+            gap: clamp(15px, 2vw, 20px);
+            margin-top: clamp(20px, 3vw, 30px);
             width: 100%;
 
             .articles__control {
@@ -218,8 +222,8 @@
                 left: auto !important;
                 right: auto !important;
                 display: flex !important;
-                width: 50px;
-                height: 50px;
+                width: clamp(40px, 5vw, 50px);
+                height: clamp(40px, 5vw, 50px);
                 margin: 0;
                 border-radius: 50%;
                 background: var.$purpleBase;
@@ -237,7 +241,6 @@
 
                 span {
                     transform: none;
-                    font-size: 20px;
                     color: #fff;
                 }
             }
@@ -245,51 +248,17 @@
     }
 
     .article-card {
-        min-width: 280px;
-        max-width: 280px;
-        flex-shrink: 0;
-        scroll-snap-align: start;
-        margin-right: 16px;
+        min-width: 100%;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
 
         &__body {
-            padding: 32px 28px 36px;
-        }
-
-        &__title {
-            font-size: 22px;
-        }
-
-        &__excerpt {
-            font-size: 16px;
-        }
-    }
-}
-
-@media (max-width: 480px) {
-    .articles {
-        padding: 30px 12px;
-
-        &__grid {
-            gap: 16px;
-        }
-    }
-
-    .article-card {
-        &__body {
-            padding: 20px 18px 24px;
-        }
-
-        &__title {
-            font-size: 18px;
-        }
-
-        &__excerpt {
-            font-size: 14px;
+            padding: clamp(16px, 2vw, 20px) clamp(14px, 1.8vw, 18px) clamp(20px, 2.5vw, 24px);
         }
 
         &__cta {
-            font-size: 13px;
-            padding: 12px 18px;
+            padding: clamp(10px, 1.2vw, 12px) clamp(16px, 1.8vw, 18px);
         }
     }
 }

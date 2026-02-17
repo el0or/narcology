@@ -25,7 +25,7 @@ add_shortcode('screen_treatment_features_card', function ($atts, $content = null
 });
 
 add_shortcode('screen_treatment_features_card_icon', function ($atts, $content = null) {
-    $image_url = trim($content);
+    $image_url = home_url('/' . ltrim(trim($content), '/'));
     return '<div class="treatment-card-icon"><img src="' . esc_url($image_url) . '" alt=""></div>';
 });
 
@@ -39,9 +39,13 @@ add_shortcode('screen_treatment_features_card_list', function ($atts, $content =
 });
 
 add_shortcode('screen_treatment_features_card_item', function ($atts, $content = null) {
-    return '<li>' . wp_kses_post(trim($content)) . '</li>';
+    return '<li>' . esc_html(trim($content)) . '</li>';
+});
+
+add_shortcode('screen_treatment_features_card_item_bold', function ($atts, $content = null) {
+    return '<li><strong>' . esc_html(trim($content)) . '</strong></li>';
 });
 
 add_shortcode('screen_treatment_features_card_button', function ($atts, $content = null) {
-    return '<button class="treatment-card-btn">' . esc_html(trim($content)) . '</button>';
+    return '<button class="treatment-card-btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });

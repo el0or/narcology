@@ -1,7 +1,7 @@
 @use 'variables' as var; 
 
 .we-offer {
-    padding-top: 100px;
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
 
     .offer-cards-img {
         display: flex;
@@ -53,6 +53,7 @@
                     .price-card-title {
                         color: var.$purpleBase;
                         font-size: clamp(14px, 2vw, 30px);
+                        font-weight: 700;
                         margin: 0;
                     }
 
@@ -87,8 +88,8 @@
             flex-direction: column-reverse;
 
             img {
-                width: clamp(320px, 30vw, 452px);
-                height: clamp(480px, 50vh, 674px);
+                width: clamp(259px, 30vw, 452px);
+                height: clamp(440px, 50vh, 674px);
                 margin: auto;
             }
 

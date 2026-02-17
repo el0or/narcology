@@ -1,0 +1,122 @@
+@use 'variables' as var;
+
+.cat-quote {
+    padding: clamp(60px, 8vw, 100px) 15px 0px;
+    max-width: 1520px;
+    margin: 0px auto;
+    position: relative;
+
+    .quote-icon-top {
+        position: absolute;
+        top: 2%;
+        left: 6%;
+    }
+
+    .quote-icon-bottom {
+        position: absolute;
+        bottom: -7%;
+        left: 81%;
+    }
+
+    .cat-quote-container {
+        margin: 0 auto;
+        max-width: 1260px;
+        padding: 60px;
+        background-color: var.$purpleLightest;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+
+        .cat-quote-title {
+            font-size: clamp(20px, 2.7vw, 40px);
+            margin: 0;
+        }
+
+        .cat-quote-text {
+            font-size: clamp(10px, 1.7vw, 24px);
+            font-weight: 600;
+        }
+
+        .cat-quote-text--more {
+            display: none;
+        }
+
+        .cat-quote-text--more.is-visible {
+            display: block;
+        }
+
+
+        .cat-quote-btn {
+            background-color: transparent;
+            color: var.$purpleBase;
+            border: 2px solid var.$purpleBase;
+            font-size: clamp(10px, 1.4vw, 14px);
+            padding: 15px 10px;
+            text-transform: uppercase;
+            max-width: 250px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .cat-quote-btn:hover {
+            box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+            transition: all 0.3s ease;
+            background-color: var.$purpleBase;
+            cursor: pointer;
+            border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+            color: var.$white;
+        }
+
+        .cat-quote-btn::after {
+            content: "\25BE";
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: clamp(24px, 2.6vw,32px);
+            color: var.$purpleBase;
+        }
+    }
+
+    @media (max-width: 800px) {
+        .quote-icon-bottom {
+            bottom: -4%;
+            left: 87%;
+            img {
+                width: 40px;
+                height: 40px;
+            }
+            
+        }
+
+        .quote-icon-top {
+            top: 5%;
+            left: 7%;
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+    @media (max-width: 800px) {
+        .quote-icon-bottom {
+            bottom: -4%;
+            left: 83%;
+            img {
+                width: 40px;
+                height: 40px;
+            }
+            
+        }
+
+        .quote-icon-top {
+            top: 5%;
+            left: 10%;
+            img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+}
