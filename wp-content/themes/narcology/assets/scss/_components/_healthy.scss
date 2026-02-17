@@ -6,10 +6,9 @@
     margin: 0 auto;
 
     .healthy-text-img {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
+        display: grid;
         align-items: center;
+        grid-template-columns: 1.6fr 1fr;
         gap: 30px;
 
         .healthy-text {
@@ -18,7 +17,6 @@
 
             .healthy-title {
                 font-size: clamp(24px, 2.4vw, 34px);
-                text-transform: uppercase;
                 max-width: 560px;
             }
 
@@ -32,6 +30,7 @@
             border-left: 6px solid var.$purpleBase;
             width: 580px;
             height: 400px;
+            object-fit: cover;
         }
     }
 }
@@ -39,7 +38,7 @@
 @media (max-width: 992px) {
     .healthy {
         .healthy-text-img {
-            flex-direction: column;
+            grid-template-columns: 1fr;
         }
 
         .healthy-text {
@@ -49,6 +48,7 @@
         .healthy-text-img img {
             order: 2;
             max-width: 100%;
+            margin: 0 auto;
         }
     }
 }

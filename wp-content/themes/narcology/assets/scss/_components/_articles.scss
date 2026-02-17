@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px);
+    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px) 0px;
 
     &__wrapper {
         width: 100%;
@@ -32,6 +32,7 @@
     .articlesSwiper {
         width: 100%;
         overflow: hidden;
+        padding: 14px;
 
         .swiper-wrapper {
             display: flex;
@@ -82,7 +83,7 @@
         }
 
         &--next {
-            right: clamp(-30px, -2.5vw, -27px);
+            right: clamp(-54px, -5vw, -27px);
         }
     }
 }
@@ -93,18 +94,18 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    box-shadow: 0 5px 10px rgba(16, 24, 40, 0.08);
 
     &__image {
         position: relative;
         height: clamp(160px, 20vw, 200px);
-        background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        background-image: url('');
         background-size: cover;
         background-position: center;
 
-        &--alt {
-            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
-        }
+        // &--alt {
+        //     background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        // }
     }
 
     &__tag {

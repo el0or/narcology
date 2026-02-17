@@ -3,17 +3,6 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
-
-
-// add_action( 'init', function () {
-//     // /articles/page_2 -> pagename=articles & paged=2
-//     add_rewrite_rule(
-//         '^articles/page_([0-9]+)/?$',
-//         'index.php?pagename=articles&paged=$matches[1]',
-//         'top'
-//     );
-// });
-
 if ( ! function_exists( 'narcology_get_current_page' ) ) {
     function narcology_get_current_page() {
         // 1) обычная пагинация
@@ -137,16 +126,17 @@ add_shortcode('screen_page_article_card_excerpt', function ($atts, $content = nu
 add_shortcode( 'screen_page_article_card_cta', function ( $atts, $content = null ) {
     $atts = shortcode_atts(
         array(
-            'link' => '/doctor-profile/', // значение по умолчанию
+            'url' => '', // название страницы
+            'base_path' => '/articles/', // базовый путь к статье
         ),
         $atts,
         'screen_page_article_card_cta'
     );
 
-    $url = esc_url( $atts['link'] );
+    $full_url = esc_url( $atts['base_path'] . $atts['url'] );
     $text = esc_html( trim( $content ) );
 
-    return '<a class="article-card__cta" href="' . $url . '">' . $text . '</a>';
+    return '<a class="article-card__cta" href="' . $full_url . '">' . $text . '</a>';
 } );
 
 
@@ -195,8 +185,5 @@ add_shortcode( 'circle_pagination', function ( $atts , $content = null ) {
 
     return $output;
 } );
-
-
-
 
 ?>

@@ -1,0 +1,169 @@
+@use 'variables' as var;
+
+.hero-article {
+    position: relative;
+    text-align: center;
+    padding: 0 12px;
+
+    .art-banner {
+        padding-top: clamp(22px, 3vw,50px);
+        margin: 0 auto;
+        text-align: center;
+
+        .img-banner {
+          object-fit: cover;
+          border-radius: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 1375px;
+            height: 560px;
+            filter: brightness(60%);
+        }
+
+        .article-banner-text {
+            position: absolute;
+            top: 3%;       
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: clamp(280px, 70vw, 1100px);
+            text-align: center;
+            color: var.$white;
+            z-index: 5;
+            transition: all 0.3s ease;
+
+            .hero-article-title {
+                font-size: clamp(22px, 3vw, 50px);
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-bottom: 20px;
+                transition: all 0.3s ease;
+            }
+
+            .article-subtitle {
+                max-width: clamp(250px, 60vw,850px);
+                font-size: clamp(14px, 1.4vw, 16px);
+                margin-bottom: 25px;
+                line-height: 1.4;
+                margin: 0 auto;
+                transition: all 0.3s ease;
+            }
+
+            .article-services {
+                padding-top: 30px;
+
+                .article-services-title {
+                    font-size: clamp(14px, 1.4vw, 30px);
+                    font-weight: 700;
+                    color: var.$yellowLight;
+                    margin: 0;
+                }
+
+                .article-services-subtitle {
+                    font-size: clamp(14px, 1.4vw, 16px);
+                    margin: 0;
+                }
+            }
+        }
+
+        .banner-cards-article {
+            margin: clamp(-100px, 12vw, -140px) auto 0;
+            padding: 0px 15px;
+            width: 100%;
+            max-width: 1146px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            z-index: 5;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+
+            .banner-card {
+                max-width: 370px;
+                width: 100%;
+                padding: clamp(12px, 2vw, 20px) clamp(16px, 3vw, 40px);
+                background-color: var.$white;
+                border-radius: 10px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+
+                .text-icon {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    p {
+                        font-size: clamp(12px, 1.4vw, 16px);
+                        font-weight: 700;
+                        color: var.$text;
+                        text-align: start;
+                        max-width: 220px;
+                        margin: 0;
+                    }
+
+                    img {
+                        width: 50px;
+                        height: 50px;
+                    }
+                }
+            }
+        }
+    }
+
+     @media (max-width: 768px) {
+        .art-banner{
+            img {
+                height: 820px;
+            }
+            .banner-cards-article {
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                position: absolute;
+                top: 26%;
+                left: 50%;
+                transform: translateX(-50%);
+                margin: 0;
+
+                .banner-card {
+                    max-width: 230px;
+                }
+            }
+        }
+    }
+}
+
+.container_section {
+    .article-text {
+        max-width: 1380px;
+        margin: 0 auto;
+        p {
+            text-align: left;
+            font-size: clamp(14px, 1.6vw, 22px);
+        }
+
+        ul {
+            text-align: left;
+            
+            li {
+                font-size: clamp(14px, 1.4vw, 20px);
+                color: var.$text;
+            }
+
+            li::marker {
+                color: var.$purpleBase;
+            }
+        }
+
+        ol {
+            text-align: left;
+
+            li {
+                font-size: clamp(14px, 1.4vw, 20px);
+                color: var.$text;
+            }
+        }
+    }
+}

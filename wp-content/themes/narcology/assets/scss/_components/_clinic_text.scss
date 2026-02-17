@@ -3,6 +3,7 @@
 .clinic_block {
     background-color: var.$purpleLightest;
     margin: clamp(60px, 6.25vw, 100px) 0px;
+    padding-top: 20px;
 
     &_text {
         max-width: 1380px;
@@ -11,9 +12,15 @@
     }
 
     &_subtitle {
-        font-size: clamp(14px, 3vw, 32px);
+        font-size: clamp(11px, 2.1vw, 20px);
         font-weight: 500;
         margin-top: clamp(10px, 2vw, 20px);
+    }
+    
+    p {
+        font-size: clamp(11px, 2.1vw, 20px);
+        font-weight: 500;
+        margin-top: clamp(10px, 2vw, 20px);        
     }
 
     &_title {

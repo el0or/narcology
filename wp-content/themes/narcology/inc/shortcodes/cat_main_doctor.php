@@ -18,13 +18,20 @@ add_shortcode('main-doctor-p', function ($atts, $content = null) {
 });
 
 add_shortcode('main-doctor-docs', function ($atts, $content = null) {
-    return '<div class="main-doctor-docs">' . do_shortcode($content) . '</div>';
+    return '<div class="main-doctor-docs">
+                <div class="certificatesSwiper swiper">
+                    <div class="swiper-wrapper">' . do_shortcode($content) . '</div>
+                </div>
+            </div>';
 });
 
 add_shortcode('doc-card', function ($atts, $content = null) {
     $atts = shortcode_atts(['src' => '', 'alt' => ''], $atts);
-    return '<div class="doc-card">
-                <img src="' . esc_url($atts['src']) . '" alt="' . esc_attr($atts['alt']) . '">
+
+    return '<div class="swiper-slide">
+                <div class="doc-card">
+                    <img src="' . esc_url($atts['src']) . '" alt="' . esc_attr($atts['alt']) . '">
+                </div>
             </div>';
 });
 

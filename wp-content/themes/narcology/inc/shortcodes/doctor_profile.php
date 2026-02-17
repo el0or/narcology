@@ -157,6 +157,12 @@ add_shortcode('doctor_profile_excerpt_text', function ($atts, $content = null) {
     return '<div class="doctor-profile__excerpt-text">' . $text . '</div>';
 });
 
+add_shortcode('doctor_profile_button_modal', function ($atts, $content = null) {
+    return '<button type="button" class="doctor-profile__button" id="wow-modal-id-1">' .
+        esc_html(trim($content)) .
+        '</button>';
+});
+
 add_shortcode('doctor_profile_button', function ($atts, $content = null) {
     return '<button type="button" class="doctor-profile__button">' .
         esc_html(trim($content)) .
@@ -236,7 +242,7 @@ add_shortcode('doctor_profile_schedule', function ($atts, $content = null) {
 
     return '
         <div class="doctor-profile__schedule">
-            <div class="doctor-profile__schedule-title">Часы приемы</div>
+            <div class="doctor-profile__schedule-title">Режим работы</div>
             <div class="doctor-profile__schedule-card">
                 ' .
         $rows_html .

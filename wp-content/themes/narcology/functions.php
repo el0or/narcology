@@ -42,7 +42,51 @@ add_action('wp_enqueue_scripts', function () {
         NARCOLOGY_VERSION,
         true,
     );
+
+    // Подключаем слайдер main-doctor
+    wp_enqueue_script(
+        'main-doctor-slider',
+        get_stylesheet_directory_uri() . '/assets/js/main-doctor-slider.js',
+        ['narcology-main'], // зависимость от main.js (если там Swiper)
+        NARCOLOGY_VERSION,
+        true
+    );
+
+    // Подключаем лайтбокс для блока photos
+    wp_enqueue_script(
+        'photos-lightbox',
+        get_stylesheet_directory_uri() . '/assets/js/photos-lightbox.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
+
+    // Подключаем js файл для профиля врача
+    wp_enqueue_script(
+        'doctor-profile-documents',
+        get_stylesheet_directory_uri() . '/assets/js/doctor-profile-documents.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
+
+    wp_enqueue_script(
+        'phone-mask',
+        get_template_directory_uri() . '/assets/js/phone-mask.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
+    
+    wp_enqueue_script(
+        'accordion-faq',
+        get_template_directory_uri() . '/assets/js/accordion-faq.js',
+        ['narcology-main'],
+        NARCOLOGY_VERSION,
+        true
+    );
 });
+
 
 require_once get_template_directory() . '/inc/shortcodes.php';
 
@@ -226,7 +270,17 @@ function custom_search_script()
       searchBlocks.forEach(block => {
         const input = block.querySelector('.live-search');
         const box = block.querySelector('.search-suggestions');
+        const searchIcon = block.querySelector('.search-icon');
 
+        // Обработчик клика на иконку поиска
+        searchIcon.addEventListener('click', function() {
+          const searchValue = input.value.trim();
+          if (searchValue.length > 0) {
+            window.location.href = '<?php echo home_url('/'); ?>?s=' + encodeURIComponent(searchValue);
+          }
+        });
+
+        // Живой поиск (автодополнение)
         input.addEventListener('input', function () {
           let q = this.value.trim();
 
@@ -256,6 +310,7 @@ function custom_search_script()
             });
         });
 
+        // Закрытие подсказок при клике вне формы
         document.addEventListener('click', (e) => {
           if (!e.target.closest('.search')) {
             box.style.display = "none";
@@ -267,6 +322,7 @@ function custom_search_script()
   <?php
 }
 add_action('wp_footer', 'custom_search_script');
+
 
 function custom_breadcrumbs()
 {
@@ -454,6 +510,17 @@ function my_contacts_page_html() {
                 </tr>
 
                 <tr>
+                    <th scope="row"><label for="my_map">Ссылка на карту</label></th>
+                    <td>
+                        <input type="url" id="my_map"
+                            name="my_contacts[map]"
+                            value="<?php echo esc_attr( $options['map'] ?? '' ); ?>"
+                            class="regular-text">
+                        <p class="description">Вставьте ссылку на Яндекс.Карты или Google Maps</p>
+                    </td>
+                </tr>
+
+                <tr>
                     <th scope="row"><label for="my_vk">VK</label></th>
                     <td>
                         <input type="url" id="my_vk"
@@ -486,7 +553,7 @@ function my_contacts_page_html() {
                 <tr>
                     <th scope="row"><label for="my_telegram">Telegram</label></th>
                     <td>
-                        <input type="url" id="my_telegram"
+                        <input type="text" id="my_telegram"
                                name="my_contacts[telegram]"
                                value="<?php echo esc_attr( $options['telegram'] ?? '' ); ?>"
                                class="regular-text">
@@ -514,7 +581,7 @@ function my_contacts_sanitize( $input ) {
     $output = [];
 
     // телефоны
-    foreach ( [ 'phone1', 'phone2' ] as $key ) {
+    foreach ( [ 'phone1', 'phone2', 'telegram' ] as $key ) {
         if ( isset( $input[ $key ] ) ) {
             $output[ $key ] = sanitize_text_field( $input[ $key ] );
         }
@@ -530,13 +597,11 @@ function my_contacts_sanitize( $input ) {
         $output['address'] = sanitize_text_field( $input['address'] );
     }
 
-    // соцсети (URL)
-    foreach ( [ 'vk', 'youtube', 'ok', 'telegram', 'messenger' ] as $key ) {
+    foreach ( [ 'vk', 'youtube', 'ok', 'messenger', 'map' ] as $key ) {
         if ( isset( $input[ $key ] ) ) {
             $output[ $key ] = esc_url_raw( $input[ $key ] );
         }
     }
-
     return $output;
 };
 
@@ -571,6 +636,7 @@ function my_get_contacts() {
     $cache = [
         'phone1'       => $phone1,
         'phone2'       => $phone2,
+        'telegram'     => $contacts['telegram'] ?? '#',
         'phone1_href'  => my_tel_href( $phone1 ),
         'phone2_href'  => my_tel_href( $phone2 ),
         'email'        => $contacts['email']    ?? '',
@@ -578,9 +644,206 @@ function my_get_contacts() {
         'vk'           => $contacts['vk']       ?? '#',
         'youtube'      => $contacts['youtube']  ?? '#',
         'ok'           => $contacts['ok']       ?? '#',
-        'telegram'     => $contacts['telegram'] ?? '#',
         'messenger'    => $contacts['messenger'] ?? '#',
+        'map'          => $contacts['map']      ?? '#',
     ];
+
 
     return $cache;
 };
+
+function open_more_btn() {
+    ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.cat-quote-container').forEach(function (container) {
+                const btn = container.querySelector('.cat-quote-btn');
+                const more = container.querySelector('.cat-quote-text--more');
+
+                if (!btn || !more) return;
+
+                btn.addEventListener('click', function () {
+                    const isVisible = more.classList.toggle('is-visible');
+                    btn.textContent = isVisible ? 'скрыть' : 'читать полностью';
+                });
+            });
+
+            document.querySelectorAll('.addiction__right').forEach(function (container) {
+                const btn = container.querySelector('.addiction__btn--secondary');
+                const more = container.querySelector('.addiction__text--more');
+
+                if (!btn || !more) return;
+
+                btn.addEventListener('click', function () {
+                    const isVisible = more.classList.toggle('is-visible');
+                    btn.textContent = isVisible ? 'Скрыть' : 'Читать подробнее';
+                });
+            });
+        });
+    </script>
+    <?php
+};
+add_action('wp_footer', 'open_more_btn');
+
+function sumbit_lock_cf7() {
+    // Подключаем только если активен Contact Form 7
+    if ( function_exists( 'wpcf7' ) ) {
+        wp_enqueue_script(
+            'cf7-submit-lock',
+            get_stylesheet_directory_uri() . '/js/cf7-submit-lock.js',
+            array( 'jquery' ),
+            null,
+            true // грузить перед </body>
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'sumbit_lock_cf7' );
+
+function custom_search_posts_per_page( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+        $query->set( 'posts_per_page', 12 );
+    }
+}
+add_action( 'pre_get_posts', 'custom_search_posts_per_page' );
+
+add_shortcode( 'circle_pagination_search', function ( $atts , $content = null ) {
+    $atts = shortcode_atts(
+        array(
+            'total'   => 1,
+            'current' => 1,
+        ),
+        $atts,
+        'circle_pagination_search'
+    );
+
+    $total   = (int) $atts['total'];
+    $current = (int) $atts['current'];
+
+    if ( $total < 2 ) {
+        return '';
+    }
+
+    // Проверяем, находимся ли на странице поиска
+    if ( is_search() ) {
+        $base_url = home_url( '/' );
+        $search_query = get_search_query();
+    } else {
+        $base_url = get_permalink();
+        $base_url = preg_replace( '~/page/[0-9]+/?$~', '', $base_url );
+        $base_url = trailingslashit( $base_url );
+        $search_query = '';
+    }
+
+    $output = '<div class="circle-pagination">';
+
+    for ( $i = 1; $i <= $total; $i++ ) {
+        $classes = array( 'circle-pagination__item' );
+        if ( $i === $current ) {
+            $classes[] = 'circle-pagination__item--active';
+        }
+
+        // Формируем URL в зависимости от типа страницы
+        if ( is_search() ) {
+            if ( $i === 1 ) {
+                $url = add_query_arg( 's', $search_query, $base_url );
+            } else {
+                $url = add_query_arg( 's', $search_query, trailingslashit( $base_url . 'page/' . $i ) );
+            }
+        } else {
+            if ( $i === 1 ) {
+                $url = $base_url;                
+            } else {
+                $url = trailingslashit( $base_url . 'page/' . $i );
+            }
+        }
+
+        $output .= '<a class="' . esc_attr( implode( ' ', $classes ) ) . '" href="' . esc_url( $url ) . '">';
+        $output .= esc_html( $i );
+        $output .= '</a>';
+    }
+
+    $output .= '</div>';
+
+    return $output;
+} );
+
+
+function add_modal_form_script() { ?>
+    <script>
+        (function () {
+        function formatPhone(value) {
+            let numbers = (value || '').replace(/\D/g, '');
+            if (numbers.length > 11) numbers = numbers.slice(0, 11);
+
+            let result = '+7';
+            if (numbers.length > 1) {
+                result += ' (' + numbers.substring(1, 4);
+                if (numbers.length >= 4) result += ') ' + numbers.substring(4, 7);
+                if (numbers.length >= 7) result += '-' + numbers.substring(7, 9);
+                if (numbers.length >= 9) result += '-' + numbers.substring(9, 11);
+            }
+            return result;
+        }
+
+        function initPhoneMask(root) {
+            const inputs = (root || document).querySelectorAll('input[type="tel"].input-field:not([data-mask-init])');
+            if (!inputs.length) return;
+
+            inputs.forEach(phoneInput => {
+                phoneInput.dataset.maskInit = 'true';
+
+                phoneInput.addEventListener('beforeinput', function(e) {
+                    if (e.inputType === 'insertText' && e.data && !/^\d$/.test(e.data)) {
+                        e.preventDefault();
+                    }
+            });
+
+            phoneInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    let numbers = this.value.replace(/\D/g, '');
+                    numbers = numbers.slice(0, -1);
+                    this.value = formatPhone(numbers);
+                }
+            });
+
+            phoneInput.addEventListener('input', function() {
+                const numbers = this.value.replace(/\D/g, '');
+                this.value = formatPhone(numbers);
+            });
+
+            phoneInput.addEventListener('focus', function() {
+                if (!this.value) this.value = '+7 (';
+            });
+
+            phoneInput.addEventListener('blur', function() {
+                if (this.value === '+7 (') this.value = '';
+            });
+            });
+        }
+
+        function initAll() {
+            initPhoneMask(document);
+            if (typeof window.initCheckboxLock === 'function') {
+            document.querySelectorAll('.wpcf7-form').forEach(form => window.initCheckboxLock(form));
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll);
+        } else {
+            initAll();
+        }
+
+        document.addEventListener('wpcf7init', initAll);
+        document.addEventListener('wpcf7mailsent', initAll);
+        document.addEventListener('wpcf7invalid', initAll);
+        document.addEventListener('wpcf7submit', initAll);
+
+        const observer = new MutationObserver(() => initAll());
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+
+        })();
+    </script>
+<?php }
+add_action('wp_footer', 'add_modal_form_script', 100);

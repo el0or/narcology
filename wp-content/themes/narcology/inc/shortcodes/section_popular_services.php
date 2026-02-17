@@ -19,7 +19,7 @@ add_shortcode('screen_popular_services_blocks', function ($atts, $content = null
 });
 
 add_shortcode('screen_popular_services_block', function ($atts, $content = null) {
-    $content = do_shortcode($content);
+    $content = alc_clean($content);
     return '<div class="block-info">' . $content . '</div>';
 });
 
@@ -34,11 +34,11 @@ add_shortcode('screen_popular_services_block_icon', function ($atts, $content = 
 });
 
 add_shortcode('screen_popular_services_block_title', function ($atts, $content = null) {
-    return '<h2 class="header-block-title">' . esc_html(trim($content)) . '</h2>';
+    return '<span class="header-block-title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('screen_popular_services_group_title', function ($atts, $content = null) {
-    return '<h3 class="group-title">' . esc_html(trim($content)) . '</h3>';
+    return '<span class="group-title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('screen_popular_services_list', function ($atts, $content = null) {

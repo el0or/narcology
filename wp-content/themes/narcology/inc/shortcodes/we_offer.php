@@ -42,7 +42,7 @@ add_shortcode('price_card' ,function($atts, $content = null) {
     return '
         <div class="price-card">
             <div class="price-card-text">
-                '. do_shortcode($content) .'
+                '. alc_clean($content) .'
             </div>
             <img src="' . esc_url($atts['img']) . '" alt="">
         </div>
@@ -50,7 +50,7 @@ add_shortcode('price_card' ,function($atts, $content = null) {
 });
 
 add_shortcode('price_card_title', function ($atts, $content = null) {
-    return '<h4 class="price-card-title">' . esc_html(trim($content)) . '</h4>';
+    return '<span class="price-card-title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('price_card_desc', function ($atts, $content = null) {

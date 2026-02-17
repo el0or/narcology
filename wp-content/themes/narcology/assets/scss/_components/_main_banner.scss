@@ -3,7 +3,6 @@
 .hero {
     position: relative;
     text-align: center;
-
     .main-banner {
         padding-top: clamp(30px, 4vw, 50px);
         margin: 0 auto;
@@ -12,6 +11,23 @@
         img {
             width: 100%;
             max-width: min(1375px, 95vw);
+            height: 40vw;
+            max-height: 700px;
+            object-fit: cover;
+            border-radius: 15px;
+            filter: brightness(60%);
+
+            @media (max-width: 1250px) {
+                height: 55vw;
+            }
+
+            @media (max-width: 1050px) {
+                height: 70vw;
+            }
+
+            @media (max-width: 850px) {
+                height: 90vw;
+            }
         }
     }
 
@@ -26,21 +42,57 @@
         transform: translateX(-50%);
         max-width: 1000px;
         width: 100%;
-        text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+        position: absolute;
+        font-size: clamp(11px, 2.3vw, 18px);
+        text-align: center;
+        top: 42%;
+        left: 50%;
+        font-weight: 400;
+        color: var.$white;
+        transform: translateX(-50%);
+        max-width: 900px;
+        width: 100%;
+        
+        @media (max-width: 1200px) {
+            top: 37%;
+            max-width: 500px;
+        }
+
+        @media (max-width: 768px) {
+            top: 25%;
+            max-width: 400px;
+        }
+
+        @media (max-width: 500px) {
+            top: 25%;
+            max-width: 280px;
+        }
     }
 
     .hero-btn {
         position: absolute;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
         font-size: clamp(16px, 2vw, 20px);
         padding: clamp(22px, 3vw, 30px) clamp(40px, 6vw, 60px);
         border-radius: 10px;
         background-color: var.$purpleBase;
-        border: none;
         color: var.$white;
         transform: translateX(-50%);
-        top: 60%;
+        top: 65%;
         text-transform: uppercase;
         font-weight: 700;
+    }
+
+    .hero-btn:hover {
+        box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+        transition: all 0.3s ease;
+        background-color: var.$white;
+        cursor: pointer;
+        border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+        color: var.$purpleBase;
     }
 }
 .banner-cards {
@@ -136,7 +188,7 @@
                     width: 100%;
                     height: clamp(400px, 65vh, 500px);
                     object-fit: cover;
-                    border-radius: 0;
+                    border-radius: 10px;
                 }
             }
 

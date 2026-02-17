@@ -1,0 +1,134 @@
+@use 'variables' as var;
+
+.doctor-profile {
+    padding-top: clamp(60px, 6vw, 100px);
+    padding-left: clamp(15px, 2vw, 20px);
+    padding-right: clamp(15px, 2vw, 20px);
+
+    &__post_title {
+        text-align: center;
+        font-size: clamp(20px, 3vw, 30px);
+    }
+
+    &__tabs {
+        @media (max-width: 800px) {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+
+    &__tab {
+        @media (max-width: 800px) {
+            flex: 0 0 auto;
+            min-width: 130px;
+            scroll-snap-align: start;
+            white-space: nowrap;
+        }
+    }
+
+    .table-price {
+        border-radius: clamp(6px, 1vw, 10px);
+
+        &__grid {
+            display: grid;
+        }
+
+        &__row {
+            display: grid;
+            grid-template-columns: minmax(180px, 28%) 1fr minmax(220px, 24%);
+            align-items: stretch;
+            border: 1px solid var.$grayLight;
+            overflow: hidden;
+            transition: all 0.3s ease;
+
+            &:hover {
+                z-index: 100;
+                box-shadow: 0 20px 36px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        &__cell {
+            padding: clamp(12px, 1.4vw, 18px);
+            display: flex;
+            align-items: center;
+
+            
+            &--desc { 
+                border-left: 1px solid var.$grayLight;
+                border-right: 1px solid var.$grayLight;
+            }
+            
+            &--cta {
+                flex-direction: column;
+                gap: clamp(8px, .9vw, 10px);
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        &__name {
+            font-weight: 700;
+            font-size: clamp(16px, 1.8vw, 22px);
+            color: #000;
+        }
+
+        &__desc {
+            font-size: clamp(14px, 1.6vw, 20px);
+            color: #333;
+            line-height: 1.35;
+
+            p { margin: 0; }
+        }
+
+        &__amount {
+            font-weight: 800;
+            font-size: clamp(18px, 2vw, 24px);
+            color: #000;
+        }
+
+        &__button {
+            background: var.$purpleBase;
+            color: var.$white;
+            border: clamp(1.5px, 0.2vw, 2px) solid var.$purpleBase;
+            border-radius: clamp(4px, 0.5vw, 6px);
+            padding: clamp(10px, 1.5vw, 14px) clamp(20px, 2.5vw, 32px);
+            font-size: clamp(14px, 1.6vw, 18px);
+            font-weight: 800;
+            line-height: 1.2;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 20px 36px rgba(86, 68, 246, 0.3);
+                background-color: var.$white;
+                color: var.$purpleBase;
+            }
+        }
+
+        @media (max-width: 768px) {
+            &__row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            &__cell--cta {
+                align-items: stretch;
+            }
+            
+            &__button {  
+                text-align: center;
+            }
+        }
+    }
+}

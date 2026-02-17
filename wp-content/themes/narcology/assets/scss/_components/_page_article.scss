@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px);
+    padding: clamp(30px, 4vw, 60px) clamp(15px, 2vw, 20px) 0px;
 
     &__wrapper {
         width: 100%;
@@ -14,6 +14,7 @@
         gap: clamp(24px, 3vw, 30px);
 
         .circle-pagination {
+            padding-top: clamp(15px, 1.5vw, 20px);
         display: flex;
         gap: 10px;
         justify-content: center;
@@ -71,6 +72,11 @@
         width: 100%;
         overflow: hidden;
 
+        .swiper-slide {
+            display: flex;
+            height: auto;
+        }
+
         .swiper-wrapper {
             display: flex;
             align-items: stretch;
@@ -114,7 +120,7 @@
         }
 
         &--next {
-            right: clamp(-30px, -2.5vw, -27px);
+            right: clamp(-54px, -5vw, -27px);
         }
     }
 }
@@ -125,18 +131,18 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(16, 24, 40, 0.08);
+    box-shadow: 0 5px 10px rgba(16, 24, 40, 0.08);
 
     &__image {
         position: relative;
         height: clamp(160px, 20vw, 200px);
-        background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        background-image: url('');
         background-size: cover;
         background-position: center;
 
-        &--alt {
-            background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
-        }
+        // &--alt {
+        //     background-image: url('/wp-content/themes/narcology/assets/images/header_icons/Banner.png');
+        // }
     }
 
     &__tag {
@@ -229,7 +235,7 @@
     .articles {
         &__wrapper {
             .articles__grid {
-                grid-template-columns: 1frs;
+                grid-template-columns: 1fr;
             }
         }   
     }
@@ -258,7 +264,7 @@
             max-width: 100%;
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+            padding: 8px;
 
             .swiper-slide {
                 width: 100% !important;

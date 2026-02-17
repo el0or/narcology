@@ -44,10 +44,17 @@ document.addEventListener('DOMContentLoaded', function () {
         const submenu = toggle.nextElementSibling;
 
         if (submenu && submenu.classList.contains('sub-menu')) {
+            // Если подменю уже открыто и мы на мобилке - редирект
+            if (isExpanded && window.innerWidth < 769) {
+                window.location.href = '/uslugi/';
+                return;
+            }
+
             const newExpandedState = !isExpanded;
             toggle.setAttribute('aria-expanded', newExpandedState);
 
             if (newExpandedState) {
+                // Закрываем другие подменю
                 menuToggles.forEach((otherToggle) => {
                     if (otherToggle !== toggle) {
                         const otherIsExpanded =
@@ -93,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }
+
 
     menuToggles.forEach((toggle) => {
         const handleToggle = function (e) {
@@ -195,6 +203,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
         }
+    });
+
+    document.querySelectorAll('.menu-toggle, .menu-item-has-children > a, .menu-arrow').forEach(toggle => {
+        toggle.onclick = function(e) {
+            e.preventDefault();
+            window.location.href = '/uslugi/';
+        };
     });
 
     document.addEventListener('click', function (e) {

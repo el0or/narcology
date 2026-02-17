@@ -31,9 +31,9 @@ add_shortcode('call_subtitle', function ($atts, $content = null) {
 });
 
 add_shortcode('call_number', function ($atts, $content = null) {
-    return '<h4 class="call-number">' . esc_html(trim($content)) . '</h4>';
+    return '<span class="call-number">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('call_button', function ($atts, $content = null) {
-    return '<button class="btn">' . esc_html(trim($content)) . '</button>';
+    return '<button class="btn" id="wow-modal-id-1">' . esc_html(trim($content)) . '</button>';
 });

@@ -7,6 +7,7 @@
         background: var.$purpleLightest;
         color: var.$text;
         padding: 48px 0 32px;
+        margin-top: clamp(30px, 3vw,50px);
 
         .footer-container {
             max-width: 1168px;
@@ -24,6 +25,13 @@
                     display: flex;
                     flex-direction: column;
                     gap: 16px;
+
+                    .footer-logo {
+                        font-size: 24px;
+                        font-weight: 700;
+                        margin: 0;
+                        line-height: 25px;
+                    }
 
                     .footer-title {
                         font-size: 16px;
@@ -82,6 +90,11 @@
                             color: var.$text;
                             text-decoration: none;
                             transition: opacity 0.2s;
+                            
+                            span:hover {
+                                transition: color 0.2s;
+                                color: var.$yellowLight;
+                            }
                         }
                     }
 
@@ -98,6 +111,8 @@
                             flex-direction: row;
                             align-items: center;
                             gap: 10px;
+                            text-decoration: none;
+                            color: var.$text;
 
                             span {
                                 max-width: 230px;
@@ -110,8 +125,14 @@
                             align-items: center;
                             gap: 10px;
 
-                            span {
+                            a {
                                 max-width: 230px;
+                                color: var.$text;
+                            }
+
+                            a:hover {
+                                transition: color 0.2s;
+                                color: var.$yellowLight;
                             }
                         }
                     }
@@ -140,11 +161,16 @@
                                 height: 40px;
                                 border-radius: 50%;
                                 text-decoration: none;
+                                transition: transform 0.3s ease;
 
                                 svg {
                                     width: 24px;
                                     height: 24px;
                                 }
+                            }
+
+                            .footer-social-icon:hover {
+                                transform: scale(1.2);
                             }
                         }
                     }
@@ -168,6 +194,11 @@
                             text-underline-offset: 3px;
                             transition: color 0.2s;
                             display: list-item;
+                        }
+
+                        a:hover {
+                            transition: color 0.2s;
+                            color: var.$yellowLight;
                         }
                     }
 
@@ -202,6 +233,26 @@
                                 width: 18px;
                                 height: 18px;
                             }
+
+                            .live-search::-webkit-search-cancel-button {
+                                -webkit-appearance: none;
+                                display: none;
+                            }
+
+                            .live-search::-webkit-search-decoration {
+                                -webkit-appearance: none;
+                            }
+
+                            .live-search::-moz-search-cancel-button {
+                                display: none;
+                            }
+
+                            .live-search::-ms-clear {
+                                display: none;
+                                width: 0;
+                                height: 0;
+                            }
+
 
                             .search-suggestions {
                                 position: absolute;
@@ -383,6 +434,7 @@
                     gap: 20px;
                     white-space: nowrap;
                     margin-bottom: 20px;
+                    font-weight: 700;
                 }
 
                 .footer-title::after {
@@ -411,6 +463,11 @@
                         text-decoration: underline;
                         text-underline-offset: 3px;
                         transition: color 0.2s;
+                    }
+
+                    a:hover {
+                        transition: color 0.2s;
+                        color: var.$yellowLight;
                     }
                 }
             }
@@ -577,8 +634,6 @@
 
         .footer-bottom {
             .footer-container {
-                padding: 0 15px;
-
                 .footer-disclaimer {
                     padding: 10px 15px;
                     font-size: 12px;
@@ -631,7 +686,6 @@
 
         .footer-bottom {
             .footer-container {
-                padding: 0 12px;
 
                 .footer-disclaimer {
                     font-size: 12px;
@@ -641,6 +695,7 @@
                 .footer-partner,
                 .footer-legal {
                     font-size: 11px;
+                    padding: 0 12px;
                 }
             }
         }

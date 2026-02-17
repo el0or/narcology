@@ -14,7 +14,7 @@ add_shortcode('clinic_text_block', function($atts, $content = null) {
 });
 
 add_shortcode('clinic_text', function($atts, $content = null) {
-    return '<p class="clinic_block_subtitle">' . alc_clean(trim($content)) . '</p>';
+    return '<p class="clinic_block_subtitle">' . do_shortcode($content) . '</p>';
 });
 
 add_shortcode('clinic_text_title', function ($atts, $content = null) {

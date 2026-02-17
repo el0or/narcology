@@ -60,10 +60,18 @@ add_shortcode('screen_article_card', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_article_card_image', function ($atts, $content = null) {
-    $tag = trim($content);
-    return '<div class="article-card__image"><span class="article-card__tag">' .
-        esc_html($tag) .
-        '</span></div>';
+    $atts = shortcode_atts([
+        'url' => '',
+    ], $atts);
+
+    $url = trim($atts['url']);
+    $tag = trim((string) $content);
+
+    $style = $url ? ' style="background-image: url(' . esc_url($url) . ');"' : '';
+
+    return '<div class="article-card__image"' . $style . '>'
+        . '<span class="article-card__tag">' . esc_html($tag) . '</span>'
+        . '</div>';
 });
 
 add_shortcode('screen_article_card_body', function ($atts, $content = null) {
@@ -72,7 +80,7 @@ add_shortcode('screen_article_card_body', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_article_card_title', function ($atts, $content = null) {
-    return '<h3 class="article-card__title">' . esc_html(trim($content)) . '</h3>';
+    return '<span class="article-card__title">' . esc_html(trim($content)) . '</span>';
 });
 
 add_shortcode('screen_article_card_excerpt', function ($atts, $content = null) {
@@ -80,5 +88,17 @@ add_shortcode('screen_article_card_excerpt', function ($atts, $content = null) {
 });
 
 add_shortcode('screen_article_card_cta', function ($atts, $content = null) {
-    return '<button class="article-card__cta">' . esc_html(trim($content)) . '</button>';
+    $atts = shortcode_atts(
+        array(
+            'url' => '',
+            'base_path' => '/articles/', 
+        ),
+        $atts,
+        'screen_page_article_card_cta'
+    );
+
+    $full_url = esc_url( $atts['base_path'] . $atts['url'] );
+    $text = esc_html( trim( $content ) );
+
+    return '<a class="article-card__cta" href="' . $full_url . '">' . $text . '</a>';
 });
